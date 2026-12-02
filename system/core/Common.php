@@ -474,7 +474,8 @@ if ( ! function_exists('_exception_handler'))
 		 // For example, if you are running PHP 5 and you use version 4 style
 		 // class functions (without prefixes like "public", "private", etc.)
 		 // you'll get notices telling you that these have been deprecated.
-		if ($severity == E_STRICT)
+		// SOSCLE: zastarjelosti (E_DEPRECATED) PHP-a 5.6 nisu greske aplikacije, a punile bi application/logs.
+		if ($severity == E_STRICT || $severity == E_DEPRECATED)
 		{
 			return;
 		}

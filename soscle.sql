@@ -141,7 +141,7 @@ CREATE TABLE IF NOT EXISTS `korisnik` (
   `ime` varchar(25) COLLATE utf8_unicode_ci NOT NULL,
   `prezime` varchar(25) COLLATE utf8_unicode_ci NOT NULL,
   `puno_ime` varchar(250) COLLATE utf8_unicode_ci NOT NULL,
-  `lozinka` varchar(32) COLLATE utf8_unicode_ci NOT NULL,
+  `lozinka` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
   `grad` varchar(25) COLLATE utf8_unicode_ci NOT NULL,
   `avatar` varchar(250) COLLATE utf8_unicode_ci NOT NULL,
   `opis` text COLLATE utf8_unicode_ci,
@@ -246,6 +246,19 @@ CREATE TABLE IF NOT EXISTS `tema` (
   KEY `id_foruma` (`id_foruma`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci AUTO_INCREMENT=1 ;
 
+-- Jednokratne poveznice za novu lozinku (vidi deploy/migracije/002-lozinke-i-reset.sql).
+CREATE TABLE IF NOT EXISTS `reset_lozinke` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id_korisnika` int(11) NOT NULL,
+  `token_hash` char(64) COLLATE utf8_unicode_ci NOT NULL,
+  `stvoreno` datetime NOT NULL,
+  `istjece` datetime NOT NULL,
+  `iskoristeno` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `token_hash` (`token_hash`),
+  KEY `id_korisnika` (`id_korisnika`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
 --
 -- Constraints for dumped tables
 --
@@ -274,14 +287,14 @@ ALTER TABLE `grupa_forum`
 -- Constraints for table `grupa_kolegij`
 --
 ALTER TABLE `grupa_kolegij`
-  ADD CONSTRAINT `grupa_kolegij_ibfk_2` FOREIGN KEY (`id_kolegija`) REFERENCES `grupa_kolegij` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `grupa_kolegij_ibfk_2` FOREIGN KEY (`id_kolegija`) REFERENCES `kolegij` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `grupa_kolegij_ibfk_1` FOREIGN KEY (`id_grupe`) REFERENCES `grupa` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints for table `grupa_korisnik`
 --
 ALTER TABLE `grupa_korisnik`
-  ADD CONSTRAINT `grupa_korisnik_ibfk_2` FOREIGN KEY (`id_korisnika`) REFERENCES `grupa_korisnik` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `grupa_korisnik_ibfk_2` FOREIGN KEY (`id_korisnika`) REFERENCES `korisnik` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `grupa_korisnik_ibfk_1` FOREIGN KEY (`id_grupe`) REFERENCES `grupa` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
@@ -315,6 +328,9 @@ ALTER TABLE `sadrzaj`
 --
 -- Constraints for table `scormvarijable`
 --
+ALTER TABLE `reset_lozinke`
+  ADD CONSTRAINT `reset_lozinke_ibfk_1` FOREIGN KEY (`id_korisnika`) REFERENCES `korisnik` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
 ALTER TABLE `scormvarijable`
   ADD CONSTRAINT `scormvarijable_ibfk_1` FOREIGN KEY (`id_pokusaja`) REFERENCES `pokusaj` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 

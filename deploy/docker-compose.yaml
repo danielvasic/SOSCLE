@@ -2,7 +2,7 @@
 services:
   soscle-web:
     build: .
-    container_name: soscle-web
+    container_name: ${SOSCLE_NAME:-soscle}-web
     restart: unless-stopped
     ports:
       - "${SOSCLE_BIND:-127.0.0.1:8090}:80"
@@ -20,12 +20,13 @@ services:
       SOSCLE_SMTP_USER: ${SOSCLE_SMTP_USER:-}
       SOSCLE_SMTP_PASS: ${SOSCLE_SMTP_PASS:-}
       SOSCLE_SMTP_PORT: ${SOSCLE_SMTP_PORT:-}
+      SOSCLE_MAIL_LOG: ${SOSCLE_MAIL_LOG:-}
     depends_on:
       - soscle-db
     mem_limit: 512m
   soscle-db:
     image: mariadb:10.11
-    container_name: soscle-db
+    container_name: ${SOSCLE_NAME:-soscle}-db
     restart: unless-stopped
     environment:
       MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
