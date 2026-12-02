@@ -98,7 +98,15 @@ class LoginKorisnika extends CI_Controller {
 		if ($email != "") {
 			if ($this->korisnik->postoji_mail($email)) {
 				$config = array(
-					'protocol' => 'mail',
+					// SMTP iz instalacija.php (u Dockeru iz deploy/.env); bez njega PHP mail(), koji u kontejneru ne radi.
+					'protocol' => $this->config->item('smtp_host') ? 'smtp' : 'mail',
+					'smtp_host' => $this->config->item('smtp_host'),
+					'smtp_user' => $this->config->item('smtp_user'),
+					'smtp_pass' => $this->config->item('smtp_pass'),
+					'smtp_port' => $this->config->item('smtp_port'),
+					'smtp_timeout' => 10,
+					'newline' => "\r\n",
+					'crlf' => "\r\n",
 					'mailtype'  => $this->config->item('mailtype'), 
 					'charset'   => $this->config->item('charset')
 				);
