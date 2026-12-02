@@ -3,3 +3,8 @@
 */logs/!index.html
 */cache/*
 */cache/!index.html
+
+# Docker (deploy/)
+deploy/.env
+scorms/
+application/cache/

@@ -48,6 +48,6 @@
 $(".alert").fadeIn();
 </script>
 <script type="text/javascript" src="<?php echo base_url("stil/bootstrap/js/bootstrap.min.js"); ?>"></script>
-<script type="text/javascript" src="<?php echo base_url("stil/init.javascript.js"); ?>"></script>
+<script type="text/javascript" src="<?php echo base_url("js/init.javascript.js"); ?>"></script>
 </body>
 </html>

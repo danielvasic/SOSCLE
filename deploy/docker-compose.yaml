@@ -1,0 +1,36 @@
+# Pokretanje: cd deploy && sh init.sh (prvi put), inace docker compose -p soscle up -d
+services:
+  soscle-web:
+    build: .
+    container_name: soscle-web
+    restart: unless-stopped
+    ports:
+      - "${SOSCLE_BIND:-127.0.0.1:8090}:80"
+    volumes:
+      - ..:/var/www/html
+    environment:
+      SOSCLE_ENV: production
+      SOSCLE_BASE_URL: ${SOSCLE_BASE_URL}
+      SOSCLE_ENCRYPTION_KEY: ${SOSCLE_ENCRYPTION_KEY}
+      SOSCLE_DB_HOST: soscle-db
+      SOSCLE_DB_USER: ${MARIADB_USER}
+      SOSCLE_DB_PASSWORD: ${MARIADB_PASSWORD}
+      SOSCLE_DB_NAME: ${MARIADB_DATABASE}
+    depends_on:
+      - soscle-db
+    mem_limit: 512m
+  soscle-db:
+    image: mariadb:10.11
+    container_name: soscle-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${MARIADB_DATABASE}
+      MARIADB_USER: ${MARIADB_USER}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD}
+    command: --sql-mode=NO_ENGINE_SUBSTITUTION --character-set-server=utf8 --collation-server=utf8_unicode_ci
+    volumes:
+      - soscle-db:/var/lib/mysql
+    mem_limit: 512m
+volumes:
+  soscle-db:

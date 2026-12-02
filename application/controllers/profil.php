@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 ob_start();
 class Profil extends CI_Controller {
 	var $logiraniKorisnik;

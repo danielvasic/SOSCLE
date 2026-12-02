@@ -43,13 +43,21 @@ $db['default']['password'] = '';
 $db['default']['database'] = "soscle";
 $db['default']['dbdriver'] = "mysql";
 $db['default']['dbprefix'] = "";
-$db['default']['pconnect'] = TRUE;
-$db['default']['db_debug'] = TRUE;
+$db['default']['pconnect'] = FALSE;
+$db['default']['db_debug'] = (ENVIRONMENT !== 'production');
 $db['default']['cache_on'] = FALSE;
 $db['default']['cachedir'] = "";
 $db['default']['char_set'] = "utf8";
 $db['default']['dbcollat'] = "utf8_general_ci";
 
+// Docker: podaci za bazu dolaze iz okoline (deploy/.env), pa lozinka nije u repozitoriju.
+// Jednostruki navodnici su namjerni: instalacija prepisuje samo retke s dvostrukima.
+if (getenv('SOSCLE_DB_HOST')) {
+	$db['default']['hostname'] = getenv('SOSCLE_DB_HOST');
+	$db['default']['username'] = getenv('SOSCLE_DB_USER');
+	$db['default']['password'] = getenv('SOSCLE_DB_PASSWORD');
+	$db['default']['database'] = getenv('SOSCLE_DB_NAME');
+}
 
 /* End of file database.php */
 /* Location: ./app/config/database.php */

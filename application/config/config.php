@@ -15,6 +15,8 @@
 |
 */
 $config['base_url']	= '';
+// Iza proxyja s TLS-om automatsko prepoznavanje daje http://, pa Docker zadaje adresu.
+if (getenv('SOSCLE_BASE_URL')) $config['base_url'] = getenv('SOSCLE_BASE_URL');
 
 /*
 |--------------------------------------------------------------------------
@@ -180,7 +182,7 @@ $config['directory_trigger']	= 'd'; // experimental not currently in use
 | your log files will fill up very fast.
 |
 */
-$config['log_threshold'] = 0;
+$config['log_threshold'] = 1;
 
 /*
 |--------------------------------------------------------------------------
@@ -224,7 +226,9 @@ $config['cache_path'] = '';
 | MUST set an encryption key.  See the user guide for info.
 |
 */
-$config['encryption_key'] = '&%$#';
+// Kljucem se potpisuje kolacic sesije: poznat kljuc znaci da svatko moze glumiti administratora.
+// Zato ga nema u repozitoriju; zadaje se kroz SOSCLE_ENCRYPTION_KEY (npr. openssl rand -hex 16).
+$config['encryption_key'] = getenv('SOSCLE_ENCRYPTION_KEY') ? getenv('SOSCLE_ENCRYPTION_KEY') : '';
 
 /*
 |--------------------------------------------------------------------------

@@ -18,7 +18,8 @@
  * NOTE: If you change these, also change the error_reporting() code below
  *
  */
-	define('ENVIRONMENT', 'development');
+	// Docker postavlja SOSCLE_ENV=production (vidi deploy/docker-compose.yaml).
+	define('ENVIRONMENT', getenv('SOSCLE_ENV') ? getenv('SOSCLE_ENV') : 'development');
 /*
  *---------------------------------------------------------------
  * ERROR REPORTING
