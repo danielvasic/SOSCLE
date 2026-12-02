@@ -15,9 +15,11 @@ class UpravljanjeKorisnicima extends CI_Controller {
 		
 		if (!$this->korisnik->je_logiran()) { 
 			redirect ('loginKorisnika/index');
-			if (!provjeri_dopustenja($this->logiraniKorisnik['uloga'], 'korisnici')) redirect ('profil/index');
 		} else {
 			$this->logiraniKorisnik = $this->korisnik->daj_logiranog_korisnika();	
+			// Provjera je prije stajala u grani za neprijavljene i nikad se nije izvrsila,
+			// pa je svaki prijavljeni korisnik mogao upravljati korisnicima (i dati si ulogu administratora).
+			if (!provjeri_dopustenja($this->logiraniKorisnik['uloga'], 'korisnici')) redirect ('profil/index');
 		}
 		
 	}
