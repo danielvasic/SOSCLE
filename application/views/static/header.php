@@ -58,11 +58,11 @@
                        </ul>
                     </li>
                 </ul>
-                <form class="navbar-search pull-left" onsubmit="return false;">
-                	<input type="text" class="search-query span2" id="pretrazi" placeholder="Pretraži korisnike" autocomplete="off" />
-                    <div id="rezultati" class="facebook-scroll">
-                    	
-                    </div>
+                <form class="navbar-search pull-left trazilica" onsubmit="return false;" role="search">
+                	<svg class="trazilica-ikona" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                	<input type="search" class="search-query" id="pretrazi" placeholder="Traži korisnike" autocomplete="off" aria-label="Traži korisnike" aria-controls="rezultati" />
+                	<kbd class="trazilica-precac" title="Prečac: /">/</kbd>
+                    <div id="rezultati" role="listbox" aria-label="Rezultati pretrage"></div>
                 </form>
                 <ul class="nav pull-right">
                 	<li class="dropdown">

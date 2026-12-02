@@ -74,25 +74,43 @@ p { margin: 0 0 6px; }
 .navbar .nav li.dropdown.open > .dropdown-toggle .caret { border-top-color: currentColor; border-bottom-color: currentColor; }
 .navbar .divider-vertical { border: 0; background: var(--rub); height: 52px; margin: 0 6px; width: 1px; }
 .dropdown-toggle { height: auto; }
-.navbar-search { margin-top: 11px; position: relative; }
-.navbar-search .search-query {
-	border-radius: 8px;
-	border: 1px solid var(--rub);
-	background-color: #f9fafb;
-	box-shadow: none;
-	height: 20px;
-	padding: 5px 10px 5px 28px;
-	width: 200px;
-	font-size: 13px;
-	color: var(--tekst);
+/* Trazilica korisnika (gornja traka) */
+form.navbar-search.trazilica { position: relative; margin: 9px 0 0 12px !important; }
+.trazilica .trazilica-ikona { position: absolute; left: 11px; top: 50%; margin-top: -8px; width: 16px; height: 16px; color: #9ca3af; pointer-events: none; z-index: 2; }
+.navbar-search.trazilica .search-query, .navbar-search.trazilica #pretrazi {
+	-webkit-appearance: none; appearance: none;
+	width: 260px; height: 34px; box-sizing: border-box; -moz-box-sizing: border-box;
+	margin: 0; padding: 6px 36px 6px 34px;
+	border: 1px solid transparent; border-radius: 10px;
+	background: #f3f4f6 none; box-shadow: none;
+	font-size: 14px; line-height: 20px; color: var(--tekst);
+	transition: background-color .15s, border-color .15s, box-shadow .15s, width .2s;
 }
-.navbar-search .search-query:focus { background-color: #fff; border-color: var(--plava); box-shadow: 0 0 0 3px rgba(37, 99, 235, .15); }
-.navbar-search #pretrazi { background-position: 8px center; padding-left: 28px; }
-/* mojStil.css ima "form { margin:0 !important }", pa se razmak trazilice mora jace zadati. */
-form.navbar-search { margin-top: 12px !important; }
-/* bootstrap.css (prilagodjeni) na sirokom ekranu daje .container-fluid margin-top 60px za fiksnu traku. */
-@media (min-width: 980px) { .container-fluid { margin-top: 80px !important; } }
-#rezultati { top: 36px; border-radius: 8px; border-color: var(--rub); box-shadow: 0 8px 24px rgba(16, 24, 40, .12); width: 260px; color: var(--tekst); }
+.navbar-search.trazilica #pretrazi::placeholder { color: #9ca3af; }
+.navbar-search.trazilica #pretrazi::-webkit-search-cancel-button { -webkit-appearance: none; }
+.navbar-search.trazilica #pretrazi:hover { background-color: #eceef2; }
+.navbar-search.trazilica #pretrazi:focus { background-color: #fff; border-color: var(--plava) !important; box-shadow: 0 0 0 3px rgba(37, 99, 235, .15) !important; width: 300px; }
+.trazilica-precac {
+	position: absolute; right: 9px; top: 50%; margin-top: -9px; z-index: 2;
+	font: 600 11px/16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	color: #6b7280; background: #fff; border: 1px solid #e5e7eb; border-radius: 5px; padding: 0 5px;
+	pointer-events: none;
+}
+.trazilica #pretrazi:focus ~ .trazilica-precac { display: none; }
+#rezultati {
+	display: none; position: absolute; top: 40px; left: 0; z-index: 1050;
+	width: 320px; max-height: 360px; overflow-y: auto;
+	padding: 6px; background: #fff; color: var(--tekst);
+	border: 1px solid var(--rub); border-radius: 12px; box-shadow: 0 12px 32px rgba(16, 24, 40, .16);
+}
+#rezultati.otvoreno { display: block; }
+#rezultati a.rezultat { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 8px; color: var(--tekst); text-decoration: none; }
+#rezultati a.rezultat img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: #f3f4f6; flex: none; }
+#rezultati a.rezultat.aktivan, #rezultati a.rezultat:hover { background: var(--plava-svijetla); }
+.rezultat-tekst { display: flex; flex-direction: column; min-width: 0; }
+.rezultat-ime { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rezultat-uloga { font-size: 12px; color: var(--tekst-sivi); }
+.rezultat-prazno { padding: 14px 10px; text-align: center; color: var(--tekst-sivi); font-size: 13px; }
 .navbar .btn-navbar {
 	background: #f3f4f6; border: 1px solid var(--rub); box-shadow: none; margin-top: 10px;
 }
@@ -307,8 +325,12 @@ body.javno { padding-top: 0; display: flex; flex-direction: column; min-height: 
 	.navbar-fixed-top { margin: 0 0 16px; }
 	.navbar-fixed-top .navbar-inner { padding: 0 8px; }
 	.nav-collapse .nav > li > a { padding: 10px 12px; border-radius: 8px; }
-	.navbar-search { margin: 8px 0 12px; }
-	.navbar-search .search-query { width: 100%; }
+	.navbar .nav > .active > a, .navbar .nav > .active > a:hover, .navbar .nav > .active > a:focus { box-shadow: none; background: var(--plava-svijetla); }
+	.trazilica-precac { display: none; }
+	form.navbar-search.trazilica { margin: 8px 0 12px !important; float: none; }
+	.navbar-search.trazilica #pretrazi, .navbar-search.trazilica #pretrazi:focus { width: 100%; }
+	.trazilica-precac { display: none; }
+	#rezultati { width: 100%; }
 	.container-fluid { padding: 0 12px; }
 }
 @media (max-width: 767px) {
@@ -317,7 +339,7 @@ body.javno { padding-top: 0; display: flex; flex-direction: column; min-height: 
 	.navbar-fixed-top, .navbar-static-top { margin-left: 0; margin-right: 0; }
 	.navbar-fixed-top .navbar-inner { border-radius: 0; }
 	/* Siroke tablice se na mobitelu pomicu vodoravno umjesto lomljenja teksta po slovo. */
-	#sadrzaj .table { display: block; overflow-x: auto; table-layout: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
+	.tablica-omot .table { white-space: nowrap; }
 	.nav-tabs { white-space: nowrap; overflow-x: auto; }
 	.nav-tabs > li { float: none; display: inline-block; }
 	/* Razgovor na mobitelu zauzima cijeli ekran iznad sadrzaja; tamo ga ne prikazujemo. */
@@ -332,3 +354,62 @@ body.javno { padding-top: 0; display: flex; flex-direction: column; min-height: 
 }
 .chat-prazno { color: var(--tekst-sivi); text-align: center; padding: 24px 12px; margin: 0; font-size: 13px; }
 .kolegij-poveznica { display: inline-block; margin-right: 14px; }
+
+/* Stranica s porukom (greska, obavijest) */
+.poruka-stranica {
+	max-width: 460px; margin: 40px auto; padding: 32px 28px; text-align: center;
+	background: var(--kartica); border: 1px solid var(--rub); border-radius: 14px; box-shadow: var(--sjena);
+}
+.poruka-stranica h3 { margin: 12px 0 6px; font-size: 20px; }
+.poruka-stranica p { color: #4b5563; margin-bottom: 8px; }
+.poruka-stranica .poruka-sitno { color: var(--tekst-sivi); font-size: 13px; }
+.poruka-stranica .btn { margin-top: 12px; }
+.poruka-ikona {
+	width: 48px; height: 48px; margin: 0 auto; border-radius: 50%;
+	display: flex; align-items: center; justify-content: center;
+	background: var(--plava-svijetla); color: var(--plava); font-size: 24px; font-weight: 700;
+}
+.poruka-ikona.poruka-greska { background: #fef2f2; color: var(--crvena); }
+
+/* Ikone stanja u tablicama (zamjena za stare PNG-ove) */
+.ikona-st { display: inline-block; width: 36px; height: 36px; border-radius: 10px; background-color: var(--plava-svijetla); background-repeat: no-repeat; background-position: center; background-size: 20px 20px; vertical-align: middle; }
+.ikona-forum { background-image: url("data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%232563eb'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'><path%20d='M14%209a5%205%200%200%200-10%200c0%201%20.3%202%20.8%202.8L4%2015l3.2-.8A5%205%200%200%200%2014%209Z'/><path%20d='M10.5%2016.5A5%205%200%200%200%2019.2%2018L20%2021l-.8-3.2A5%205%200%200%200%2016%209.6'/></svg>"); }
+.ikona-tema { background-image: url("data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%232563eb'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'><path%20d='M20%2012a8%208%200%200%201-11.7%207.1L4%2020l.9-4.3A8%208%200%201%201%2020%2012Z'/></svg>"); }
+.ikona-lekcija { background-image: url("data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%232563eb'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'><path%20d='M4%205.5A2.5%202.5%200%200%201%206.5%203H20v15H6.5A2.5%202.5%200%200%200%204%2020.5v-15Z'/><path%20d='M4%2020.5A2.5%202.5%200%200%201%206.5%2018H20v3H6.5'/><path%20d='m10%208%204%202.5-4%202.5V8Z'/></svg>"); }
+.ikona-zakljucano { background-color: #f3f4f6; background-image: url("data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%236b7280'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'><rect%20x='5'%20y='11'%20width='14'%20height='9'%20rx='2'/><path%20d='M8%2011V8a4%204%200%200%201%208%200v3'/></svg>"); }
+.ikona-tema-zakljucana { background-color: #f3f4f6; background-image: url("data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%236b7280'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'><path%20d='M20%2011.5A8%208%200%201%200%208.3%2019.1L4%2020l.9-4.3'/><rect%20x='13'%20y='15'%20width='8'%20height='6'%20rx='1.5'/><path%20d='M15%2015v-1.5a2%202%200%200%201%204%200V15'/></svg>"); }
+
+/* Tablice: mojStil.css ih drzi s table-layout: fixed i sve centrira, pa su se imena lomila po slovo. */
+.table { table-layout: auto; }
+.table th, .table tr th, .table td, .table tr td { text-align: left; vertical-align: middle; word-wrap: normal; }
+.table th:first-child, .table td:first-child { width: 1%; white-space: nowrap; }
+.table td .btn-group, .table td div.btn-group { margin: 0; white-space: nowrap; }
+.table td p { margin: 2px 0 0; color: #4b5563; }
+.table td a { font-weight: 500; }
+.table td .alert { display: inline-block !important; margin: 0; padding: 2px 8px; font-size: 12px; background: transparent; border: 0; color: var(--tekst-sivi); }
+
+/* Naslov obrasca ("Forma za ...") bio je u sivom okviru (.well); sada obican naslov stranice. */
+#sadrzaj > .well:first-child { background: none; border: 0; box-shadow: none; padding: 0 !important; margin: 0 0 18px; }
+#sadrzaj > .well:first-child h3 { margin: 0; font-size: 20px; line-height: 28px; }
+.form-horizontal .control-label { font-weight: 500; color: #374151; }
+.form-horizontal .help-block { margin-top: 4px; }
+.form-horizontal .form-actions { padding-left: 180px; margin-left: -20px; margin-right: -20px; margin-bottom: -20px; border-radius: 0 0 var(--radijus) var(--radijus); }
+input[type="file"] { height: auto; padding: 6px; border: 1px dashed #d1d5db; background: #f9fafb; width: 280px; }
+
+/* nicEdit (stari uredjivac teksta) */
+.nicEdit-panelContain { border-radius: 8px 8px 0 0 !important; border-color: #d1d5db !important; background: #f9fafb !important; }
+.nicEdit-main { outline: 0; }
+
+/* Tablice u omotacu (js/init.javascript.js): siroke se pomicu vodoravno umjesto da izlaze iz kartice. */
+.tablica-omot { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 18px; border-radius: var(--radijus); }
+.tablica-omot > .table { margin-bottom: 0; }
+.table th { white-space: nowrap; }
+
+/* Put do stranice (Forumi / Web programiranje / ...) */
+.breadcrumb { background: transparent; border: 0; box-shadow: none; padding: 0 0 12px; margin: 0 0 14px; border-bottom: 1px solid var(--rub); border-radius: 0; font-size: 13px; }
+.breadcrumb > li { text-shadow: none; color: var(--tekst-sivi); }
+.breadcrumb .divider { color: #d1d5db; padding: 0 6px; }
+.breadcrumb > .active { color: var(--tekst); font-weight: 500; }
+
+/* Izbornik korisnika (desno) otvara se ulijevo, inace izlazi preko ruba ekrana */
+.navbar .nav.pull-right > li > .dropdown-menu { right: 0; left: auto; }

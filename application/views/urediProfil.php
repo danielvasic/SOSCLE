@@ -5,40 +5,10 @@ if (isset ($uspjeh)) {
 ?>
 <meta http-equiv="refresh" content="5;url=<?php echo site_url ('profil/index') ?>">
 <?php } ?>
-<div class="chat">
-	<div class="chat-header">
-      	<div class="row-fluid">
-        	<div class="span1" style="position:relative;">
-            	<button class="dropdown-toggle btn btn-mini" data-toggle="dropdown" style="width:15px; height:15px; padding:0;"><span class="caret"></span></button>
-            	<ul class="dropdown-menu">
-                	<li><a href="#" class="postavi_status" id="online"><span class="icon-online"></span>&nbsp;Online</a></li>
-                    <li><a href="#" class="postavi_status" id="zauzet"><span class="icon-zauzet"></span>&nbsp;Zauzet</a></li>
-                    <li class="divider"></li>
-                    <li><a href="#" class="postavi_status" id="offline"><span class="icon-offline"></span>&nbsp;Odjavi se sa chata</a></li>
-            	</ul>
-			</div>
-            
-            <div class="span9" style="margin-left:10px;">
-            	<a href="#" class=""><?php echo $logiraniKorisnik['ime'] . " " . $logiraniKorisnik['prezime'] ?></a>
-            </div>
-
-            <div class="span1" style="margin-top:2px;">
-        	    <span id="status_korisnika" class="icon-<?php echo $logiraniKorisnik['status']; ?>"></span>
-            </div>
-
-		</div>
-	</div>
-        <div class="chat-body">
-        	<div class="chat-disabled" <?php if ($logiraniKorisnik['status'] == 'offline') { ?>style="display:block;"<?php } ?>>
-            	<div class="chat-loader" <?php if ($logiraniKorisnik['status'] == 'offline') { ?>style="display:none;"<?php } ?>></div>
-            </div>
-			<div id="chat-body"></div> 
-        </div>
-</div>
-
+<!-- Ovdje je bio nedovrseni panel za razgovor izvan rasporeda (zauzimao je cijelu stranicu). -->
 <div class="container-fluid">
 	<div class="row-fluid">
-        <div class="span10">
+        <div class="span12">
             <ul class="nav nav-tabs">
                 <li><a href="<?php echo site_url('profil/pogledaj/'.$korisnik['id']); ?>"><i class="icon icon-user"></i>&nbsp;<?php echo $korisnik['ime']. " " .$korisnik['prezime']; ?></a></li>
                 <li><a href="<?php echo site_url('profil/statistike/'.$korisnik['id']); ?>"><i class="icon icon-tasks"></i>&nbsp;Statistike</a></li>
@@ -47,7 +17,7 @@ if (isset ($uspjeh)) {
         </div>
     </div>
     <div class="row-fluid">
-    <div class="tab-content span10" id="sadrzaj">
+    <div class="tab-content span12" id="sadrzaj">
 		<div class="well">
         	<h3>Forma za uređivanje profila</h3>
         </div>

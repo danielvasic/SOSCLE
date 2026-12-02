@@ -25,9 +25,9 @@ $this->load->view('static/header', $podaci);
         	<tr id="forum<?php echo $forum['id_foruma'] ?>">
             	<td>
                 <?php if ($forum['status'] == 'otkljucan') { ?>
-                <img id="status_slika_<?php echo $forum['id_foruma'] ?>" src="<?php echo base_url('stil/moj_stil/Folder_Open.png'); ?>" />
+                <span id="status_slika_<?php echo $forum['id_foruma'] ?>" class="ikona-st ikona-forum" title="Otvoren forum"></span>
                 <?php } else if ($forum['status'] == 'zakljucan') { ?>
-                <img id="status_slika_<?php echo $forum['id_foruma'] ?>" src="<?php echo base_url('stil/moj_stil/Lock.png'); ?>" />
+                <span id="status_slika_<?php echo $forum['id_foruma'] ?>" class="ikona-st ikona-zakljucano" title="Zaključan forum"></span>
                 <?php } ?>
                 </td>
                 <td style="text-align:justify">

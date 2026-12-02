@@ -18,17 +18,17 @@ class Pretrazi extends CI_Controller {
 	}
 	
 	public function korisnika () {
-		$vrijednost = $this->input->get('q');
-		$rezultati = $this->korisnik->pretrazi($vrijednost);
+		$vrijednost = trim((string)$this->input->get('q'));
 		$korisnici = array ();
-		foreach ($rezultati as $rezultat) {
-			$korisnik = array (
+		if (mb_strlen($vrijednost, 'UTF-8') < 2) { echo json_encode ($korisnici); return; }
+		foreach (array_slice($this->korisnik->pretrazi($vrijednost), 0, 8) as $rezultat) {
+			$korisnici[] = array (
 				'ime' => $rezultat['puno_ime'],
-				'url' => urlencode(site_url('profil/pogledaj/'.$rezultat['id'])),
-				'avatar' => urlencode(base_url('avatari/48x48/'.$rezultat['avatar']))
+				'uloga' => naziv_uloge($rezultat['uloga']),
+				'url' => site_url('profil/pogledaj/'.$rezultat['id']),
+				'avatar' => base_url('avatari/48x48/'.$rezultat['avatar'])
 			);
-			array_push($korisnici, $korisnik);
-		}	
+		}
 		echo json_encode ($korisnici);
 	}	
 }

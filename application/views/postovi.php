@@ -187,13 +187,13 @@ $this->load->view('static/header', $podaci);
 </div>
 
 <script type="text/javascript" src="<?php echo base_url('js/jquery.cookie.js') ?>" ></script>
-<script type="text/javascript" src="<?php echo base_url('js/tema.js') ?>" ></script>
-<script type="text/javascript" src="<?php echo base_url('js/post.js') ?>" ></script>
+<script type="text/javascript" src="<?php echo base_url('js/tema.js') . "?v=" . SOSCLE_VERZIJA ?>" ></script>
+<script type="text/javascript" src="<?php echo base_url('js/post.js') . "?v=" . SOSCLE_VERZIJA ?>" ></script>
 <script type="text/javascript">
 var TEMA = new tema('<?php echo $tema['id'] ?>');
 var POST = new post('<?php echo $forum['status'] == 'otkljucan' && $tema['status'] == 'otkljucan' ? "otkljucan" : "zakljucan"; ?>', $.cookie('prikazi_komentare'));
 </script>
-<script type="text/javascript" src="<?php echo base_url('js/postovi-events.js') ?>" ></script>
+<script type="text/javascript" src="<?php echo base_url('js/postovi-events.js') . "?v=" . SOSCLE_VERZIJA ?>" ></script>
 
 </script>
 

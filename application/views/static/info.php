@@ -1,15 +1,12 @@
 <?php 
-$podaci = array ('naslov' => "Upozorenje!");
-$this->load->view('static/header', $podaci);
+$this->load->view('static/header', array ('naslov' => "Obavijest"));
 ?>
-
-<div class="container">
-    <div class="alert alert-info">
-      <a class="close" data-dismiss="alert" href="#">×</a>
-      <h4 class="alert-heading">Upozorenje!</h4>
-      <p><?php echo $greska; ?></p>
-    </div>
+<div class="container-fluid">
+	<div class="poruka-stranica">
+		<div class="poruka-ikona" aria-hidden="true">i</div>
+		<h3>Obavijest</h3>
+		<p><?php echo $greska; ?></p>
+		<a class="btn btn-primary" href="<?php echo site_url('profil/index'); ?>">Na početnu</a>
+	</div>
 </div>
-<?php
-$this->load->view('static/footer');
-?>
+<?php $this->load->view('static/footer'); ?>

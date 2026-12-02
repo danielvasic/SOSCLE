@@ -185,7 +185,7 @@ var post = function (STATUS, kolacic_prikazi_komentare) {
 		post_header.html(post.ime_posta);
 		post_header.append (" postavio/la ");
 		post_header.append (user_2);
-		post_header.append (" na dan " + post.datum);
+		post_header.append (" · " + post.datum);
 		
 		var strjelica = $("<div></div>").addClass("strjelica");
 		var post_body = $("<div></div>").addClass("post-body").html(post.sadrzaj_posta);
@@ -248,7 +248,7 @@ var post = function (STATUS, kolacic_prikazi_komentare) {
 		post_header.html(post.ime_posta);
 		post_header.append (" postavio/la ");
 		post_header.append (user_2);
-		post_header.append (" na dan " + post.datum);
+		post_header.append (" · " + post.datum);
 		
 		var strjelica = $("<div></div>").addClass("strjelica");
 		var post_body = $("<div></div>").addClass("post-body").html(post.sadrzaj_posta);

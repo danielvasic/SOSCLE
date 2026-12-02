@@ -1,6 +1,8 @@
 // JavaScript Document
 
 $(".alert").fadeIn();
+// Siroke tablice u omotac koji se pomice vodoravno (stil u soscle.css).
+$("#sadrzaj table.table").not(".tablica-omot > table").wrap('<div class="tablica-omot"></div>');
 $('.dropdown-toggle').dropdown();
 $('[rel=tooltip]').tooltip();
 $("#restore").click (function (e) {
@@ -47,41 +49,59 @@ $("#vratiLozinkuForma").submit (function () {
 	return false;
 });
 
-$("html").click (function () {
-	$("#rezultati").slideUp('fast');
-	$("#pretrazi").val("");
-}); 
+// Trazilica korisnika u gornjoj traci: odgoda 200 ms, strelice i Enter, Esc i klik izvan zatvaraju.
+(function () {
+	var polje = $("#pretrazi"), lista = $("#rezultati"), odgoda = null, zadnji = "";
+	if (!polje.length) return;
 
-$("#pretrazi").bind ('keyup', function (e) {
-	var pretraga = $(this).val();
-	$.getJSON(CI_ROOT+'index.php/pretrazi/korisnika', {'q': pretraga}, function (data) {
-		$("#rezultati").html("");
-		$("#big_loader").show();
-		if (data.length > 0) {
-			for (i in data) {
-				$("#rezultati").append(napravi_rezultat_pretrage(data[i].ime, data[i].url, data[i].avatar));	
-			}	
-		} else {
-			var p = $("<p></p>").css({'padding' : '10px', 'color' : 'black', 'text-align':'center'}).html("Za pretragu ").append($("<i></i>").html('"'+pretraga+'"')).append(" nema rezultata.");	
-			$("#rezultati").html(p);
+	function zatvori () { lista.removeClass("otvoreno").empty(); polje.attr("aria-expanded", "false"); }
+	function oznaci (smjer) {
+		var stavke = lista.find("a.rezultat"), i = stavke.index(stavke.filter(".aktivan"));
+		if (!stavke.length) return;
+		i = (i + smjer + stavke.length) % stavke.length;
+		stavke.removeClass("aktivan").eq(i).addClass("aktivan");
+	}
+	function prikazi (podaci, upit) {
+		lista.empty();
+		if (!podaci.length) {
+			lista.append($("<div></div>").addClass("rezultat-prazno").text("Nema korisnika za „" + upit + "”."));
 		}
-		$("#big_loader").hide();
-		$("#rezultati").slideDown('fast');
-	});	
-});
-
-function napravi_rezultat_pretrage (ime, url_korisnika, url_avatara) {
-	var _link = $("<a></a>").attr('href', decodeURIComponent(url_korisnika));
-	var _img = $("<img />").attr('src', decodeURIComponent(url_avatara)).addClass('thumbnail').css({'margin' : '5px'});
-	var _table = $("<table></table>");
-	var _tr = $("<tr></tr>");
-	
-	var _td1 = $("<td></td>").html(_img);
-	var _td2 = $("<td></td>").html($("<span></span>").html(ime));
-	
-	_tr.append(_td1);
-	_tr.append(_td2);
-	_table.html(_tr);
-	_link.html (_table);
-	return _link;	
-}
+		$.each(podaci, function (i, k) {
+			var a = $("<a></a>").addClass("rezultat").attr({ href: k.url, role: "option" });
+			a.append($("<img />").attr({ src: k.avatar, alt: "" }));
+			a.append($("<span></span>").addClass("rezultat-tekst")
+				.append($("<span></span>").addClass("rezultat-ime").text(k.ime))
+				.append($("<span></span>").addClass("rezultat-uloga").text(k.uloga || "")));
+			lista.append(a);
+		});
+		lista.addClass("otvoreno");
+		polje.attr("aria-expanded", "true");
+	}
+	polje.on("input", function () {
+		var upit = $.trim(polje.val());
+		clearTimeout(odgoda);
+		if (upit.length < 2) { zadnji = ""; zatvori(); return; }
+		odgoda = setTimeout(function () {
+			zadnji = upit;
+			$.getJSON(CI_ROOT + "index.php/pretrazi/korisnika", { q: upit }, function (podaci) {
+				if (upit === zadnji) prikazi(podaci, upit);
+			});
+		}, 200);
+	});
+	polje.on("keydown", function (e) {
+		if (e.which == 40) { oznaci(1); return false; }
+		if (e.which == 38) { oznaci(-1); return false; }
+		if (e.which == 13) {
+			var a = lista.find("a.aktivan").length ? lista.find("a.aktivan") : lista.find("a.rezultat").first();
+			if (a.length) window.location.href = a.attr("href");
+			return false;
+		}
+		if (e.which == 27) { zatvori(); polje.blur(); }
+	});
+	lista.on("mouseenter", "a.rezultat", function () { lista.find("a.rezultat").removeClass("aktivan"); $(this).addClass("aktivan"); });
+	$(document).on("click", function (e) { if (!$(e.target).closest(".trazilica").length) zatvori(); });
+	// "/" bilo gdje izvan polja za unos fokusira trazilicu
+	$(document).on("keydown", function (e) {
+		if (e.which == 191 && !$(e.target).is("input, textarea, select, [contenteditable]")) { polje.focus(); return false; }
+	});
+})();

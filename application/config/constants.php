@@ -38,7 +38,7 @@ define('FOPEN_READ_WRITE_CREATE_STRICT',		'x+b');
 define('BROJ_STAVKI', 10);
 define('PREFIX', "soscle_");
 // Dodaje se na CSS i JS (?v=...), da preglednik nakon nove verzije ne vrti stare datoteke iz predmemorije.
-define('SOSCLE_VERZIJA', '2026120202');
+define('SOSCLE_VERZIJA', '2026120207');
 
 
 /* End of file constants.php */

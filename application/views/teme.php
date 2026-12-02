@@ -70,9 +70,9 @@ $this->load->view('static/header', $podaci);
         	<tr id="tema<?php echo $tema['id'] ?>">
             	<td>
                 <?php if ($tema['status'] == 'otkljucan') { ?>
-                <img src="<?php echo base_url ('stil/moj_stil/Chat.png'); ?>" />
+                <span class="ikona-st ikona-tema" title="Otvorena tema"></span>
                 <?php } else { ?>
-                <img src="<?php echo base_url ('stil/moj_stil/Chat_Lock.png'); ?>" />
+                <span class="ikona-st ikona-tema-zakljucana" title="Zaključana tema"></span>
 				<?php } ?>  
                 </td>
                 <td style="text-align:justify">

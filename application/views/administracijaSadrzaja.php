@@ -20,7 +20,7 @@ $this->load->view('static/header', $podaci);
         <tbody>
         <?php foreach ($sadrzaji as $sadrzaj) { ?>
         	<tr>
-            	<td><img src="<?php echo base_url('stil/moj_stil/Address_Book.png'); ?>" rel="tooltip" title="Sadržaj broj <?php echo $sadrzaj['id'] ?>" /></td>
+            	<td><span class="ikona-st ikona-lekcija" rel="tooltip" title="Lekcija broj <?php echo $sadrzaj['id'] ?>"></span></td>
                 <td style="text-align:justify">
                     	<b><a href="#<?php echo $sadrzaj['id'] ?>"><?php echo $sadrzaj['ime'] ?></a></b>
                         <p><?php echo $sadrzaj['opis'] ?></p>

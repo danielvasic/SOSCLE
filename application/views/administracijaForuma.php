@@ -24,9 +24,9 @@ $this->load->view('static/header', $podaci);
         	<tr id="forum<?php echo $forum['id_foruma'] ?>">
             	<td>
                 <?php if ($forum['status'] == 'otkljucan') { ?>
-                <img id="status_slika_<?php echo $forum['id_foruma'] ?>" src="<?php echo base_url('stil/moj_stil/Folder_Open.png'); ?>" />
+                <span id="status_slika_<?php echo $forum['id_foruma'] ?>" class="ikona-st ikona-forum" title="Otvoren forum"></span>
                 <?php } else if ($forum['status'] == 'zakljucan') { ?>
-                <img id="status_slika_<?php echo $forum['id_foruma'] ?>" src="<?php echo base_url('stil/moj_stil/Lock.png'); ?>" />
+                <span id="status_slika_<?php echo $forum['id_foruma'] ?>" class="ikona-st ikona-zakljucano" title="Zaključan forum"></span>
                 <?php } ?>
                 </td>
                 <td style="text-align:justify">
@@ -80,7 +80,7 @@ $('.toggle_zakljucaj').click (function () {
 	$("#big_loader").fadeIn();
 	$.getJSON('<?php echo site_url ('upravljanjeForumima/toggle_zakljucaj'); ?>', {'id' : id_foruma}, function (data) {
 		if (data.greska == 0) {
-			$('#status_slika_'+id_foruma).attr ('src', decodeURIComponent(data.url_slike));
+			$('#status_slika_'+id_foruma).attr ('class', 'ikona-st ' + (decodeURIComponent(data.url_slike).indexOf('Lock') >= 0 ? 'ikona-zakljucano' : 'ikona-forum'));
 			$("#zakljucaj_akcija").html(data.status);
 		} else {
 			alert (data.tekst);	
