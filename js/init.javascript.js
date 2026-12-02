@@ -13,7 +13,7 @@ $("#refresh").button();
 
 $('.brisi').click (function () {
 	if (confirm ("Jeste li sigurni da želite obrisati?")) {
-		window.location.href = $(this).attr('href');
+		window.location.href = soscleSaOznakom($(this).attr('href'));
 	}
 	return false;
 });

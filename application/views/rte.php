@@ -11,7 +11,8 @@ var INDEX =  <?php echo $defaultScoIndex; ?>;
 var SCOS = <?php echo $scos ?>;
 
 $(document).ready(function(e) {
-    API = new SCORM_API_1_2(ID_SADRZAJA);
+    // Pokusaj, ne sadrzaj: s ID_SADRZAJA su se podaci svih korisnika spremali u isti pokusaj.
+    API = new SCORM_API_1_2(ID_POKUSAJA);
 	
 	$("a.item[rel="+SCOS[INDEX].identifier+"]").parent().addClass('active');
 	

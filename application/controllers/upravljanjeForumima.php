@@ -98,6 +98,7 @@ class upravljanjeForumima extends CI_Controller {
 	}
 	
 	public function toggle_zakljucaj () {
+		provjeri_token_get();
 		$id = intval($this->input->get ('id'));
 		if ($this->forum->postoji ($id)) {
 			$red = $this->forum->daj ($id);
@@ -125,6 +126,7 @@ class upravljanjeForumima extends CI_Controller {
 	}
 	
 	public function brisi ($id = 0) {
+		provjeri_token_get();
 		if ($this->forum->postoji ($id)) {
 			$teme = $this->tema->daj_za_forum ($id);
 			foreach ($teme as $tema) {

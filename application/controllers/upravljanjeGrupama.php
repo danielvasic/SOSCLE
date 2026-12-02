@@ -36,6 +36,7 @@ class upravljanjeGrupama extends CI_Controller {
 	}
 	
 	public function pobrisi ($id = 0) {
+		provjeri_token_get();
 		$id = intval ($id);
 		$rez = $this->grupa->pobrisi ($id);
 		$this->grupa_korisnik->pobrisi ($id);

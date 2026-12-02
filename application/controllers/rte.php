@@ -119,8 +119,14 @@ class Rte extends CI_Controller {
 		return FALSE;
 	}
 	
+	// Pokusaj (i njegove SCORM varijable) smije citati i mijenjati samo onaj ciji je.
+	// Prije se provjeravalo samo postoji li, pa se po broju moglo dirati tudje bodove.
+	private function moj_pokusaj ($id) {
+		return $this->db->get_where('pokusaj', array ('id' => (int)$id, 'id_korisnika' => $this->logiraniKorisnik['id']), 1)->num_rows() > 0;
+	}
+
 	public function inicializiraj_sesiju ($id) {
-		if ($this->pokusaj->postoji ($id)) {
+		if ($this->moj_pokusaj ($id)) {
 			$sco_id = urldecode($this->input->get ('sco_id'));
 			$standard_datamodel = $this->daj_model_podataka($id, $sco_id);
 			header ("Content-Type: application/json;charset=ISO-8859-1");
@@ -172,7 +178,8 @@ class Rte extends CI_Controller {
 	}
 	
 	public function spasi_sesiju ($id) {
-		if ($this->pokusaj->postoji ($id)) {
+		provjeri_token_get();
+		if ($this->moj_pokusaj ($id)) {
 			$sco_id = urldecode($this->input->get('sco_id'));
 			$sco_title = urldecode($this->input->get('sco_title'));
 			
@@ -194,11 +201,15 @@ class Rte extends CI_Controller {
 	}
 	
 	public function zavrsi_sesiju ($id) {
-		if ($this->pokusaj->postoji ($id)) {
+		provjeri_token_get();
+		if ($this->moj_pokusaj ($id)) {
 			$sco_id = urldecode($this->input->get ('sco_id'));
-			$mastery_score = urldecode($this->input->get ('masteryscore'))*1;
+			$mastery_score = trim(urldecode((string)$this->input->get ('masteryscore')));
 			
-			if (isset ($mastery_score)) {
+			// Samo ako paket zadaje adlcp:masteryscore; inace ostaje status koji je javio SCO
+			// (prije je prazan masteryscore postao 0, pa je svaka lekcija bila "passed").
+			if ($mastery_score !== '' && is_numeric($mastery_score)) {
+				$mastery_score = $mastery_score * 1;
 				$rezultat = $this->scormvarijable->daj_za_sco_element($id, $sco_id, 'cmi.core.score.raw');
 				$rezultat = $rezultat['vrijednost']*1;	
 				if ($rezultat >= $mastery_score) {

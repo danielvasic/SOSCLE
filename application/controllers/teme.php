@@ -153,6 +153,7 @@ class Teme extends CI_Controller {
 	}
 	
 	public function zakljucaj_otkljucaj ($id) {
+		provjeri_token_get();
 		if ($this->tema->postoji ($id)) {
 			$tema = $this->tema->daj($id);
 			if ($tema['status'] == 'otkljucan') $status = 'zakljucan';
@@ -165,6 +166,7 @@ class Teme extends CI_Controller {
 	}
 	
 	public function brisi ($id) {
+		provjeri_token_get();
 		if ($this->tema->postoji ($id)) {
 			$tema = $this->tema->daj($id);
 			if ($tema['id_korisnika'] == $this->logiraniKorisnik['id']) {

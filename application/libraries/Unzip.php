@@ -99,7 +99,7 @@ class Unzip {
 			}
 
 			// Skip any files that are not allowed
-			if (is_array($this->_allow_extensions) AND $extension AND ! in_array($extension, $this->_allow_extensions))
+			if (is_array($this->_allow_extensions) AND $extension AND ! in_array(strtolower($extension), $this->_allow_extensions))  // SOSCLE: bez obzira na velika slova
 			{
 				continue;
 			}

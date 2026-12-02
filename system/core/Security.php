@@ -202,7 +202,7 @@ class CI_Security {
 	 */
 	public function csrf_show_error()
 	{
-		show_error('The action you have requested is not allowed.');
+		show_error('Zahtjev nije potvrđen: sigurnosna oznaka nedostaje ili je istekla. Vratite se, osvježite stranicu i pokušajte ponovno.', 403); // SOSCLE
 	}
 
 	// --------------------------------------------------------------------

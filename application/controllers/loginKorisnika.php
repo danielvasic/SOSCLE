@@ -28,25 +28,31 @@ class LoginKorisnika extends CI_Controller {
 			if ($this->provjeriPolja () === TRUE) {
 				$email = $this->input->post ('email');
 				$lozinka = $this->input->post ('lozinka');
-				$id = $this->korisnik->provjeri_login($email, $lozinka);
-				if ($id > 0) {
-					// Ponovno citanje: prijava je mozda upravo prevela md5 u bcrypt.
-					$korisnik = $this->korisnik->daj_korisnika ($id);
-					$this->korisnik->azuriraj_status ($korisnik['id'], 'online');
-					$this->korisnik->azuriraj_zadnju_aktivnost ($korisnik['id']);
-					$sesijaKorisnik = array (
-						PREFIX.'id' => $this->encrypt->encode ($korisnik['id']),
-						PREFIX.'lozinka' => $this->encrypt->encode ($korisnik['lozinka'])
-					);
-					$this->session->set_userdata($sesijaKorisnik);
-					if ($this->input->post('zapamti_me') == "TRUE") {
-						foreach ($sesijaKorisnik as $ime => $vrijednost) {
-							$this->postavi_kolacic($ime, $vrijednost, time() + self::ZAPAMTI_SEKUNDI);
-						}
-					}
-					redirect ('profil/index');
+				$ip = ip_klijenta();
+				$this->load->model('prijava');
+				if ($this->prijava->blokirano($email, $ip)) {
+					$podaci['blokirano'] = TRUE;
 				} else {
-					$podaci['loginError'] = TRUE;
+					$id = $this->korisnik->provjeri_login($email, $lozinka);
+					if ($id > 0) {
+						$this->prijava->ocisti($email);
+						// Ponovno citanje: prijava je mozda upravo prevela md5 u bcrypt.
+						$korisnik = $this->korisnik->daj_korisnika ($id);
+						$this->korisnik->azuriraj_status ($korisnik['id'], 'online');
+						$this->korisnik->azuriraj_zadnju_aktivnost ($korisnik['id']);
+						$this->session->set_userdata(array (
+							PREFIX.'id' => $this->encrypt->encode ($korisnik['id']),
+							PREFIX.'lozinka' => $this->encrypt->encode ($korisnik['lozinka'])
+						));
+						if ($this->input->post('zapamti_me') == "TRUE") {
+							// Slucajni token u bazi (models/prijava.php), ne podaci za prijavu u kolacicu.
+							$this->postavi_kolacic(PREFIX.'zapamti', $this->prijava->zapamti($korisnik['id']), time() + self::ZAPAMTI_SEKUNDI);
+						}
+						redirect ('profil/index');
+					} else {
+						$this->prijava->zabiljezi_neuspjeh($email, $ip);
+						$podaci['loginError'] = TRUE;
+					}
 				}
 			} else {
 				$podaci['error'] = TRUE;
@@ -61,7 +67,13 @@ class LoginKorisnika extends CI_Controller {
 			$this->korisnik->azuriraj_status ($korisnik['id'], 'offline');
 		}
 		$this->session->unset_userdata(array (PREFIX."id" => "", PREFIX."email" => "", PREFIX."lozinka" => ""));
-		foreach (array (PREFIX."id", PREFIX."email", PREFIX."lozinka") as $ime) {
+		$zapamceno = $this->input->cookie(PREFIX.'zapamti');
+		if ($zapamceno) {
+			$this->load->model('prijava');
+			$this->prijava->zaboravi($zapamceno);
+		}
+		// soscle_id i soscle_lozinka su stari "Zapamti me" kolacici (do 2.12.2026.).
+		foreach (array (PREFIX."zapamti", PREFIX."id", PREFIX."email", PREFIX."lozinka") as $ime) {
 			$this->postavi_kolacic($ime, "", time() - 3600);
 		}
 		redirect ('loginKorisnika/index');

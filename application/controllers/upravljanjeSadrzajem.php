@@ -40,6 +40,7 @@ class Upravljanjesadrzajem extends CI_Controller {
 						$podaci['preusmjeri'] = TRUE;
 						$podaci['uspjeh'] = TRUE;
 						$this->load->library ('unzip');
+						$this->unzip->allow(scorm_dopustene_ekstenzije());
 						$this->unzip->extract(".".$path, "./scorms/paketi/". $id . "/");
 						$this->load->view('dodajSadrzaj', $podaci);
 					}
@@ -67,6 +68,7 @@ class Upravljanjesadrzajem extends CI_Controller {
 	}
 	
 	public function brisi ($id) {
+		provjeri_token_get();
 		if (pobrisi_sadrzaj($id, $this->logiraniKorisnik)) {
 			redirect ('upravljanjeSadrzajem/index');	
 		}
@@ -88,6 +90,7 @@ class Upravljanjesadrzajem extends CI_Controller {
 								rrmdir ("./scorms/paketi/".$id);	
 								$path = $this->ucitaj_paket($id);
 								$this->load->library ('unzip');
+						$this->unzip->allow(scorm_dopustene_ekstenzije());
 								$this->unzip->extract(".".$path, "./scorms/paketi/". $id . "/");
 							} catch (Exception $e) {
 								prikazi_gresku (

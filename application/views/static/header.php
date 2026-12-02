@@ -14,6 +14,7 @@
 <link rel="icon" type="image/svg+xml" href="<?php echo base_url("stil/moj_stil/logo.svg"); ?>" />
 
 <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.js"></script>
+<script type="text/javascript" src="<?php echo base_url("js/csrf.js") . "?v=" . SOSCLE_VERZIJA; ?>"></script>
 
 
 <script type="text/javascript" src="<?php echo base_url("js/timeago.jquery.js"); ?>"></script>

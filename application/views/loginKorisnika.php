@@ -35,6 +35,12 @@
       <?php echo validation_errors(); ?>
     </div>
     <?php } ?>
+    <?php if (isset($blokirano)) { ?>
+    <div class="alert alert-error">
+      <p><b>Previše neuspjelih prijava.</b></p>
+      <p>Pokušajte ponovno za 15 minuta ili zatražite novu lozinku.</p>
+    </div>
+    <?php } ?>
     <?php if (isset($loginError) && $loginError == TRUE) { ?>
     <div class="alert alert-error">
       <button type="button" class="close" data-dismiss="alert">×</button>

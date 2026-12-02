@@ -31,6 +31,8 @@ class korisnik extends CI_Model {
 	public function postavi_lozinku ($id, $lozinka) {
 		$this->db->where('id', $id);
 		$this->db->update('korisnik', array('lozinka' => password_hash($lozinka, PASSWORD_DEFAULT)));
+
+		$this->zaboravi_racunala($id);
 	}
 
 	public function daj_po_emailu ($email) {
@@ -45,17 +47,38 @@ class korisnik extends CI_Model {
 	public function je_logiran () {
 		$id = $this->session->userdata(PREFIX.'id');
 		$lozinka = $this->session->userdata(PREFIX.'lozinka');
-		if (!$id) {
-			// "Zapamti me": isti podaci u trajnom kolacicu (vidi loginKorisnika).
-			$id = $this->input->cookie(PREFIX.'id');
-			$lozinka = $this->input->cookie(PREFIX.'lozinka');
+		if ($id && $lozinka) {
+			$id = $this->provjeri_sesiju($this->encrypt->decode($id), $this->encrypt->decode($lozinka));
+		} else {
+			$id = $this->iz_zapamcenog();
 		}
-		if (!$id || !$lozinka) return FALSE;
-		$id = $this->provjeri_sesiju($this->encrypt->decode($id), $this->encrypt->decode($lozinka));
 		if ($id < 0) return FALSE;
 		$this->id = $id;
 		$this->azuriraj_zadnju_aktivnost($id);
 		return TRUE;
+	}
+
+	// "Zapamti me": slucajni token iz kolacica (vidi models/prijava.php); vrijedi li, otvara novu sesiju.
+	private function iz_zapamcenog () {
+		$kolacic = $this->input->cookie(PREFIX.'zapamti');
+		if (!$kolacic) return -1;
+		$CI =& get_instance();
+		$CI->load->model('prijava');
+		$id = $CI->prijava->provjeri_zapamceno($kolacic);
+		if (!$id) return -1;
+		$korisnik = $this->daj_korisnika($id);
+		if (!$korisnik) return -1;
+		$this->session->set_userdata(array (
+			PREFIX.'id' => $this->encrypt->encode($korisnik['id']),
+			PREFIX.'lozinka' => $this->encrypt->encode($korisnik['lozinka'])
+		));
+		return (int)$korisnik['id'];
+	}
+
+	private function zaboravi_racunala ($id_korisnika) {
+		$CI =& get_instance();
+		$CI->load->model('prijava');
+		$CI->prijava->zaboravi_sve($id_korisnika);
 	}
 	
 	public function dodaj_korisnika ($ime, $prezime, $email, $lozinka, $uloga, $grad, $avatar = "", $opis = "") {
@@ -159,7 +182,10 @@ class korisnik extends CI_Model {
 			'opis' => $opis
 		);
 		
-		if ($lozinka != "") $spasi_korisnika['lozinka'] = password_hash($lozinka, PASSWORD_DEFAULT);
+		if ($lozinka != "") {
+			$spasi_korisnika['lozinka'] = password_hash($lozinka, PASSWORD_DEFAULT);
+			$this->zaboravi_racunala($id);
+		}
 		
 		$this->db->where('id', $id);
 		$this->db->update('korisnik', $spasi_korisnika);

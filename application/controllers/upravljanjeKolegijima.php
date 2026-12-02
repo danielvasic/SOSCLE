@@ -89,6 +89,7 @@ class UpravljanjeKolegijima extends CI_Controller {
 	} 
 	
 	public function brisi ($id) {
+		provjeri_token_get();
 		if ($this->kolegij->postoji ($id)) {
 			$kolegij = $this->kolegij->daj ($id);
 

@@ -81,6 +81,7 @@ class UpravljanjeKorisnicima extends CI_Controller {
 	
 
 	public function brisi ($idKorisnika) {
+		provjeri_token_get();
 			$podaci['logiraniKorisnik'] =$this->logiraniKorisnik;	
 			$id = intval ($idKorisnika);
 			if ($this->korisnik->postoji_korisnik($id)) {

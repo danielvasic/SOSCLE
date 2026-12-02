@@ -45,7 +45,7 @@ $this->load->view('static/header', $podaci);
 				<a class="btn active" href="javascript:void(0)" rel="tooltip" id="zatvori" title="Otvori temu"><span class="icon icon-lock"></span>&nbsp;</a>
 <?php } ?>
                 <a class="btn" rel="tooltip" href="javascript:void(0)" id="uredi" name="<?php echo $tema['id_foruma']; ?>" title="Uredi temu"><span class="icon icon-edit"></span>&nbsp;</a>
-                <a class="btn" rel="tooltip" href="<?php echo site_url('teme/brisi/'.$tema['id']); ?>" title="Briši temu"><span class="icon icon-trash"></span>&nbsp;</a>
+                <a class="btn brisi" rel="tooltip" href="<?php echo site_url('teme/brisi/'.$tema['id']); ?>" title="Briši temu"><span class="icon icon-trash"></span>&nbsp;</a>
 <?php } else {?>
 				<a class="btn disabled" href="javascript:void(0)" rel="tooltip" title="Zatvori temu"><span class="icon icon-lock"></span>&nbsp;</a>
                 <a class="btn disabled" href="javascript:void(0)" id="uredi" rel="tooltip" title="Uredi temu"><span class="icon icon-edit"></span>&nbsp;</a>

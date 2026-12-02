@@ -271,7 +271,8 @@ $config['sess_time_to_update']	= 300;
 */
 $config['cookie_prefix']	= "";
 $config['cookie_domain']	= "";
-$config['cookie_path']		= "/";
+// "; SameSite=Lax" je trik za PHP 5.6 (setcookie nema tu opciju): kolacici ne idu uz tudje POST zahtjeve.
+$config['cookie_path']		= "/; SameSite=Lax";
 $config['cookie_secure']	= (strpos($config['base_url'], 'https://') === 0);
 
 /*
@@ -297,9 +298,10 @@ $config['global_xss_filtering'] = FALSE;
 | 'csrf_cookie_name' = The cookie name
 | 'csrf_expire' = The number in seconds the token should expire.
 */
-$config['csrf_protection'] = FALSE;
-$config['csrf_token_name'] = 'csrf_test_name';
-$config['csrf_cookie_name'] = 'csrf_cookie_name';
+// Svaki POST mora nositi oznaku iz kolacica soscle_csrf; js/init.javascript.js je dodaje formama i AJAX-u.
+$config['csrf_protection'] = TRUE;
+$config['csrf_token_name'] = 'soscle_csrf';
+$config['csrf_cookie_name'] = 'soscle_csrf';
 $config['csrf_expire'] = 7200;
 
 /*
