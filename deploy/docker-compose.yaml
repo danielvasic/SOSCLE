@@ -9,7 +9,7 @@ services:
     volumes:
       - ..:/var/www/html
     environment:
-      SOSCLE_ENV: production
+      SOSCLE_ENV: ${SOSCLE_ENV:-production}
       SOSCLE_BASE_URL: ${SOSCLE_BASE_URL}
       SOSCLE_ENCRYPTION_KEY: ${SOSCLE_ENCRYPTION_KEY}
       SOSCLE_DB_HOST: soscle-db

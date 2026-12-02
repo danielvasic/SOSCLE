@@ -22,7 +22,7 @@ if [ ! -f .env ]; then
 fi
 umask 022
 NAME=$(grep '^SOSCLE_NAME=' .env | cut -d= -f2); NAME=${NAME:-soscle}
-mkdir -p ../scorms/paketi ../application/cache
+mkdir -p ../scorms/paketi ../application/cache/sessions
 sudo chown -R 33:33 ../application/config ../application/logs ../application/cache ../avatari ../scorms
 $DOCKER compose -p "$NAME" up -d --build
 for i in $(seq 1 30); do

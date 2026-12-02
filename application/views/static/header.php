@@ -68,7 +68,7 @@
                 	<li class="dropdown">
                     	<a class="dropdown-toggle" data-toggle="dropdown" href="#"><?php echo $logiraniKorisnik['ime']. " " .$logiraniKorisnik['prezime']; ?><b class="caret"></b></a>
                     	<ul class="dropdown-menu">
-							<?php generirajMeni($logiraniKorisnik['uloga'], $aktivan); ?>
+							<?php generirajMeni($logiraniKorisnik['uloga'], isset($aktivan) ? $aktivan : ''); ?>
                         </ul>
                     </li>
                 </ul>

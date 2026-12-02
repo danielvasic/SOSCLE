@@ -82,7 +82,7 @@ if (!function_exists ('zadnji_post')) {
 			$CI->db->order_by ('id', 'DESC');
 			$upit = $CI->db->get('post');
 			$red = $upit->row_array();
-			if (count ($red)) {
+			if (!empty ($red)) {
 				$url = site_url("postovi/index/".$red['id_teme']);
 				return sprintf ('<a href="%s">%s</a><br />Autor: %s<br />%s', 
 				$url,

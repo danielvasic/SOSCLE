@@ -7,7 +7,7 @@ SCORM compliant learning management system
 Docker
 ------
 
-SOSCLE je pisan za PHP 5.3 i stari `mysql_*` API, pa u `deploy/` vrti na PHP 5.6 + Apache uz MariaDB.
+SOSCLE u `deploy/` radi na CodeIgniteru 3.1.13 i PHP-u 8.3 (Apache) uz MariaDB.
 
     cd deploy
     SOSCLE_BASE_URL=https://soscle.example.org/ SOSCLE_BIND=127.0.0.1:8090 sh init.sh
