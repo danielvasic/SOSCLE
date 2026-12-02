@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 40" role="img" aria-label="SOSCLE">
+  <path d="M24 2 2 12l22 10 22-10L24 2Z" fill="#2563eb"/>
+  <path d="M10 17v9c0 4 6.3 8 14 8s14-4 14-8v-9l-14 6.4L10 17Z" fill="#1d4ed8"/>
+  <path d="M42 13.8V27" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="42" cy="29" r="2.6" fill="#2563eb"/>
+</svg>

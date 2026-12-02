@@ -80,7 +80,7 @@ class Teme extends CI_Controller {
 								'url_korisnika' => urlencode (site_url('profil/pogledaj/'. $this->logiraniKorisnik['id'])),
 								'ime_korisnika' => $this->logiraniKorisnik['ime'] . " " . $this->logiraniKorisnik['prezime'], 
 								'url_slike' => urlencode (base_url ('stil/moj_stil/chat.png')),
-								'datum' => date ("Y-m-d G:i:s")
+								'datum' => date ("Y-m-d H:i:s")
 							)
 						);
 					} else {

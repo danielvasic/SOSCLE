@@ -40,7 +40,7 @@ class UpravljanjeProfilom extends CI_Controller {
 				if ($nova_lozinka) {
 					$lozinka = $this->input->post('nova_lozinka');
 				} else {
-					$lozinka = $this->logiraniKorisnik['lozinka'];	
+					$lozinka = ""; // prazno = lozinka se ne mijenja (model sam hashira novu)
 				}
 				$grad = $this->input->post('grad');
 				$opis = $this->input->post('opis');
@@ -53,13 +53,13 @@ class UpravljanjeProfilom extends CI_Controller {
 				}
 				
 				$this->korisnik->uredi_korisnika ($this->logiraniKorisnik['id'], $ime, $prezime, $email, $lozinka, $this->logiraniKorisnik['uloga'], $grad, $avatar, $opis);
-				if ($nova_lozinka == FALSE) {
-				$podaci['uspjeh'] = TRUE;
 				$podaci['korisnik'] = $this->korisnik->daj_korisnika($this->logiraniKorisnik['id']);
-				$this->load->view ('urediProfil', $podaci);
-				} else {
-					redirect('loginKorisnika/index');	
+				if ($nova_lozinka) {
+					// Nova lozinka mijenja hash u sesiji; bez ovoga bi se korisnik odjavio.
+					$this->session->set_userdata(PREFIX.'lozinka', $this->encrypt->encode($podaci['korisnik']['lozinka']));
 				}
+				$podaci['uspjeh'] = TRUE;
+				$this->load->view ('urediProfil', $podaci);
 			} else {
 				$podaci['greska'] = TRUE;
 				$podaci['korisnik'] = $this->korisnik->daj_korisnika($this->logiraniKorisnik['id']);
@@ -145,8 +145,8 @@ class UpravljanjeProfilom extends CI_Controller {
 			$this->form_validation->set_rules ("prezime", "Prezime", "trim|required|xss_clean|min_length[3]|max_length[25]");
 			$this->form_validation->set_rules ("email", "Email", "trim|required|valid_email|callback_provjeriMail");
 			if ($nova_lozinka == TRUE) {
-				$this->form_validation->set_rules ("stara_lozinka", "Stara lozinka", "trim|required|min_length[6]|md5|callback_provjeriLozinku");
-				$this->form_validation->set_rules ("nova_lozinka", "Nova lozinka", "trim|required|min_length[6]|md5");
+				$this->form_validation->set_rules ("stara_lozinka", "Stara lozinka", "trim|required|callback_provjeriLozinku");
+				$this->form_validation->set_rules ("nova_lozinka", "Nova lozinka", "trim|required|min_length[8]");
 			}
 
 			$this->form_validation->set_rules ("grad", "Grad", "trim|required|xss_clean|min_length[3]|max_length[25]");

@@ -33,7 +33,7 @@ $this->load->view('static/header', $podaci);
                     	<b><a href="<?php echo site_url('teme/index/'.$forum['id_foruma']); ?>"><?php echo $forum['ime_foruma'] ?></a></b>
                         <p><?php echo $forum['opis_foruma'] ?></p>
                 </td>
-                <td><a href="<?php echo site_url ('profilKorisnika/'. $forum['id_korisnika'] ) ?>"><?php echo $forum['ime_korisnika'] .  " " . $forum['prezime'] ?></a></td>
+                <td><a href="<?php echo site_url ('profil/pogledaj/'. $forum['id_korisnika'] ) ?>"><?php echo $forum['ime_korisnika'] .  " " . $forum['prezime'] ?></a></td>
                 <td><span class="label label-danger"><?php echo broj_tema($forum['id_foruma']); ?></span></td>
                 <td><span class="label label-danger"><?php echo broj_postova_forum($forum['id_foruma']); ?></span></td>
                 <td><?php echo zadnja_tema($forum['id_foruma']) ?></td>

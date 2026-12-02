@@ -29,7 +29,7 @@ if ( ! function_exists('generirajMeni')) {
 						  'odjava' => 'Odjavi se');
 		
 		$linkovi = array ('kolegiji' => 'upravljanjeKolegijima/index', 
-						  'sadrzaji' => 'upravljanjesadrzajem/index', 
+						  'sadrzaji' => 'upravljanjeSadrzajem/index', 
 						  'grupe' => 'upravljanjeGrupama/index', 
 						  'korisnici' => 'upravljanjeKorisnicima/index', 
 						  'forumi' => 'upravljanjeForumima/index', 

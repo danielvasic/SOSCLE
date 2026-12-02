@@ -49,15 +49,8 @@ class Rte extends CI_Controller {
 			
 			$manifest = new Imsmanifest();
 			$manifest->init ('scorms/paketi/'.$id.'/imsmanifest.xml');
-			$pageURL = 'http';
-			if (isset($_SERVER["HTTPS"])) {$pageURL .= "s";}
-			$pageURL .= "://";
-			if ($_SERVER["SERVER_PORT"] != "80") {
-				$pageURL .= $_SERVER["SERVER_NAME"].":".$_SERVER["SERVER_PORT"];
-			} else {
-				$pageURL .= $_SERVER["SERVER_NAME"];
-			}
-			$podaci ['path'] = $pageURL.'/soscle/scorms/paketi/'.$id;
+			// Prije je adresa bila sastavljena rucno s fiksnim /soscle/ (lokalni XAMPP), pa SCO-ovi nigdje drugdje nisu radili.
+			$podaci ['path'] = rtrim(base_url('scorms/paketi/'.$id), '/');
 			$podaci ['resources'] = $manifest->getResource();
 			$org = $manifest->getOrganization();
 			$default = $manifest->getDefaultOrganization();

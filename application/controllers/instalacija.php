@@ -169,7 +169,7 @@ class Instalacija extends CI_Controller {
 		
 		$this->form_validation->set_rules ('ime', 'Ime', 'required|xss_clean|trim|min_length[4]|max_length[25]');	
 		$this->form_validation->set_rules ('prezime', 'Prezime', 'required|xss_clean|trim|min_length[4]|max_length[25]');	
-		$this->form_validation->set_rules ('lozinka', 'Lozinka', 'md5|required');
+		$this->form_validation->set_rules ('lozinka', 'Lozinka', 'required|min_length[8]');
 		$this->form_validation->set_rules ('grad', 'Grad', 'required|min_length[2]|max_length[25]');	
 		$this->form_validation->set_rules ('email', 'Email', 'required|xss_clean|trim|valid_email');
 		return $this->form_validation->run();	

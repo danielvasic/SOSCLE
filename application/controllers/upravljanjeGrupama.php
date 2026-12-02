@@ -63,7 +63,7 @@ class upravljanjeGrupama extends CI_Controller {
 				} else {
 					$podaci ['url'] = 'upravljanjeGrupama/index';
 					$podaci ['preusmjeri'] = TRUE;
-					$podaci ['greska'] = 'Graška prilikom dodavanja u bazu podataka, molimo pokušajte ponovo.';
+					$podaci ['greska'] = 'GraÅ¡ka prilikom dodavanja u bazu podataka, molimo pokuÅ¡ajte ponovo.';
 				}
 			} else {
 				$podaci['greska'] = TRUE;
@@ -110,7 +110,7 @@ class upravljanjeGrupama extends CI_Controller {
 		$korisnici = $this->grupa_korisnik->daj_korisnike_za_dodati ($id);
 		foreach ($korisnici as $red) {
 			$resp['id'] = $red['id'];
-			$resp['url'] = urlencode(site_url('profilKorisnika/'.$red['id']));
+			$resp['url'] = urlencode(site_url('profil/pogledaj/'.$red['id']));
 			$resp['puno_ime'] = $red['ime'] . " " . $red['prezime'];
 			array_push ($json, $resp);
 		}
@@ -123,7 +123,7 @@ class upravljanjeGrupama extends CI_Controller {
 		$korisnici = $this->grupa_korisnik->daj_korisnike_za_brisati ($id);
 		foreach ($korisnici as $red) {
 			$resp['id'] = $red['id'];
-			$resp['url'] = urlencode(site_url('profilKorisnika/'.$red['id']));
+			$resp['url'] = urlencode(site_url('profil/pogledaj/'.$red['id']));
 			$resp['puno_ime'] = $red['ime'] . " " . $red['prezime'];
 			array_push ($json, $resp);
 		}
@@ -140,7 +140,7 @@ class upravljanjeGrupama extends CI_Controller {
 			}
 			echo json_encode (array ("uspjeh" => 1,'broj_korisnika' => $this->grupa_korisnik->broj_korisnika($id_grupe)));
 		} else {
-			echo json_encode (array ("uspjeh" => 0,'greska' => "Došlo je do greške."));
+			echo json_encode (array ("uspjeh" => 0,'greska' => "DoÅ¡lo je do greÅ¡ke."));
 		}
 	}
 	
@@ -154,7 +154,7 @@ class upravljanjeGrupama extends CI_Controller {
 			}
 			echo json_encode (array ("uspjeh" => 1,'broj_korisnika' => $this->grupa_korisnik->broj_korisnika($id_grupe)));
 		} else {
-			echo json_encode (array ("uspjeh" => 0,'greska' => "Došlo je do greške."));
+			echo json_encode (array ("uspjeh" => 0,'greska' => "DoÅ¡lo je do greÅ¡ke."));
 		}
 	}
 	

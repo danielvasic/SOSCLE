@@ -1,5 +1,5 @@
 <?php 
-$podaci = array ('naslov' => "Dodaj grupu", 'logiraniKorisnik' => $logiraniKorisnik, 'aktivan' => 'grupe');
+$podaci = array ('naslov' => "Uredi grupu", 'logiraniKorisnik' => $logiraniKorisnik, 'aktivan' => 'grupe');
 $this->load->view('static/header', $podaci);
 if (isset ($preusmjeri) ) { 
 ?>

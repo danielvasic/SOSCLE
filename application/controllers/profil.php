@@ -36,6 +36,8 @@ class Profil extends CI_Controller {
 		$podaci['logiraniKorisnik']= $this->logiraniKorisnik;
 		$podaci['korisnik'] = $this->logiraniKorisnik;
 		$podaci['lekcije'] = $this->daj_lekcije($this->logiraniKorisnik['id']);
+		// Vlastiti profil prije nije punio grupe i kolegije, pa su naslovi stajali prazni.
+		$podaci = array_merge($podaci, $this->grupe_i_kolegiji($this->logiraniKorisnik));
 
 		$this->load->view('profilKorisnika', $podaci);
 	}
@@ -143,37 +145,31 @@ class Profil extends CI_Controller {
 		return $aktivnosti;
 	}
 	
+	// Grupe korisnika i kolegiji tih grupa (administrator nije u grupama).
+	private function grupe_i_kolegiji ($korisnik) {
+		if ($korisnik['uloga'] == "Administrator") return array ();
+		$grupe = array ();
+		$kolegiji = array ();
+		foreach ($this->grupa_korisnik->daj_grupe_za_korisnika($korisnik['id']) as $grupa_baza) {
+			$grupa_zapis = $this->grupa->daj_grupu($grupa_baza['id_grupe']);
+			$grupe[] = array ('ime' => $grupa_zapis['ime']);
+			foreach ($this->grupa_kolegij->daj_kolegije_za_grupu($grupa_baza['id_grupe']) as $kolegij_baza) {
+				$kolegij_zapis = $this->kolegij->daj ($kolegij_baza['id_kolegija']);
+				$kolegiji[$kolegij_zapis['id']] = array (
+					'ime' => $kolegij_zapis['ime'],
+					'url' => site_url ('kolegiji/index/'.$kolegij_zapis['id'])
+				);
+			}
+		}
+		return array ('grupe' => $grupe, 'kolegiji' => array_values($kolegiji));
+	}
+
 	public function pogledaj ($id) {
 		if ($this->korisnik->postoji_korisnik ($id)) {
 			$podaci['logiraniKorisnik']= $this->logiraniKorisnik;
 			$podaci['korisnik'] = $this->korisnik->daj_korisnika($id);
 			$podaci['lekcije'] = $this->daj_lekcije($id);
-			if ($podaci['korisnik']['uloga'] != "Administrator" ) {
-				$grupe_baza = $this->grupa_korisnik->daj_grupe_za_korisnika($podaci['korisnik']['id']);
-				$grupe = array ();
-				$kolegiji = array ();
-				foreach ($grupe_baza as $grupa_baza) {
-					$grupa_zapis = $this->grupa->daj_grupu($grupa_baza['id_grupe']);
-					$grupa = array (
-						'ime' => $grupa_zapis['ime']
-					);	
-					
-					array_push ($grupe, $grupa);
-					$kolegiji_baza = $this->grupa_kolegij->daj_kolegije_za_grupu($grupa_baza['id_grupe']);
-					
-					foreach ($kolegiji_baza as $kolegij_baza) {
-						$kolegij_zapis = $this->kolegij->daj ($kolegij_baza['id_kolegija']);
-						$kolegij = array (
-							'ime' => $kolegij_zapis['ime'],
-							'url' => site_url ('kolegiji/index/'.$kolegij_zapis['id'])
-						);
-						array_push ($kolegiji, $kolegij);
-					}
-				}
-				
-				$podaci['grupe'] = $grupe;
-				$podaci['kolegiji'] = $kolegiji;
-			}
+			$podaci = array_merge($podaci, $this->grupe_i_kolegiji($podaci['korisnik']));
 	
 			$this->load->view('profilKorisnika', $podaci);
 		} else {

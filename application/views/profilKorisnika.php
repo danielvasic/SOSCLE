@@ -28,7 +28,7 @@ $this->load->view('static/header', $podaci);
         <fieldset>
           <div class="control-group">
             <div class="control-label"> <b>Uloga</b> </div>
-            <div class="controls"><?php echo $korisnik['uloga']; ?></div>
+            <div class="controls"><?php echo naziv_uloge($korisnik['uloga']); ?></div>
           </div>
           <div class="control-group">
             <div class="control-label"> <b>E-mail</b> </div>
@@ -58,7 +58,7 @@ $this->load->view('static/header', $podaci);
               <?php 
 						if (isset ($kolegiji)) {foreach ($kolegiji as $kolegij) {
 					?>
-              <a href="<?php echo $kolegij['url'] ?>"><?php echo $kolegij['ime'] ?></a>
+              <a class="kolegij-poveznica" href="<?php echo $kolegij['url'] ?>"><?php echo $kolegij['ime'] ?></a>
               <?php 
 					}}
 					?>
@@ -68,7 +68,7 @@ $this->load->view('static/header', $podaci);
           <div class="control-group">
             <div class="control-label"> <b>Zadnji pristup sustavu</b> </div>
             <div class="controls">
-              <p><?php echo $korisnik['zadnja_aktivnost']; ?></p>
+              <p><?php echo hr_datum($korisnik['zadnja_aktivnost']); ?></p>
             </div>
           </div>
         </fieldset>
@@ -119,7 +119,7 @@ $this->load->view('static/header', $podaci);
   </div>
 </div>
 <div id="chatovi"></div>
-<script type="text/javascript" src="<?php echo base_url('js/chat.js'); ?>"></script> 
+<!-- chat.js se ucitava u static/footer.php --> 
 <script type="text/javascript">
 $("body").ajaxSuccess (function () {
 	$(".ago").timeago();	

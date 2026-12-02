@@ -1,6 +1,7 @@
 <?php
-session_start();
 class LoginKorisnika extends CI_Controller {
+	const ZAPAMTI_SEKUNDI = 2592000; // "Zapamti me": 30 dana
+
 	public function __construct () {
 		parent::__construct();
 		$this->load->library('form_validation');
@@ -8,148 +9,152 @@ class LoginKorisnika extends CI_Controller {
 		$this->load->library('session');
 		$this->load->library('encrypt');
 		$this->load->helper('url');
-		
+
 		$this->config->load('instalacija');
 		if ($this->config->item('instalirano') == "FALSE") {
 			redirect ('instalacija/index');
 		}
-	}	
-	
+	}
+
 	public function index () {
 		$podaci = array (
 			'error' => FALSE,
 			'potvrda' => FALSE
 		);
-		$id = $this->korisnik->je_logiran();
-		if ($id) {
-			redirect ('profil');
-			$this->korisnik->azuriraj_status ($korisnik['id'], 'online');
-			$this->korisnik->azuriraj_zadnju_aktivnost ($id);
+		if ($this->korisnik->je_logiran()) {
+			redirect ('profil/index');
 		}
 		if (count ($_POST)) {
-			$podaci['error'] = TRUE;
 			if ($this->provjeriPolja () === TRUE) {
-				$podaci['error'] = FALSE;
 				$email = $this->input->post ('email');
 				$lozinka = $this->input->post ('lozinka');
-				//echo $lozinka;
-				$zapamti_me = $this->input->post('zapamti_me');
 				$id = $this->korisnik->provjeri_login($email, $lozinka);
 				if ($id > 0) {
+					// Ponovno citanje: prijava je mozda upravo prevela md5 u bcrypt.
 					$korisnik = $this->korisnik->daj_korisnika ($id);
 					$this->korisnik->azuriraj_status ($korisnik['id'], 'online');
 					$this->korisnik->azuriraj_zadnju_aktivnost ($korisnik['id']);
 					$sesijaKorisnik = array (
 						PREFIX.'id' => $this->encrypt->encode ($korisnik['id']),
-						PREFIX.'email' => $this->encrypt->encode ($korisnik['email']),
 						PREFIX.'lozinka' => $this->encrypt->encode ($korisnik['lozinka'])
 					);
-					
 					$this->session->set_userdata($sesijaKorisnik);
-					if ($zapamti_me == "TRUE") {
-						foreach ($sesijaKorisnik as $key => $value)
-							$this->input->cookie($key, $value);
+					if ($this->input->post('zapamti_me') == "TRUE") {
+						foreach ($sesijaKorisnik as $ime => $vrijednost) {
+							$this->postavi_kolacic($ime, $vrijednost, time() + self::ZAPAMTI_SEKUNDI);
+						}
 					}
-					$podaci['success'] = TRUE;
-					$this->load->view ('loginKorisnika', $podaci);
+					redirect ('profil/index');
 				} else {
 					$podaci['loginError'] = TRUE;
-					$this->load->view ('loginKorisnika', $podaci);
 				}
 			} else {
 				$podaci['error'] = TRUE;
-				$this->load->view ('loginKorisnika', $podaci);	
 			}
-		} else {
-			
-			$this->load->view ('loginKorisnika', $podaci);	
-		}	
+		}
+		$this->load->view ('loginKorisnika', $podaci);
 	}
-	
-	public function odlogiraj () {
-		$this->load->helper('cookie');
-		
-		if($this->korisnik->je_logiran()) {
-			$korisnik = $this->korisnik->daj_logiranog_korisnika();
-		} else {
-			die();
-		}
 
-		$this->korisnik->azuriraj_status ($korisnik['id'], 'offline');
-		$session = array (
-			PREFIX."id" => "",
-			PREFIX."email" => "",
-			PREFIX."lozinka" => "",
-		);
-		if($this->session->userdata(PREFIX.'id'))
-		{
-			$this->session->unset_userdata($session);
+	public function odlogiraj () {
+		if ($this->korisnik->je_logiran()) {
+			$korisnik = $this->korisnik->daj_logiranog_korisnika();
+			$this->korisnik->azuriraj_status ($korisnik['id'], 'offline');
 		}
-		if($this->input->cookie('id'))
-		{
-			foreach($session as $key => $value)
-				delete_cookie($key);
-		}	
+		$this->session->unset_userdata(array (PREFIX."id" => "", PREFIX."email" => "", PREFIX."lozinka" => ""));
+		foreach (array (PREFIX."id", PREFIX."email", PREFIX."lozinka") as $ime) {
+			$this->postavi_kolacic($ime, "", time() - 3600);
+		}
 		redirect ('loginKorisnika/index');
 	}
-	
+
+	// Zahtjev za novom lozinkom (AJAX s prijave). Odgovor je uvijek isti, da se po njemu
+	// ne moze pogoditi postoji li racun; lozinka se ne mijenja dok vlasnik ne otvori poveznicu.
 	public function vratiLozinku () {
-		$email = $this->input->post('email');
-		if ($email != "") {
-			if ($this->korisnik->postoji_mail($email)) {
-				$config = array(
-					// SMTP iz instalacija.php (u Dockeru iz deploy/.env); bez njega PHP mail(), koji u kontejneru ne radi.
-					'protocol' => $this->config->item('smtp_host') ? 'smtp' : 'mail',
-					'smtp_host' => $this->config->item('smtp_host'),
-					'smtp_user' => $this->config->item('smtp_user'),
-					'smtp_pass' => $this->config->item('smtp_pass'),
-					'smtp_port' => $this->config->item('smtp_port'),
-					'smtp_timeout' => 10,
-					'newline' => "\r\n",
-					'crlf' => "\r\n",
-					'mailtype'  => $this->config->item('mailtype'), 
-					'charset'   => $this->config->item('charset')
-				);
-					
-				$this->load->library('email', $config);
-				
-				$lozinka = $this->generatorLozinke(rand(6, 15));
-				try {
-					$this->korisnik->azuriraj_lozinku ($email, $lozinka);
-				} catch (Exception $e) {
-					echo json_encode (array ("greska" => 1, "poruka" => $e->getMessage()));	
-				}
-				
-				$this->email->to($email);
-				$this->email->from($this->config->item('smtp_user'));
-				$this->email->subject("Zahtjev za novom lozinkom");
-				$this->email->message("<h3>Pozdrav!</h3><p>Primili smo zahtjev za novom lozinkom na sustavu SOSCLE, Va�a nova lozinka je " . $lozinka . "<br /> Sada se mo�ete ponovo prijaviti na sustav <a href=\"" . site_url('loginKorisnika/index') . "\">ovdje</a> sa ovom email adresom.");
-
-
-				$result = $this->email->send();
-
-				if ($result) { 
-					echo json_encode (array ("greska" => 0)); 
-				} else {
-					echo json_encode (array ("greska" => 1, "tekst" => "Sustav nije uspio poslati poruiku na email adresu."));
-
-				} 	
-			} else {
-				echo json_encode (array ("greska" => 1));	
+		$email = trim((string)$this->input->post('email'));
+		if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+			echo json_encode (array ("greska" => 1, "tekst" => "Upišite ispravnu email adresu."));
+			return;
+		}
+		$korisnik = $this->korisnik->daj_po_emailu($email);
+		if ($korisnik) {
+			$this->load->model('reset_lozinke');
+			$token = $this->reset_lozinke->stvori($korisnik['id']);
+			if ($token !== NULL && !$this->posalji_poveznicu($korisnik, $token)) {
+				log_message('error', 'Reset lozinke: mail za korisnika ' . $korisnik['id'] . ' nije poslan.');
 			}
 		}
+		echo json_encode (array ("greska" => 0));
 	}
-	
-	private function generatorLozinke ($duljina = 6) {
-		return substr(md5(rand().rand()), 0, $duljina);
+
+	// Stranica s poveznice iz maila: nova lozinka dvaput.
+	public function novaLozinka ($token = '') {
+		$this->load->model('reset_lozinke');
+		$zahtjev = $this->reset_lozinke->provjeri($token);
+		$podaci = array ('token' => $token, 'vazeca' => $zahtjev !== NULL);
+		if ($zahtjev !== NULL && count($_POST)) {
+			$this->form_validation->set_message ('required', 'Polje %s je obavezno.');
+			$this->form_validation->set_message ('min_length', '%s mora imati barem 8 znakova.');
+			$this->form_validation->set_message ('matches', 'Lozinke se ne podudaraju.');
+			$this->form_validation->set_rules ('lozinka', 'Nova lozinka', 'required|min_length[8]');
+			$this->form_validation->set_rules ('ponovi', 'Ponovljena lozinka', 'required|matches[lozinka]');
+			if ($this->form_validation->run() === TRUE) {
+				$this->korisnik->postavi_lozinku($zahtjev['id_korisnika'], $this->input->post('lozinka'));
+				$this->reset_lozinke->iskoristi($zahtjev['id_korisnika']);
+				$this->session->unset_userdata(array (PREFIX."id" => "", PREFIX."lozinka" => ""));
+				$podaci['gotovo'] = TRUE;
+			} else {
+				$podaci['greske'] = validation_errors();
+			}
+		}
+		$this->load->view ('novaLozinka', $podaci);
 	}
-	
+
+	private function posalji_poveznicu ($korisnik, $token) {
+		$poveznica = site_url('loginKorisnika/novaLozinka/' . $token);
+		$naslov = "SOSCLE: postavljanje nove lozinke";
+		$poruka = "<p>Pozdrav " . htmlspecialchars($korisnik['ime'], ENT_QUOTES, 'UTF-8') . ",</p>"
+			. "<p>netko je zatražio novu lozinku za vaš račun na sustavu SOSCLE. Novu lozinku postavite ovdje:</p>"
+			. "<p><a href=\"" . $poveznica . "\">" . $poveznica . "</a></p>"
+			. "<p>Poveznica vrijedi sat vremena i može se iskoristiti samo jednom. "
+			. "Ako niste vi tražili novu lozinku, zanemarite ovu poruku: stara lozinka i dalje vrijedi.</p>";
+
+		// Razvoj: SOSCLE_MAIL_LOG=1 sprema poruku u application/logs umjesto slanja.
+		if (getenv('SOSCLE_MAIL_LOG')) {
+			$datoteka = APPPATH . 'logs/mail-' . date('Ymd-His') . '-' . $korisnik['id'] . '.html';
+			return file_put_contents($datoteka, "<!-- za: " . $korisnik['email'] . " | " . $naslov . " -->\n" . $poruka) !== FALSE;
+		}
+
+		$this->load->library('email', array (
+			// SMTP iz instalacija.php (u Dockeru iz deploy/.env); bez njega PHP mail(), koji u kontejneru ne radi.
+			'protocol' => $this->config->item('smtp_host') ? 'smtp' : 'mail',
+			'smtp_host' => $this->config->item('smtp_host'),
+			'smtp_user' => $this->config->item('smtp_user'),
+			'smtp_pass' => $this->config->item('smtp_pass'),
+			'smtp_port' => $this->config->item('smtp_port'),
+			'smtp_timeout' => 10,
+			'newline' => "\r\n",
+			'crlf' => "\r\n",
+			'mailtype' => 'html',
+			'charset' => 'utf-8'
+		));
+		$this->email->to($korisnik['email']);
+		$this->email->from($this->config->item('smtp_user'), 'SOSCLE');
+		$this->email->subject($naslov);
+		$this->email->message($poruka);
+		return $this->email->send();
+	}
+
+	private function postavi_kolacic ($ime, $vrijednost, $istjece) {
+		setcookie($ime, $vrijednost, $istjece, $this->config->item('cookie_path'), $this->config->item('cookie_domain'),
+			(bool)$this->config->item('cookie_secure'), TRUE);
+	}
+
 	public function provjeriPolja (){
 		$this->form_validation->set_message ('required', 'Polje %s je obavezno');
 		$this->form_validation->set_rules ("email", "Email", "trim|xss_clean|required|valid_email");
-		$this->form_validation->set_rules ("lozinka", "Lozinka", "trim|xss_clean|required|md5");
+		$this->form_validation->set_rules ("lozinka", "Lozinka", "required");
 		return $this->form_validation->run();
 	}
-	
+
 }
 ?>

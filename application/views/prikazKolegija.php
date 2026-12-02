@@ -1,5 +1,5 @@
 <?php 
-	$podaci = array ('naslov' => "Dodaj korisnika", 'logiraniKorisnik' => $logiraniKorisnik, 'aktivan' => 'none', 'id_kolegija' => $kolegij['id']);
+	$podaci = array ('naslov' => $kolegij['ime'], 'logiraniKorisnik' => $logiraniKorisnik, 'aktivan' => 'none', 'id_kolegija' => $kolegij['id']);
 	$this->load->view('static/header', $podaci); 
 ?>
 

@@ -27,7 +27,7 @@ $this->load->view('static/header', $podaci);
                 <td><?php echo $grupa['ime']; ?></td>
                 <td style="text-align:justify;"><p><?php echo $grupa['opis']; ?></p></td>
                 <td id="broj_korisnika_<?php echo $grupa['id']; ?>"><?php echo $grupa['broj_korisnika']; ?></td>
-                <td><?php echo $grupa['vrijeme'] ?></td>
+                <td><?php echo hr_datum($grupa['vrijeme']) ?></td>
                 <td>
                     <div class="btn-group-wrap">
                         <div class="btn-group">

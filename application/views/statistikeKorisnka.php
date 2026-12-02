@@ -59,8 +59,8 @@ $this->load->view('static/header', $podaci);
                 <td><a href="<?php echo site_url('rte/index/'.$statistika['lekcija']['id']); ?>"> <?php echo $statistika['lekcija']['ime']; ?></a></td>
                 <td><a href="<?php echo site_url('kolegiji/index/'.$statistika['kolegij']['id']); ?>"> <?php echo $statistika['kolegij']['ime']; ?></a></td>
                 <td><a href="#" class="otvori_pokusaje btn btn-small" data-id="<?php echo $korisnik['id']; ?>" name="<?php echo $statistika['lekcija']['id']; ?>"> <?php echo $statistika['broj_pokusaja'] ?></a></td>
-                <td><span class="badge badge-info"><?php echo $statistika['vrijeme']['vrijednost']; ?></span></td>
-                <td><span class="badge badge-success"><?php echo daj_status($statistika['status']['vrijednost']); ?></span></td>
+                <td><span class="badge badge-info"><?php echo isset($statistika['vrijeme']['vrijednost']) ? $statistika['vrijeme']['vrijednost'] : ''; ?></span></td>
+                <td><span class="badge badge-success"><?php echo daj_status(isset($statistika['status']['vrijednost']) ? $statistika['status']['vrijednost'] : ''); ?></span></td>
                 <td><span class="badge badge-warning"><?php echo $statistika['rezultat']; ?></span></td>
               </tr>
               <?php } ?>
@@ -285,7 +285,6 @@ function napravi_tablicu_pokusaja (pokusaj) {
     return table;
 }
 </script> 
-<script type="text/javascript" src="<?php echo base_url('stil/chat.js'); ?>"></script>
 <?php 
 $this->load->view ("static/footer");
 ?>

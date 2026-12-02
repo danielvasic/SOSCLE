@@ -15,20 +15,27 @@ function provjeriTkoJeOnline () {
 			row_div.append(icon);
 			row_div.append(ancor);
 			global_div.append(row_div);
-			$('.chat-loader').hide();
 		}
+		if (data.length == 0) {
+			global_div.append($('<p></p>').addClass('chat-prazno').text('Nitko drugi trenutno nije na mreži.'));
+		}
+		$('.chat-loader').hide();
 		$('#chat-body').html(global_div);
 		$('.chat-disabled').hide();
 	});
 }
 
-$('.chat-disabled').fadeIn();
-
 var provjera = 5000;
 var interval;
-if (STATUS != 'offline') {
-interval = setInterval(provjeriTkoJeOnline, provjera);
-$('.chat-loader').show();
+// Samo jednom po stranici (footer.php), i odmah, ne tek nakon prvih 5 sekundi.
+if (typeof window.sosclePokrenutChat === 'undefined' && $('#chat-body').length) {
+	window.sosclePokrenutChat = true;
+	if (STATUS != 'offline') {
+		provjeriTkoJeOnline();
+		interval = setInterval(provjeriTkoJeOnline, provjera);
+	} else {
+		$('.chat-disabled').show();
+	}
 }
 
 $('.postavi_status').click (function () {

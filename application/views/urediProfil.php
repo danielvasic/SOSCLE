@@ -137,7 +137,6 @@ if (isset ($uspjeh)) {
     </div>
     </div>
 </div>
-<script type="text/javascript" src="<?php echo base_url('stil/chat.js'); ?>"></script>
 <?php
 $this->load->view('static/footer');
 ?>

@@ -1,5 +1,5 @@
 <?php 
-$podaci = array ('naslov' => "Postovi ", 'logiraniKorisnik' => $logiraniKorisnik, 'aktivan' => 'none', 'forumi' => TRUE);
+$podaci = array ('naslov' => "Postovi", 'logiraniKorisnik' => $logiraniKorisnik, 'aktivan' => 'none', 'forumi' => TRUE);
 $this->load->view('static/header', $podaci);
 
 ?>

@@ -81,7 +81,7 @@ $this->load->view('static/header', $podaci);
                 </td>
                 
                 <td><span class="label label-danger"><?php echo broj_postova ($tema['id']); ?></span></td>
-                <td><?php echo $tema['datum'] ?></td>
+                <td><?php echo hr_datum($tema['datum']) ?></td>
                 <td><?php echo daj_korisnika($tema['id_korisnika']); ?></td>
                 <td>
                 	 <?php echo (zadnji_post($tema['id'])); ?>            

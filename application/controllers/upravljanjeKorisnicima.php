@@ -202,11 +202,11 @@ class UpravljanjeKorisnicima extends CI_Controller {
 			$this->form_validation->set_rules ("prezime", "Prezime", "trim|required|xss_clean|min_length[3]|max_length[25]");
 			
 			if ($uredi) {
-				$this->form_validation->set_rules ("lozinka", "Lozinka", "trim|min_length[6]|md5");
+				$this->form_validation->set_rules ("lozinka", "Lozinka", "min_length[8]");
 				$this->form_validation->set_rules ("email", "Email", "trim|required|valid_email|callback_provjeriMailUredi");
 			} else {
 				$this->form_validation->set_rules ("email", "Email", "trim|required|valid_email|callback_provjeriMail");
-				$this->form_validation->set_rules ("lozinka", "Lozinka", "trim|required|min_length[6]|md5");
+				$this->form_validation->set_rules ("lozinka", "Lozinka", "required|min_length[8]");
 			}
 			$this->form_validation->set_rules ("uloga", "Uloga", "trim|required|xss_clean");
 			$this->form_validation->set_rules ("grad", "Grad", "trim|required|xss_clean|min_length[3]|max_length[25]");

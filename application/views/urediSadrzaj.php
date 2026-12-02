@@ -1,5 +1,5 @@
 <?php 
-$podaci = array ('naslov' => "Dodaj sadrzaj", 'logiraniKorisnik' => $logiraniKorisnik, 'aktivan' => 'sadrzaj');
+$podaci = array ('naslov' => "Uredi sadržaj", 'logiraniKorisnik' => $logiraniKorisnik, 'aktivan' => 'sadrzaj');
 $this->load->view('static/header', $podaci);
 if (isset ($preusmjeri) ) { 
 ?>

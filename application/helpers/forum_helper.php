@@ -27,12 +27,11 @@ if (!function_exists ('zadnja_tema')) {
 	
 		if (count ($red) == 1) {
 			$url = site_url("teme/index/".$id."#tema".$red[0]['id']);
-			return sprintf ('<a href="%s">%s</a><br />Autor: <a href="%s">%s</a><br />%s', 
+			return sprintf ('<a href="%s">%s</a><br />Autor: %s<br />%s', 
 			$url,
 			$red[0]['ime'], 
-			'profilKorisnika/'.$red[0]['id_korisnika'],
 			daj_korisnika($red[0]['id_korisnika']), 
-			$red[0]['datum']);
+			hr_datum($red[0]['datum']));
 		} else {
 			return "<p class='alert alert-warning'>Nema tema.</p>";	
 		}
@@ -85,12 +84,11 @@ if (!function_exists ('zadnji_post')) {
 			$red = $upit->row_array();
 			if (count ($red)) {
 				$url = site_url("postovi/index/".$red['id_teme']);
-				return sprintf ('<a href="%s">%s</a><br />Autor: <a href="%s">%s</a><br />%s', 
+				return sprintf ('<a href="%s">%s</a><br />Autor: %s<br />%s', 
 				$url,
 				$red['ime'], 
-				site_url('profilKorisnika/'.$red['id_korisnika']),
 				daj_korisnika($red['id_korisnika']), 
-				$red['vrijeme']);
+				hr_datum($red['vrijeme']));
 			} else {
 				return "<p class='alert alert-warning'>Nema postova.</p>";	
 		}

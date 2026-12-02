@@ -2,7 +2,7 @@
 $podaci = array ('naslov' => $sadrzaj['ime'], 'logiraniKorisnik' => $logiraniKorisnik, 'aktivan' => 'forumi');
 $this->load->view('static/header', $podaci);
 ?>
-<script type="text/javascript" src="<?php echo base_url('js/scorm-api.js'); ?>"></script>
+<script type="text/javascript" src="<?php echo base_url('js/scorm-api.js') . "?v=" . SOSCLE_VERZIJA; ?>"></script>
 <script type="text/javascript">
 var API = null;
 var ID_SADRZAJA = '<?php echo $sadrzaj['id']; ?>';
@@ -88,7 +88,7 @@ $('body').css({'background-image':'none'});
         <table id="statusSco" class="table">
           <tr>
             <td><span rel="tooltip" id="bodovi" title="Bodovi" class="label label-info">100</span></td>
-            <td><span rel="tooltip" id="status" title="Status lekcije" class="label label-warning">Incomplete</span></td>
+            <td><span rel="tooltip" id="status" title="Status lekcije" class="label">Nije započeto</span></td>
           </tr>
         </table>
       </div>
@@ -133,9 +133,9 @@ $('body').css({'background-image':'none'});
   </div>
 </div>
 <div id="chatovi"></div>
-<script type="text/javascript" src="<?php echo base_url("js/chat.js"); ?>"></script>
+<script type="text/javascript" src="<?php echo base_url("js/chat.js") . "?v=" . SOSCLE_VERZIJA; ?>"></script>
 <script type="text/javascript" src="<?php echo base_url("stil/bootstrap/js/bootstrap.min.js"); ?>"></script>
-<script type="text/javascript" src="<?php echo base_url("js/init.javascript.js"); ?>"></script>
+<script type="text/javascript" src="<?php echo base_url("js/init.javascript.js") . "?v=" . SOSCLE_VERZIJA; ?>"></script>
 </body>
 </html>
 

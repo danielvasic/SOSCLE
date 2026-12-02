@@ -13,7 +13,7 @@ if (!function_exists ('daj_bodove_za_lekciju')) {
 		$brojac = 0;
 		foreach ($pokusaji as $pokusaj) {
 			$scorm_var = $CI->scormvarijable->daj_za_element($pokusaj['id'], 'cmi.core.score.raw');
-			$rezultat += floor($scorm_var['vrijednost']);
+			$rezultat += isset($scorm_var['vrijednost']) ? floor($scorm_var['vrijednost']) : 0;
 			$brojac++;		
 		}
 		

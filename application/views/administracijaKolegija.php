@@ -31,7 +31,7 @@ $this->load->view('static/header', $podaci);
 					<?php echo $kolegij['opis']; ?>
                 </td>
                 <td><?php echo broj_sadrzaja($kolegij['id']); ?></td>
-                <td><?php echo $kolegij['datum']; ?></td>
+                <td><?php echo hr_datum($kolegij['datum']); ?></td>
                 <td><?php echo daj_korisnika ($kolegij['id_korisnika']); ?></td>
                 <td>
                 	<?php echo broj_grupa($kolegij['id']); ?>

@@ -1,3 +1,12 @@
+// Status lekcije na hrvatskom i u boji (prije uvijek narancasto, i kad je lekcija zavrsena).
+function prikaziStatus (status) {
+	var nazivi = { 'completed': ['Završeno', 'label-success'], 'passed': ['Položeno', 'label-success'],
+		'failed': ['Nije položeno', 'label-important'], 'incomplete': ['U tijeku', 'label-warning'],
+		'browsed': ['Pregledano', 'label-info'], 'not attempted': ['Nije započeto', ''] };
+	var n = nazivi[status] || [status || '', ''];
+	$("#status").text(n[0]).attr('class', 'label ' + n[1]);
+}
+
 function SCORM_API_1_2 (id_pokusaja) {
 	var SCORM_FALSE = "false";
 	var SCORM_TRUE = "true";
@@ -28,7 +37,7 @@ function SCORM_API_1_2 (id_pokusaja) {
 			for (i in data) {
 				SCO_STACK[data[i].element] = data[i].value;
 				$("#bodovi").html(SCO_STACK['cmi.core.score.raw']);
-				$("#status").html(SCO_STACK['cmi.core.lesson_status']);
+				prikaziStatus(SCO_STACK['cmi.core.lesson_status']);
 			}
 		}
 	});
@@ -125,7 +134,7 @@ function SCORM_API_1_2 (id_pokusaja) {
 				success:function (data) {
 					result = data.result;
 					$("#bodovi").html(SCO_STACK['cmi.core.score.raw']);
-					$("#status").html(SCO_STACK['cmi.core.lesson_status']);
+					prikaziStatus(SCO_STACK['cmi.core.lesson_status']);
 				}
 		});
 		return (result == 'true') ? SCORM_TRUE : SCORM_FALSE;

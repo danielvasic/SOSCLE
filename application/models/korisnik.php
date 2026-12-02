@@ -3,51 +3,59 @@
 class korisnik extends CI_Model {
 	private $id;
 	public function provjeri_login ($email, $lozinka) {
-		$korisnicki_podaci = array ('email' => $email, 'lozinka' => $lozinka);		
-		$this->db->where ($korisnicki_podaci);
-		$query = $this->db->get('korisnik');
-		if ($query->num_rows() > 0) {
-			$red = $query->row_array ();
-			return $red['id'];
-		} else {
+		// Prijava lozinkom. Lozinke su bcrypt (password_hash); stari md5 zapisi
+		// prihvacaju se jos jednom i odmah prevode u bcrypt.
+		$query = $this->db->get_where('korisnik', array('email' => $email), 1);
+		if ($query->num_rows() == 0) return -1;
+		$red = $query->row_array();
+		$hash = $red['lozinka'];
+		if (strlen($hash) == 32 && ctype_xdigit($hash)) {
+			if (!hash_equals(strtolower($hash), md5($lozinka))) return -1;
+			$this->postavi_lozinku($red['id'], $lozinka);
+		} elseif (!password_verify($lozinka, $hash)) {
 			return -1;
+		} elseif (password_needs_rehash($hash, PASSWORD_DEFAULT)) {
+			$this->postavi_lozinku($red['id'], $lozinka);
 		}
+		return $red['id'];
 	}
-	
+
+	public function provjeri_sesiju ($id, $hash) {
+		// Sesija nosi hash lozinke: promjena lozinke odjavljuje sve druge sesije.
+		$query = $this->db->get_where('korisnik', array('id' => (int)$id), 1);
+		if ($query->num_rows() == 0) return -1;
+		$red = $query->row_array();
+		return hash_equals($red['lozinka'], (string)$hash) ? (int)$red['id'] : -1;
+	}
+
+	public function postavi_lozinku ($id, $lozinka) {
+		$this->db->where('id', $id);
+		$this->db->update('korisnik', array('lozinka' => password_hash($lozinka, PASSWORD_DEFAULT)));
+	}
+
+	public function daj_po_emailu ($email) {
+		$query = $this->db->get_where('korisnik', array('email' => $email), 1);
+		return $query->num_rows() ? $query->row_array() : NULL;
+	}
+
 	public function daj_logiranog_korisnika () {
 		return $this->daj_korisnika($this->id);	
 	}
 	
 	public function je_logiran () {
-		if ($this->session->userdata(PREFIX.'id')) {
-			$id = $this->encrypt->decode ($this->session->userdata[PREFIX.'id']);
-			$email = $this->encrypt->decode ($this->session->userdata[PREFIX.'email']);
-			$lozinka = $this->encrypt->decode ($this->session->userdata[PREFIX.'lozinka']);
-			
-			$id = $this->provjeri_login ($email, $lozinka);
-			if ($id > 0){ 
-				$this->id = $id;
-				$this->azuriraj_zadnju_aktivnost($id);
-				return TRUE;
-			} else {
-				return FALSE;	
-			}
+		$id = $this->session->userdata(PREFIX.'id');
+		$lozinka = $this->session->userdata(PREFIX.'lozinka');
+		if (!$id) {
+			// "Zapamti me": isti podaci u trajnom kolacicu (vidi loginKorisnika).
+			$id = $this->input->cookie(PREFIX.'id');
+			$lozinka = $this->input->cookie(PREFIX.'lozinka');
 		}
-		
-		if ($this->input->cookie(PREFIX.'id')) {
-			$id = $this->encrypt->decode ($this->input->cookie[PREFIX.'id']);
-			$email = $this->encrypt->decode ($this->input->cookie[PREFIX.'email']);
-			$lozinka = $this->encrypt->decode ($this->input->cookie[PREFIX.'lozinka']);	
-						
-			$id = $this->provjeri_login ($email, $lozinka);
-			if ($id > 0){ 
-				$this->id = $id;
-				$this->azuriraj_zadnju_aktivnost($id);
-				return TRUE;
-			} else {
-				return FALSE;	
-			}
-		}
+		if (!$id || !$lozinka) return FALSE;
+		$id = $this->provjeri_sesiju($this->encrypt->decode($id), $this->encrypt->decode($lozinka));
+		if ($id < 0) return FALSE;
+		$this->id = $id;
+		$this->azuriraj_zadnju_aktivnost($id);
+		return TRUE;
 	}
 	
 	public function dodaj_korisnika ($ime, $prezime, $email, $lozinka, $uloga, $grad, $avatar = "", $opis = "") {
@@ -58,7 +66,7 @@ class korisnik extends CI_Model {
 			'prezime' => $prezime,
 			'puno_ime' => $puno_ime,
 			'email' => $email,
-			'lozinka' => $lozinka,
+			'lozinka' => password_hash($lozinka, PASSWORD_DEFAULT),
 			'uloga' => $uloga,
 			'grad' => $grad,
 			'avatar' => $avatar,
@@ -72,18 +80,6 @@ class korisnik extends CI_Model {
 		$this->db->where('email', $email);
 		if ($this->db->count_all_results('korisnik') > 0) return TRUE;
 		return FALSE;
-	}
-	
-	public function azuriraj_lozinku ($email, $lozinka) {
-		if ($this->postoji_mail($email)) {
-			$spasi_korisnika = array (
-				'lozinka' => md5($lozinka)						  
-			);	
-			$this->db->where ('email', $email);
-			$this->db->update ('korisnik', $spasi_korisnika);
-		} else {
-			throw new Exception ("Email koji ste dali ne postoji.");	
-		}
 	}
 	
 	public function azuriraj_status ($id_korisnika, $status) {
@@ -163,7 +159,7 @@ class korisnik extends CI_Model {
 			'opis' => $opis
 		);
 		
-		if ($lozinka != "") $spasi_korisnika['lozinka'] = $lozinka;
+		if ($lozinka != "") $spasi_korisnika['lozinka'] = password_hash($lozinka, PASSWORD_DEFAULT);
 		
 		$this->db->where('id', $id);
 		$this->db->update('korisnik', $spasi_korisnika);

@@ -12,34 +12,39 @@ $("#refresh").button();
 
 
 $('.brisi').click (function () {
-	if (confirm ("Jeste li 100% sigurni da zelite pobrisati?")) {
-			window.location($(this).attr('href'));
+	if (confirm ("Jeste li sigurni da želite obrisati?")) {
+		window.location.href = $(this).attr('href');
 	}
 	return false;
 });
 
-$("#vrati").click (function () {
-							$("#loaderVratiLozinku").show();
-							var email = $("#emailModal").val();
-							var url = CI_ROOT+'index.php/loginKorisnika/vratiLozinku';
-							if (email != "") {
-								$.post(url, { "email": email}, function(data){
-									$("#loaderVratiLozinku").hide();
-									$('.alert').hide();
-									if (data.greska == 0) {
-										$("#uspjehPovratak").show();
-										$("#emailModal").attr("value", "");
-									} else {
-										$("#greskaPovratak").show();
-										$("#greskaTekst").html("Email adresa koju ste unjeli ne postoji u nasoj bazi podataka.");
-									}
-								}, "json");
-								
-							} else {
-								$("#loaderVratiLozinku").hide();
-								$("#greskaPovratak").show();
-							}
-			return false;
+// Zaboravljena lozinka: odgovor je isti postojao racun ili ne (vidi loginKorisnika::vratiLozinku).
+$("#vratiLozinkuForma").submit (function () {
+	var email = $.trim($("#emailModal").val());
+	$("#greskaPovratak, #uspjehPovratak").hide();
+	if (email == "") {
+		$("#greskaTekst").text("Upišite email adresu računa.");
+		$("#greskaPovratak").show();
+		return false;
+	}
+	$("#vrati").attr("disabled", "disabled");
+	$("#loaderVratiLozinku").show();
+	$.post(CI_ROOT + 'index.php/loginKorisnika/vratiLozinku', { "email": email }, function (data) {
+		if (data.greska == 0) {
+			$("#uspjehPovratak").show();
+			$("#emailModal").val("");
+		} else {
+			$("#greskaTekst").text(data.tekst || "Zahtjev nije uspio, pokušajte ponovno.");
+			$("#greskaPovratak").show();
+		}
+	}, "json").error(function () {
+		$("#greskaTekst").text("Zahtjev nije uspio, pokušajte ponovno.");
+		$("#greskaPovratak").show();
+	}).complete(function () {
+		$("#loaderVratiLozinku").hide();
+		$("#vrati").removeAttr("disabled");
+	});
+	return false;
 });
 
 $("html").click (function () {

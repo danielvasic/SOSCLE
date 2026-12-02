@@ -1,15 +1,17 @@
 
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<!DOCTYPE html>
+<html lang="hr">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title><?php echo $naslov ?></title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><?php echo $naslov ?> · SOSCLE</title>
 <link rel="stylesheet" type="text/css" href="<?php echo base_url("stil/bootstrap/css/bootstrap.css"); ?>" />
-<link rel="stylesheet" type="text/css" href="<?php echo base_url("stil/mojStil.css"); ?>" />
+<link rel="stylesheet" type="text/css" href="<?php echo base_url("stil/mojStil.css") . "?v=" . SOSCLE_VERZIJA; ?>" />
 
 <link type="text/css" rel="stylesheet" media="all" href="<?php echo base_url("stil/chat/css/chat.css"); ?>" />
 <link type="text/css" rel="stylesheet" media="all" href="<?php echo base_url("stil/chat/css/screen.css"); ?>" />
+<link rel="stylesheet" type="text/css" href="<?php echo base_url("stil/soscle.css") . "?v=" . SOSCLE_VERZIJA; ?>" />
+<link rel="icon" type="image/svg+xml" href="<?php echo base_url("stil/moj_stil/logo.svg"); ?>" />
 
 <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.js"></script>
 
@@ -27,7 +29,6 @@
 </head>
 
 <body>
-<div class="beta"></div>
 <div class="navbar navbar-fixed-top">
 	<div class="navbar-inner">
     	<div class="fluid-container">
@@ -36,7 +37,7 @@
               <span class="icon-bar"></span>
               <span class="icon-bar"></span>
             </a>
-        	<a class="brand" id="logo" href="#">SOSCLE</a>
+        	<a class="brand" id="logo" href="<?php echo site_url('profil/index'); ?>"><img src="<?php echo base_url('stil/moj_stil/logo.svg'); ?>" alt="" />SOSCLE</a>
             <div class="nav-collapse">
             	<ul class="nav">
                 	<li <?php if (isset ($pocetna)) { ?>class="active"<?php } ?>><a href="<?php echo site_url('profil/index'); ?>">Početna</a></li>

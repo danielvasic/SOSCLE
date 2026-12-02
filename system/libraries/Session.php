@@ -668,7 +668,8 @@ class CI_Session {
 					$expire,
 					$this->cookie_path,
 					$this->cookie_domain,
-					$this->cookie_secure
+					$this->cookie_secure,
+					TRUE // SOSCLE: httponly, JavaScript ne treba sesijski kolacic
 				);
 	}
 

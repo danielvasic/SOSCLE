@@ -1,18 +1,4 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<title>Instalacija sustava SOSCLE</title>
-<link rel="stylesheet" type="text/css" href="<?php echo base_url("stil/bootstrap/css/bootstrap.css"); ?>" />
-<link rel="stylesheet" type="text/css" href="<?php echo base_url("stil/mojStil.css"); ?>" />
-<?php if (isset($uspjeh)) { ?>
-<meta http-equiv="refresh" content="5;url=<?php echo site_url ('loginKorisnika/index') ?>">
-<?php } ?>
-</head>
-
-<body>
-<div class="beta"></div>
-<div id="logo"></div>
+<?php $this->load->view('static/javno_header', array('naslov' => 'Instalacija')); ?>
 <div class="section">
 	<div class="section-head">
     	<h3>Instalacija sustava - Postavljanje mail servera</h3>
@@ -54,11 +40,7 @@
             </form>
     </div>
 </div>
-<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.js"></script>
-<script type="text/javascript">
-$(".alert").fadeIn();
-</script>
-<script type="text/javascript" src="<?php echo base_url("stil/bootstrap/js/bootstrap.min.js"); ?>"></script>
-<script type="text/javascript" src="<?php echo base_url("js/init.javascript.js"); ?>"></script>
-</body>
-</html>
+<?php if (isset($uspjeh)) { ?>
+<script type="text/javascript">setTimeout(function () { window.location.href = "<?php echo site_url('loginKorisnika/index'); ?>"; }, 5000);</script>
+<?php } ?>
+<?php $this->load->view('static/javno_footer'); ?>
