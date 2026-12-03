@@ -44,10 +44,7 @@ $this->load->view('static/header', $podaci);
         </tbody>
         </table>
         <?php } else { ?>
-        <div class="alert alert-info">
-        	<h4 class="alert-header">Obavijest</h4>
-            <p>Nema foruma u Vašim grupama.</p>
-        </div>
+        <?php echo prazno_stanje ('forum', 'Nema foruma', 'U vašim grupama još nema nijednog foruma.'); ?>
         <?php } ?>
 
 		<?php echo generiraj_paginaciju('forumi/index', $broj_foruma); ?>

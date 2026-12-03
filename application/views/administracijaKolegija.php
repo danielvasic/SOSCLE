@@ -21,7 +21,7 @@ $this->load->view('static/header', $podaci);
         </thead>
         <tbody>
         <?php foreach ($kolegiji as $kolegij) : ?>
-        	<tr>
+        	<tr id="kolegij<?php echo $kolegij['id']; ?>">
             	<td><?php echo $kolegij['id']; ?></td>
                 <td><a href="<?php echo site_url('kolegiji/index/'.$kolegij['id']); ?>" target="_blank"><?php echo $kolegij['ime']; ?></a></td>
                 <td class="opis-stupac">	
@@ -30,170 +30,55 @@ $this->load->view('static/header', $podaci);
                 <td><?php echo broj_sadrzaja($kolegij['id']); ?></td>
                 <td><?php echo hr_datum($kolegij['datum']); ?></td>
                 <td><?php echo daj_korisnika ($kolegij['id_korisnika']); ?></td>
-                <td>
-                	<?php echo broj_grupa($kolegij['id']); ?>
-                </td>
-                <td>
-                    <div class="btn-group-wrap">
-                        <div class="btn-group">
-                            <a class="btn" rel="tooltip" title="Uredi" href="<?php echo site_url('upravljanjeKolegijima/uredi/'.$kolegij['id']); ?>"><i class="icon-edit"></i> &nbsp;</a>
-                            <a class="btn brisi" rel="tooltip" title="Briši" href="<?php echo site_url('upravljanjeKolegijima/brisi/'.$kolegij['id']); ?>"><i class="icon-trash"></i>&nbsp;</a>
-                             <a class="btn dropdown-toggle" data-toggle='dropdown' href="javascript:void(0)"><i class="caret"></i></a>
-                            <ul class="dropdown-menu">
-                            	<li>
-                                	<a href="javascript:void(0)" name="<?php echo $kolegij['id']; ?>" class="dodaj_grupe">
-                                    	<i class="icon icon-plus-sign"></i>&nbsp;Dodaj grupe
-                                    </a>
-                                </li>
-                                <li>
-                                	<a href="javascript:void(0)" name="<?php echo $kolegij['id']; ?>" class="brisi_grupe">
-                                    	<i class="icon icon-trash"></i>&nbsp;Briši grupe
-                                    </a>                                
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    
-                    
+                <td id="kolegij_br_grupa_<?php echo $kolegij['id']; ?>"><?php echo broj_grupa($kolegij['id']); ?></td>
+                <td class="radnje-stupac">
+                <?php echo radnje_retka (array (
+					array ('ikona' => 'olovka', 'naslov' => 'Uredi', 'href' => site_url('upravljanjeKolegijima/uredi/' . $kolegij['id'])),
+					array ('ikona' => 'grupa', 'naslov' => 'Grupe na kolegiju', 'izbornik' => array (
+						array ('ikona' => 'plus', 'tekst' => 'Dodaj grupe', 'klasa' => 'dodaj_grupe', 'name' => $kolegij['id']),
+						array ('ikona' => 'minus', 'tekst' => 'Makni grupe', 'klasa' => 'brisi_grupe', 'name' => $kolegij['id']))),
+					array ('ikona' => 'kanta', 'naslov' => 'Obriši', 'href' => site_url('upravljanjeKolegijima/brisi/' . $kolegij['id']), 'klasa' => 'brisi radnja-opasno'),
+				)); ?>
                 </td>
             </tr>
             <?php endforeach; ?>
         </tbody>
         </table>
- 		<div id="dodajModal" class="modal hide fade">
-        	<form class="form-horizontal">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal">×</button>
-                    <h3>Dodaj kolegij u grupu</h3>
-                </div>
-                <div class="modal-body" id="dodajBody">                            
 
-                </div>
-                <div class="modal-footer">
-                    <button class="btn btn-primary" type="submit" id="dodaj">Dodaj</button>
-                </div>
-            </form>
-        </div>
-        
-        <div id="brisiModal" class="modal hide fade">
-        	<form class="form-horizontal">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal">×</button>
-                    <h3>Briši kolegij iz grupe</h3>
-                </div>
-                <div class="modal-body" id="brisiBody">                            
-
-                </div>
-                <div class="modal-footer">
-                    <button class="btn btn-primary" type="submit" id="brisi">Briši</button>
-                </div>
-            </form>
-        </div>
         <?php echo generiraj_paginaciju ('upravljanjeKolegijima/index', $broj_stavki); ?>
         <?php } else { ?>
-        <div class="alert alert-info" style="margin-bottom:0;">
-        	<h4 class="alert-header">Upozorenje</h4>
-            <p>Još nema nijedan kolegij, možete dodati jedan, na linku iznad.</p>
-        </div> 
+        <?php echo prazno_stanje ('knjiga', 'Još nema kolegija', 'Kolegij okuplja nastavne sadržaje; grupe mu dodajete nakon što ga napravite.', array ('upravljanjeKolegijima/dodaj', 'Novi kolegij')); ?> 
         <?php } ?>
     </div>
 </div>
 
+<script type="text/javascript" src="<?php echo base_url('js/odabir.js') . '?v=' . SOSCLE_VERZIJA; ?>"></script>
 <script type="text/javascript">
-	$("body").prepend($("<div></div>").attr('id', 'big_loader'));
-	
-	$(".dodaj_grupe").click(function(e) {
-        id_kolegija = $(this).attr('name');
-		$("#big_loader").show();
-		$.getJSON('<?php echo site_url ('upravljanjeKolegijima/daj_za_dodati/') ?>/'+id_kolegija, {}, function (data) {
-			for (i in data) {
-				if (i == 0) 
-					$('#dodajBody').html(napravi_checkbox(data[i].ime, data[i].id));
-				else
-					$('#dodajBody').append(napravi_checkbox(data[i].ime, data[i].id));		
-			}
-			$("#dodaj").attr('name', id_kolegija);
-			$("#dodajModal").modal('show');
-			$("#big_loader").hide();
-		});
-    });
+$("body").prepend($("<div></div>").attr('id', 'big_loader'));
 
-	$("#dodaj").click(function(e) {
-		$("#big_loader").show();
-		var id_kolegija = $(this).attr('name');		
-		var polje = [];
-			$(".cbox:checked").each(function(index, element) {
-			polje[index] = $(this).val();
-			$(this).remove();
-		});
-					
-			
-		polje = polje.join(",");
-		$.ajax({
-			url: '<?php echo site_url('upravljanjeKolegijima/dodaj_grupe/')?>/'+id_kolegija, 
-			data: {'grupe' : polje},
-			type: "POST", 
-			async: false,
-			dataType:'json',
-			success: function (data) {
-				$("#kolegij_br_grupa_"+id_kolegija).html(data.broj_grupa);
-				$("#dodajModal").modal('hide');
-				$("#big_loader").hide();
+// Grupe koje vide kolegij: dodavanje i micanje (js/odabir.js)
+function grupeKolegija (id_kolegija, dodaj) {
+	var ime = $.trim($('#kolegij' + id_kolegija + ' td').eq(1).text()) || 'kolegij';
+	$("#big_loader").show();
+	$.getJSON('<?php echo site_url('upravljanjeKolegijima') ?>/' + (dodaj ? 'daj_za_dodati/' : 'daj_za_brisati/') + id_kolegija, {}, function (data) {
+		$("#big_loader").hide();
+		SoscleOdabir.otvori({
+			naslov: dodaj ? 'Dodaj grupe na kolegij' : 'Makni grupe s kolegija',
+			opis: ime,
+			gumb: dodaj ? 'Dodaj' : 'Makni',
+			opasno: !dodaj,
+			prazno: dodaj ? 'Sve grupe već vide ovaj kolegij.' : 'Ovaj kolegij još ne vidi nijedna grupa.',
+			stavke: $.map(data, function (g) { return { id: g.id, ime: g.ime, pod: $('<div>').html(g.opis || '').text() }; }),
+			posalji: function (idovi, gotovo, greska) {
+				$.post('<?php echo site_url('upravljanjeKolegijima') ?>/' + (dodaj ? 'dodaj_grupe/' : 'brisi_grupe/') + id_kolegija, { grupe: idovi.join(',') }, function (d) {
+					$('#kolegij_br_grupa_' + id_kolegija).text(d.broj_grupa); gotovo();
+				}, 'json').error(function () { greska(); });
 			}
-		});
-		return false;
-	});			
-	
-	$(".brisi_grupe").click(function (e) {
-		var id_kolegija = $(this).attr('name');
-		$("#big_loader").show();
-		$.getJSON('<?php echo site_url ('upravljanjeKolegijima/daj_za_brisati/') ?>/'+id_kolegija, {}, function (data) {
-			for (i in data) {
-				if (i == 0) 
-					$('#brisiBody').html(napravi_checkbox(data[i].ime, data[i].id));
-				else
-					$('#brisiBody').append(napravi_checkbox(data[i].ime, data[i].id));		
-			}
-			$("#brisi").attr('name', id_kolegija)
-			$("#brisiModal").modal('show');
-			$("#big_loader").hide();
 		});
 	});
-	
-	$("#brisi").click(function(e) {
-		$("#big_loader").show();
-		var id_kolegija = $(this).attr('name');	
-		var polje = [];
-		$(".cbox:checked").each(function(index, element) {
-			polje[index] = $(this).val();
-			$(this).remove();
-		});
-			
-				
-		polje = polje.join(",");
-		$.ajax({
-			url: '<?php echo site_url('upravljanjeKolegijima/brisi_grupe/')?>/'+id_kolegija, 
-			data: {'grupe' : polje},
-			type: "POST", 
-			async: false,
-			dataType:'json',
-			success: function (data) {
-				$("#kolegij_br_grupa_"+id_kolegija).html(data.broj_grupa);
-				$("#brisiModal").modal('hide');
-				$("#big_loader").hide();
-			}
-		});
-		return false;
-	});
-	
-	function napravi_checkbox (ime, id) {
-		var labela = $("<label></label>").addClass('checkbox');
-		var input_polje = $("<input />").attr('type', 'checkbox').attr('name', id).val(id).addClass('cbox');
-		var ime_polje = $("<p></p>").html(ime);
-		labela.html(input_polje);
-		labela.append(ime_polje);
-		return labela;
-	}
+}
+$(".dodaj_grupe").click(function () { grupeKolegija($(this).attr('name'), true); });
+$(".brisi_grupe").click(function () { grupeKolegija($(this).attr('name'), false); });
 </script>
 <?php
 $this->load->view('static/footer');

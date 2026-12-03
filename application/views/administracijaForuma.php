@@ -34,25 +34,13 @@ $this->load->view('static/header', $podaci);
                 <td><span class="label label-danger"><?php echo broj_tema($forum['id_foruma']); ?></span></td>
                 <td><span class="label label-danger"><?php echo broj_postova_forum($forum['id_foruma']); ?></span></td>
                 <td><?php echo zadnja_tema($forum['id_foruma']) ?></td>
-                <td>
-                	<div class="btn-group">
-                    	<a href="#" class="btn" rel="tooltip" title="Akcije"><span class="icon icon-comment"></span>&nbsp;</a>
-                        <a href="#" class="btn dropdown-toggle"><span class="caret"></span></a>
-                        <ul class="dropdown-menu">
-                        	<li><a href="<?php echo site_url('upravljanjeForumima/uredi/'. $forum['id_foruma']);?>"><span class="icon icon-edit"></span>&nbsp;Uredi</a></li>
-                            <li><a class="brisi" href="<?php echo site_url('upravljanjeForumima/brisi/'. $forum['id_foruma']);?>"><span class="icon icon-trash"></span>&nbsp;Briši</a></li>
-                            <li class="divider"></li>
-                            <li>
-                            	<a href="javascript:void(0)" class="toggle_zakljucaj" name="<?php echo $forum['id_foruma'] ?>">
-                                	<span class="icon icon-lock"></span>
-									<?php if ($forum['status'] == 'otkljucan') { ?>
-                                    <span id="zakljucaj_akcija">Zaključaj</span>
-                                    <?php } else if ($forum['status'] == 'zakljucan') { ?>
-                                    <span id="zakljucaj_akcija">Otključaj</span>
-									<?php } ?>                           
-                            </a></li>
-                        </ul>
-                    </div>
+                <td class="radnje-stupac">
+                <?php echo radnje_retka (array (
+					array ('ikona' => 'olovka', 'naslov' => 'Uredi', 'href' => site_url('upravljanjeForumima/uredi/' . $forum['id_foruma'])),
+					array ('ikona' => 'zakljucano', 'naslov' => $forum['status'] == 'zakljucan' ? 'Otključaj' : 'Zaključaj', 'href' => 'javascript:void(0)',
+						'klasa' => 'toggle_zakljucaj' . ($forum['status'] == 'zakljucan' ? ' aktivna' : ''), 'name' => $forum['id_foruma']),
+					array ('ikona' => 'kanta', 'naslov' => 'Obriši', 'href' => site_url('upravljanjeForumima/brisi/' . $forum['id_foruma']), 'klasa' => 'brisi radnja-opasno'),
+				)); ?>
                 </td>
             </tr>
           <?php } ?>
@@ -61,10 +49,7 @@ $this->load->view('static/header', $podaci);
             
 		<?php echo generiraj_paginaciju('upravljanjeForumima/index', $broj_foruma); ?>
         <?php } else { ?>
-        <div class="alert alert-info" style="margin-bottom:0;">
-        	<h4 class="alert-header">Upozorenje</h4>
-            <p>Još nema nijedan forum, možete dodati jedan, na linku iznad.</p>
-        </div> 
+        <?php echo prazno_stanje ('forum', 'Još nema foruma', 'Forum vide samo grupe kojima ga dodijelite.', array ('upravljanjeForumima/dodaj', 'Novi forum')); ?> 
         <?php } ?>
     </div>
     
@@ -73,12 +58,12 @@ $this->load->view('static/header', $podaci);
 <script type="text/javascript">
 $('body').append ($('<div></div>').attr('id', 'big_loader'));
 $('.toggle_zakljucaj').click (function () {
-	var id_foruma = $(this).attr('name');
+	var gumb = $(this), id_foruma = gumb.attr('name');
 	$("#big_loader").fadeIn();
 	$.getJSON('<?php echo site_url ('upravljanjeForumima/toggle_zakljucaj'); ?>', {'id' : id_foruma}, function (data) {
 		if (data.greska == 0) {
 			$('#status_slika_'+id_foruma).attr ('class', 'ikona-st ' + (decodeURIComponent(data.url_slike).indexOf('Lock') >= 0 ? 'ikona-zakljucano' : 'ikona-forum'));
-			$("#zakljucaj_akcija").html(data.status);
+			gumb.attr({ title: data.status, 'aria-label': data.status }).toggleClass('aktivna', data.status == 'Otključaj');
 		} else {
 			alert (data.tekst);	
 		}	

@@ -87,6 +87,7 @@ if ( ! function_exists('ikona')) {
 			'ponovi' => '<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/>',
 			'zakljucano' => '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
 			'kanta' => '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+			'minus' => '<path d="M5 12h14"/>',
 		);
 		$putanje = isset($ikone[$ime]) ? $ikone[$ime] : '';
 		return '<svg class="ik' . ($klasa ? ' ' . $klasa : '') . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $putanje . '</svg>';
@@ -145,5 +146,45 @@ if ( ! function_exists('mnozina')) {
 		if ($d == 1 && $s != 11) return $jedan;
 		if ($d >= 2 && $d <= 4 && ($s < 12 || $s > 14)) return $dva_do_cetiri;
 		return $vise;
+	}
+}
+
+// Akcije u retku tablice: ikone (Uredi, Obrisi ...) i, po potrebi, izbornik.
+// Stavka: array ('ikona', 'naslov', 'href' | 'izbornik' => array (array ('ikona', 'tekst', 'klasa', 'name')), 'klasa', 'name').
+// Izbornik se otvara uz gumb kao position: fixed (js/init.javascript.js), pa ga ne reze rub tablice.
+if ( ! function_exists('radnje_retka')) {
+	function radnje_retka ($stavke) {
+		$e = function ($t) { return htmlspecialchars((string)$t, ENT_QUOTES, 'UTF-8'); };
+		$html = '<div class="radnje">';
+		foreach ($stavke as $s) {
+			$klasa = 'radnja' . (isset($s['klasa']) ? ' ' . $s['klasa'] : '');
+			$name = isset($s['name']) ? ' name="' . $e($s['name']) . '"' : '';
+			if (isset($s['izbornik'])) {
+				$html .= '<div class="dropdown radnje-vise">'
+					. '<a class="' . $klasa . ' dropdown-toggle" data-toggle="dropdown" href="javascript:void(0)" title="' . $e($s['naslov']) . '" aria-label="' . $e($s['naslov']) . '">' . ikona($s['ikona']) . ikona('dolje', 'ik-strelica') . '</a>'
+					. '<ul class="dropdown-menu">';
+				foreach ($s['izbornik'] as $i) {
+					$html .= '<li><a href="javascript:void(0)" class="' . $e(isset($i['klasa']) ? $i['klasa'] : '') . '"' . (isset($i['name']) ? ' name="' . $e($i['name']) . '"' : '') . '>'
+						. ikona($i['ikona'], 'ik-mala') . ' ' . $e($i['tekst']) . '</a></li>';
+				}
+				$html .= '</ul></div>';
+			} else {
+				$html .= '<a class="' . $klasa . '"' . $name . ' href="' . $e($s['href']) . '" title="' . $e($s['naslov']) . '" aria-label="' . $e($s['naslov']) . '">' . ikona($s['ikona']) . '</a>';
+			}
+		}
+		return $html . '</div>';
+	}
+}
+
+// Prazno stanje popisa (umjesto okvira "Upozorenje"): ikona, naslov, kratko objasnjenje i po potrebi gumb.
+if ( ! function_exists('prazno_stanje')) {
+	function prazno_stanje ($ikona, $naslov, $tekst, $akcija = NULL) {
+		$e = function ($t) { return htmlspecialchars((string)$t, ENT_QUOTES, 'UTF-8'); };
+		$html = '<div class="prazno-stanje"><span class="prazno-stanje-ikona">' . ikona($ikona) . '</span>'
+			. '<h3>' . $e($naslov) . '</h3><p>' . $e($tekst) . '</p>';
+		if ($akcija) {
+			$html .= '<a class="btn btn-primary" href="' . site_url($akcija[0]) . '">' . ikona('plus', 'ik-mala') . ' ' . $e($akcija[1]) . '</a>';
+		}
+		return $html . '</div>';
 	}
 }

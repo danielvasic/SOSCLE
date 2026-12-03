@@ -13,13 +13,14 @@ class Grupa_korisnik extends CI_Model {
 	
 	public function daj_korisnike_za_dodati ($id) {
 			$result = $this->db->query ('
-				SELECT ime, prezime, id 
+				SELECT ime, prezime, id, uloga, avatar 
 				FROM korisnik 
 				WHERE uloga != \'Administrator\' 
 				AND id NOT IN (
 					SELECT id_korisnika 
 					FROM grupa_korisnik 
-					WHERE id_grupe = \'' . intval($id) . '\')');
+					WHERE id_grupe = \'' . intval($id) . '\')
+				ORDER BY prezime, ime');
 			return $result->result_array ();
 	}
 	
@@ -39,13 +40,14 @@ class Grupa_korisnik extends CI_Model {
 	
 	public function daj_korisnike_za_brisati ($id) {
 			$result = $this->db->query ('
-				SELECT ime, prezime, id 
+				SELECT ime, prezime, id, uloga, avatar 
 				FROM korisnik 
 				WHERE uloga != \'Administrator\' 
 				AND id IN (
 					SELECT id_korisnika 
 					FROM grupa_korisnik 
-					WHERE id_grupe = \'' . intval($id) . '\')');
+					WHERE id_grupe = \'' . intval($id) . '\')
+				ORDER BY prezime, ime');
 			return $result->result_array ();
 	}
 	

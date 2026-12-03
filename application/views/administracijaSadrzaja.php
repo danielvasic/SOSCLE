@@ -24,11 +24,11 @@ $this->load->view('static/header', $podaci);
                 </td>
                 <td><?php echo daj_korisnika($sadrzaj['id_korisnika']); ?></td>
                 <td><a href="<?php echo site_url("kolegiji/index/".$sadrzaj['id_kolegija']); ?>"><?php echo daj_ime_kolegija( $sadrzaj['id_kolegija']) ?></a></td>
-                <td>
-                    <div class="btn-group">
-                        <a rel="tooltip" title="Uredi"  href="<?php echo site_url ('upravljanjeSadrzajem/uredi/')."/".$sadrzaj['id']; ?>" class="btn" ><span class="icon icon-edit"></span>&nbsp;</a>
-                        <a rel="tooltip" title="Briši" href="<?php echo site_url ('upravljanjeSadrzajem/brisi/')."/".$sadrzaj['id']; ?>" class="btn brisi"><span class="icon icon-trash"></span>&nbsp;</a>
-                    </div>
+                <td class="radnje-stupac">
+                <?php echo radnje_retka (array (
+					array ('ikona' => 'olovka', 'naslov' => 'Uredi', 'href' => site_url('upravljanjeSadrzajem/uredi/' . $sadrzaj['id'])),
+					array ('ikona' => 'kanta', 'naslov' => 'Obriši', 'href' => site_url('upravljanjeSadrzajem/brisi/' . $sadrzaj['id']), 'klasa' => 'brisi radnja-opasno'),
+				)); ?>
                 </td>
             </tr>
         <?php } ?>
@@ -39,10 +39,7 @@ $this->load->view('static/header', $podaci);
             <?php  echo generiraj_paginaciju("upravljanjeSadrzajem/index", $broj_sadrzaja); ?>
         </div>
         <?php } else { ?>
-        <div class="alert alert-info" style="margin-bottom:0;">
-        	<h4 class="alert-header">Upozorenje</h4>
-            <p>Nema nastavnih sadrzaja, možete dodati novi na linku iznad.</p>
-        </div>
+        <?php echo prazno_stanje ('slojevi', 'Još nema nastavnih sadržaja', 'Dodajte SCORM paket i povežite ga s kolegijem.', array ('upravljanjeSadrzajem/dodaj', 'Novi paket')); ?>
         <?php } ?>
 
 

@@ -25,26 +25,14 @@ $this->load->view('static/header', $podaci);
                 <td style="text-align:justify;"><p><?php echo $grupa['opis']; ?></p></td>
                 <td id="broj_korisnika_<?php echo $grupa['id']; ?>"><?php echo $grupa['broj_korisnika']; ?></td>
                 <td><?php echo hr_datum($grupa['vrijeme']) ?></td>
-                <td>
-                    <div class="btn-group-wrap">
-                        <div class="btn-group">
-                            <a class="btn" rel="tooltip" title="Uredi" href="<?php echo site_url('upravljanjeGrupama/uredi/' . $grupa['id']); ?>"><i class="icon-edit"></i>&nbsp;</a>
-                            <a class="btn brisi" rel="tooltip" title="Briši" href="<?php echo site_url('upravljanjeGrupama/pobrisi/' . $grupa['id']); ?>"><i class="icon-trash"></i>&nbsp;</a>
-                            <a class="btn dropdown-toggle" data-toggle='dropdown' href="javascript:void(0)"><i class="caret"></i></a>
-                            <ul class="dropdown-menu">
-                            	<li>
-                                	<a href="javascript:void(0)" name="<?php echo $grupa['id']; ?>" class="dodaj_korisnike">
-                                    	<i class="icon icon-plus-sign"></i>&nbsp;Dodaj korisnike
-                                    </a>
-                                </li>
-                                <li>
-                                	<a href="javascript:void(0)" name="<?php echo $grupa['id']; ?>" class="brisi_korisnike">
-                                    	<i class="icon icon-trash"></i>&nbsp;Briši korisnike
-                                    </a>                                
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
+                <td class="radnje-stupac">
+                <?php echo radnje_retka (array (
+					array ('ikona' => 'olovka', 'naslov' => 'Uredi', 'href' => site_url('upravljanjeGrupama/uredi/' . $grupa['id'])),
+					array ('ikona' => 'korisnik', 'naslov' => 'Korisnici u grupi', 'izbornik' => array (
+						array ('ikona' => 'plus', 'tekst' => 'Dodaj korisnike', 'klasa' => 'dodaj_korisnike', 'name' => $grupa['id']),
+						array ('ikona' => 'minus', 'tekst' => 'Makni korisnike', 'klasa' => 'brisi_korisnike', 'name' => $grupa['id']))),
+					array ('ikona' => 'kanta', 'naslov' => 'Obriši', 'href' => site_url('upravljanjeGrupama/pobrisi/' . $grupa['id']), 'klasa' => 'brisi radnja-opasno'),
+				)); ?>
                 </td>
             </tr>
             <?php } ?>
@@ -52,137 +40,41 @@ $this->load->view('static/header', $podaci);
         </table>
 		<?php echo generiraj_paginaciju ($path, $brojac); ?>
         <?php } else { ?>
-        <div class="alert alert-info" style="margin-bottom:0;">
-        	<h4 class="alert-header">Upozorenje</h4>
-            <p>Još nema nijedna grupa, možete dodati jednu, na linku iznad.</p>
-        </div> 
+        <?php echo prazno_stanje ('grupa', 'Još nema grupa', 'Grupe povezuju korisnike s kolegijima i forumima.', array ('upravljanjeGrupama/dodaj', 'Nova grupa')); ?> 
         <?php } ?>
-        <div id="myModal" class="modal hide fade">
-        	<form class="form-horizontal">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal">×</button>
-                    <h3>Dodaj korisnike u grupu</h3>
-                </div>
-                <div class="modal-body">   
 
-                </div>
-                <div class="modal-footer">
-                    <button class="btn btn-primary posaljiKorisnike" type="submit">Dodaj korisnike</button>
-                </div>
-            </form>
-        </div>
-        
-        <div id="brisi_modal" class="modal hide fade">
-        	<form class="form-horizontal">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal">×</button>
-                    <h3>Brisi korisnike iz grupe</h3>
-                </div>
-                <div class="modal-body">   
-
-                </div>
-                <div class="modal-footer">
-                    <button class="btn btn-primary brisiKorisnike" type="submit">Briši korisnike</button>
-                </div>
-            </form>
-        </div>
 
 		
     </div>
     
 </div>
+<script type="text/javascript" src="<?php echo base_url('js/odabir.js') . '?v=' . SOSCLE_VERZIJA; ?>"></script>
 <script type="text/javascript">
-var id_grupe;
 $("body").prepend($("<div></div>").attr('id', "big_loader"));
 
-$(".dodaj_korisnike").click (function () {
-		id_grupe = $(this).attr ('name');
-		$("#big_loader").fadeIn();
-		
-		$.getJSON('<?php echo site_url('upravljanjeGrupama/daj_korisnike_za_dodati') ?>', {'id' : id_grupe}, function (data) {
-			var global_div = $("<div></div>"); 
-			for (i in data) {
-				var input = $('<input />').attr('name', 'korisnik_cbx').attr('type', 'checkbox').val(data[i].id);
-				var ancor = $('<a></a>').attr('href', decodeURIComponent(data[i].url)).html(data[i].puno_ime);
-				var label = $('<label></label>').addClass('checkbox');
-				label.append(input);
-				label.append(ancor);
-				global_div.append(label);
+// Upis korisnika u grupu i micanje iz nje (js/odabir.js)
+function korisniciGrupe (id_grupe, upis) {
+	var ime = $.trim($('#grupa' + id_grupe + ' td').eq(1).text()) || 'grupa';
+	$("#big_loader").fadeIn();
+	$.getJSON('<?php echo site_url('upravljanjeGrupama') ?>/' + (upis ? 'daj_korisnike_za_dodati' : 'daj_korisnike_za_brisati'), { id: id_grupe }, function (data) {
+		$("#big_loader").fadeOut();
+		SoscleOdabir.otvori({
+			naslov: upis ? 'Upiši korisnike u grupu' : 'Makni korisnike iz grupe',
+			opis: ime,
+			gumb: upis ? 'Upiši' : 'Makni',
+			opasno: !upis,
+			prazno: upis ? 'Svi korisnici već su u ovoj grupi.' : 'U ovoj grupi još nema korisnika.',
+			stavke: $.map(data, function (k) { return { id: k.id, ime: k.puno_ime, pod: k.uloga, slika: k.slika }; }),
+			posalji: function (idovi, gotovo, greska) {
+				$.post('<?php echo site_url('upravljanjeGrupama') ?>/' + (upis ? 'dodaj_korisnike' : 'brisi_korisnike'), { korisnici: idovi.join(','), grupa: id_grupe }, function (d) {
+					if (d.uspjeh == 1) { $('#broj_korisnika_' + id_grupe).text(d.broj_korisnika); gotovo(); } else greska(d.greska);
+				}, 'json').error(function () { greska(); });
 			}
-			$('.modal-body').html(global_div);
-			$("#big_loader").fadeOut();
-			$("#myModal").modal('show');
 		});
-});
-
-$(".brisi_korisnike").click (function () {
-		id_grupe = $(this).attr ('name');
-		$("#big_loader").fadeIn();
-		
-		$.getJSON('<?php echo site_url('upravljanjeGrupama/daj_korisnike_za_brisati') ?>', {'id' : id_grupe}, function (data) {
-			var global_div = $("<div></div>"); 
-			for (i in data) {
-				var input = $('<input />').attr('name', 'korisnik_cbx').attr('type', 'checkbox').val(data[i].id);
-				var ancor = $('<a></a>').attr('href', decodeURIComponent(data[i].url)).html(data[i].puno_ime);
-				var label = $('<label></label>').addClass('checkbox');
-				label.append(input);
-				label.append(ancor);
-				global_div.append(label);
-			}
-			$('#brisi_modal .modal-body').html(global_div);
-			$("#big_loader").fadeOut();
-			$("#brisi_modal").modal('show');
-		});
-});
-
-
-$(".posaljiKorisnike").click (function () {
-		var polja=[];
-		$(":checkbox:checked").each(function (i) {
-			polja[i] = $(this).val();
-			$(this).remove();
-		});		
-		var polje = polja.join(",");
-		
-		if (id_grupe) {
-			$("#big_loader").fadeIn();
-			$.post('<?php echo site_url('upravljanjeGrupama/dodaj_korisnike') ?>', {'korisnici' : polje, 'grupa' : id_grupe}, function (data) {
-				if (data.uspjeh == 1) {
-					$('#myModal').modal('hide');
-					$('#broj_korisnika_'+id_grupe).html(data.broj_korisnika);
-				} else {
-					alert (data.greska);	
-				}
-				$("#big_loader").fadeOut();
-			}, 'json')	
-		}
-		return false;
-								
-}); 
-
-$(".brisiKorisnike").click (function () {
-		var polja=[];
-		$(":checkbox:checked").each(function (i) {
-			polja[i] = $(this).val();
-			$(this).remove();
-		});		
-		var polje = polja.join(",");
-		
-		if (id_grupe) {
-			$("#big_loader").fadeIn();
-			$.post('<?php echo site_url('upravljanjeGrupama/brisi_korisnike') ?>', {'korisnici' : polje, 'grupa' : id_grupe}, function (data) {
-				if (data.uspjeh == 1) {
-					$('#brisi_modal').modal('hide');
-					$('#broj_korisnika_'+id_grupe).html(data.broj_korisnika);
-				} else {
-					alert (data.greska);	
-				}
-				$("#big_loader").fadeOut();
-			}, 'json')	
-		}
-		return false;
-								
-}); 
+	});
+}
+$(".dodaj_korisnike").click(function () { korisniciGrupe($(this).attr('name'), true); });
+$(".brisi_korisnike").click(function () { korisniciGrupe($(this).attr('name'), false); });
 </script>
 
 <?php

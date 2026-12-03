@@ -109,3 +109,28 @@ $("#vratiLozinkuForma").submit (function () {
 $(document).on('click', '[data-bocna-otvori]', function () { $('body').toggleClass('bocna-otvorena'); });
 $(document).on('click', '[data-bocna-zatvori], .bocna a', function () { $('body').removeClass('bocna-otvorena'); });
 $(document).on('keydown', function (e) { if (e.which == 27) $('body').removeClass('bocna-otvorena'); });
+
+// Izbornik u retku tablice (radnje_retka u prikaz_helper.php). Tablica se vodoravno pomice (overflow),
+// pa bi rub odrezao izbornik koji ide ispod nje: zato se otvara kao position: fixed uz gumb.
+// Bootstrap gumbu sam zaustavlja klik, pa se slusa u fazi hvatanja i ceka da on otvori izbornik.
+document.addEventListener('click', function (e) {
+	var gumb = $(e.target).closest('.radnje-vise .dropdown-toggle');
+	if (!gumb.length) return;
+	setTimeout(function () {
+		if (!gumb.parent().hasClass('open')) return;
+		var izbornik = gumb.siblings('.dropdown-menu'), r = gumb[0].getBoundingClientRect();
+		izbornik.css({ position: 'fixed', top: 0, left: 0, right: 'auto', bottom: 'auto', margin: 0 });
+		var w = izbornik.outerWidth(), h = izbornik.outerHeight();
+		var top = r.bottom + 6;
+		if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 6);
+		izbornik.css({ top: top, left: Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8)) });
+	}, 0);
+}, true);
+$(window).on('scroll resize', function () { $('.radnje-vise.open').removeClass('open'); });
+// Sjena uz zakvacene akcije samo kad desno stvarno ima jos stupaca.
+function soscleOznaciPomicanje () {
+	$('.tablica-omot').each(function () { $(this).toggleClass('ima-vise', this.scrollLeft + this.clientWidth < this.scrollWidth - 12); });
+}
+$('.tablica-omot').on('scroll', function () { $('.radnje-vise.open').removeClass('open'); soscleOznaciPomicanje(); });
+$(window).on('resize load', soscleOznaciPomicanje);
+soscleOznaciPomicanje();

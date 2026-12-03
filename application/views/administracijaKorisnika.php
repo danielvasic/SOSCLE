@@ -33,13 +33,11 @@ $this->load->view('static/header', $podaci);
                 <td><a href="<?php echo site_url('profil/pogledaj/'.$korisnik['id']); ?>"><?php echo $korisnik['ime'] ?> <?php echo $korisnik['prezime'] ?></a></td>
                 <td><a href="mailto:<?php echo $korisnik['email'] ?>"><?php echo $korisnik['email'] ?></a></td>
                 <td><?php echo $korisnik['grad'] ?></td>
-                <td>
-                    <div class="btn-group-wrap">
-                        <div class="btn-group">
-                            <a rel="tooltip" title="Uredi" class="btn" href="<?php echo site_url('upravljanjeKorisnicima/uredi/'.$korisnik['id']); ?>"><i class="icon-edit"></i>&nbsp;</a>
-                            <a class="btn brisi" rel="tooltip" title="Briši" href="<?php echo site_url('upravljanjeKorisnicima/brisi/'.$korisnik['id']); ?>"><i class="icon-trash"></i>&nbsp;</a>
-                        </div>
-                    </div>
+                <td class="radnje-stupac">
+                <?php echo radnje_retka (array (
+					array ('ikona' => 'olovka', 'naslov' => 'Uredi', 'href' => site_url('upravljanjeKorisnicima/uredi/' . $korisnik['id'])),
+					array ('ikona' => 'kanta', 'naslov' => 'Obriši', 'href' => site_url('upravljanjeKorisnicima/brisi/' . $korisnik['id']), 'klasa' => 'brisi radnja-opasno'),
+				)); ?>
                 </td>
             </tr>
         <?php endforeach; ?>
@@ -48,10 +46,7 @@ $this->load->view('static/header', $podaci);
 
         <?php echo generiraj_paginaciju($path, $brojac); ?>
         <?php } else { ?>
-        <div class="alert alert-info">
-        	<h4 class="alert-header">Info</h4>
-            <p>Nema korisnika, možete dodati novi na linku iznad.</p>
-        </div>
+        <?php echo prazno_stanje ('korisnik', 'Nema korisnika', 'Dodajte korisnika i odredite mu ulogu.', array ('upravljanjeKorisnicima/dodaj', 'Novi korisnik')); ?>
         <?php }?>
     </div>
     

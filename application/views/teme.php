@@ -82,7 +82,7 @@ $this->load->view('static/header', $podaci);
         </table>
 		 <?php echo generiraj_paginaciju ('teme/index/'.$forum['id'], $broj_tema, 4); ?>
          <?php } else { ?>
-         <p class="alert alert-info"><b>Info:</b> Nema dodanih tema u ovom forumu, možete dodati novu temu.</p>
+         <?php echo prazno_stanje ('tema', 'Još nema tema', 'Započnite prvu raspravu gumbom Nova tema.'); ?>
          <?php } ?>
     </div>
     
@@ -153,7 +153,7 @@ $(".dodaj_temu").click(function (e) {
 						
 						tablica.html(thead);
 						tablica.append(row);
-						$('.alert-info').fadeOut();
+						$('.prazno-stanje').remove();
 						$('#sadrzaj').append(tablica);
 					}
 					$('input[name=ime]').val("");

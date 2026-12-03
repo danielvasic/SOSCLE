@@ -113,6 +113,8 @@ class UpravljanjeGrupama extends CI_Controller {
 			$resp['id'] = $red['id'];
 			$resp['url'] = urlencode(site_url('profil/pogledaj/'.$red['id']));
 			$resp['puno_ime'] = $red['ime'] . " " . $red['prezime'];
+			$resp['uloga'] = naziv_uloge($red['uloga']);
+			$resp['slika'] = base_url('avatari/48x48/' . $red['avatar']);
 			array_push ($json, $resp);
 		}
 		echo json_encode ($json);
@@ -126,6 +128,8 @@ class UpravljanjeGrupama extends CI_Controller {
 			$resp['id'] = $red['id'];
 			$resp['url'] = urlencode(site_url('profil/pogledaj/'.$red['id']));
 			$resp['puno_ime'] = $red['ime'] . " " . $red['prezime'];
+			$resp['uloga'] = naziv_uloge($red['uloga']);
+			$resp['slika'] = base_url('avatari/48x48/' . $red['avatar']);
 			array_push ($json, $resp);
 		}
 		echo json_encode ($json);
