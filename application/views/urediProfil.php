@@ -1,25 +1,13 @@
 <?php 
 $podaci = array ('naslov' => "Profil korisnika ". $korisnik['ime']. " " .$korisnik['prezime'], 'logiraniKorisnik' => $logiraniKorisnik, 'aktivan' => 'none', 'pocetna' => TRUE);
 $this->load->view('static/header', $podaci);
-if (isset ($uspjeh)) { 
 ?>
-<meta http-equiv="refresh" content="5;url=<?php echo site_url ('profil/index') ?>">
-<?php } ?>
-<!-- Ovdje je bio nedovrseni panel za razgovor izvan rasporeda (zauzimao je cijelu stranicu). -->
 <div class="container-fluid">
-	<div class="row-fluid">
-        <div class="span12">
-            <ul class="nav nav-tabs">
-                <li><a href="<?php echo site_url('profil/pogledaj/'.$korisnik['id']); ?>"><i class="icon icon-user"></i>&nbsp;<?php echo $korisnik['ime']. " " .$korisnik['prezime']; ?></a></li>
-                <li><a href="<?php echo site_url('profil/statistike/'.$korisnik['id']); ?>"><i class="icon icon-tasks"></i>&nbsp;Statistike</a></li>
-                <li class="active"><a href="#"><i class="icon icon-edit"></i>&nbsp;Uredi profil</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="row-fluid">
-    <div class="tab-content span12" id="sadrzaj">
+  <?php $this->load->view('static/profil_zaglavlje', array ('korisnik' => $korisnik, 'logiraniKorisnik' => $logiraniKorisnik, 'kartica' => 'postavke')); ?>
+  <div class="row-fluid">
+    <div class="blok span12" id="sadrzaj">
 		<div class="well">
-        	<h3>Forma za uređivanje profila</h3>
+        	<h3>Postavke profila</h3>
         </div>
 	<?php if (isset($greska)) { ?>
         <div class="alert alert-error">
@@ -31,7 +19,7 @@ if (isset ($uspjeh)) {
     <?php if (!isset($greska) && isset($uspjeh)) { ?>
          <div class="alert alert-success">
         	<button type="button" class="close" data-dismiss="alert">×</button>
-           <b>Bravo!</b> uspješno ste ažurirali Vaše podatke, uskoro ćete biti preusmjereni.
+           <b>Bravo!</b> podaci su spremljeni.
         </div>
     <?php } ?>
         <form class="form-horizontal" action="<?php echo site_url('upravljanjeProfilom/index/'); ?>" method="post" enctype="multipart/form-data" >

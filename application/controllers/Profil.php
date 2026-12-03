@@ -32,15 +32,42 @@ class Profil extends CI_Controller {
 		}
 	}
 	
+	// Pocetna: nastavak ucenja, moji kolegiji, nove teme na forumima.
 	public function index ($id = 0) {
-		$podaci['logiraniKorisnik']= $this->logiraniKorisnik;
-		$podaci['korisnik'] = $this->logiraniKorisnik;
-		$podaci['lekcije'] = $this->daj_lekcije($this->logiraniKorisnik['id']);
-		// Vlastiti profil prije nije punio grupe i kolegije, pa su naslovi stajali prazni.
-		$podaci = array_merge($podaci, $this->grupe_i_kolegiji($this->logiraniKorisnik));
+		$ja = $this->logiraniKorisnik;
+		$podaci['logiraniKorisnik'] = $ja;
 
-		$this->load->view('profilKorisnika', $podaci);
+		$kolegiji = kolegiji_korisnika($ja);
+		foreach ($kolegiji as $i => $k) $kolegiji[$i]['broj_lekcija'] = $this->sadrzaj->prebroji_po_kolegiju($k['id']);
+		$podaci['kolegiji'] = $kolegiji;
+
+		// Zadnje lekcije (svaka samo jednom), za "Nastavi gdje ste stali".
+		$nastavak = array ();
+		foreach ($this->daj_lekcije($ja['id']) as $a) {
+			if (!$a['lekcija'] || isset($nastavak[$a['lekcija']['id']])) continue;
+			$nastavak[$a['lekcija']['id']] = $a;
+			if (count($nastavak) == 4) break;
+		}
+		$podaci['nastavak'] = array_values($nastavak);
+
+		// Nove teme na forumima koje korisnik vidi (administrator sve, ostali kroz grupe).
+		$forumi = array ();
+		if ($ja['uloga'] != 'Administrator') {
+			$grupe = array ();
+			foreach ($this->grupa_korisnik->daj_grupe_za_korisnika($ja['id']) as $g) $grupe[] = $g['id_grupe'];
+			if (count($grupe)) foreach ($this->grupa_forum->daj_grupe_za_forume($grupe) as $f) $forumi[] = (int)$f['id_foruma'];
+		}
+		$this->db->select('tema.id, tema.ime, tema.datum, tema.id_foruma, forum.ime AS forum, korisnik.ime AS autor_ime, korisnik.prezime AS autor_prezime, korisnik.avatar AS autor_avatar')
+			->from('tema')->join('forum', 'forum.id = tema.id_foruma')->join('korisnik', 'korisnik.id = tema.id_korisnika')
+			->order_by('tema.datum', 'DESC')->limit(5);
+		if ($ja['uloga'] != 'Administrator') {
+			if (count($forumi)) $this->db->where_in('tema.id_foruma', array_unique($forumi)); else $this->db->where('1 = 0', NULL, FALSE);
+		}
+		$podaci['teme'] = $this->db->get()->result_array();
+
+		$this->load->view('pocetna', $podaci);
 	}
+
 	
 	public function postovi ($id_korisnika) {
 		header ("Content-type:application/json");
@@ -113,6 +140,7 @@ class Profil extends CI_Controller {
 				'korisnik' => $this->korisnik->daj_korisnika ($pokusaj['id_korisnika']),
 				'rezultat' => isset($rezultat['vrijednost']) ? $rezultat['vrijednost'] : "0",
 				'status' => isset($status['vrijednost']) ? daj_status($status['vrijednost']) : "",
+				'status_kod' => isset($status['vrijednost']) ? $status['vrijednost'] : '',
 				'lekcija' => $sadrzaj,
 				'kolegij' => $this->kolegij->daj ($sadrzaj['id_kolegija']),
 				'datum' => $pokusaj['datum']);

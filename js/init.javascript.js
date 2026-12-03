@@ -105,3 +105,7 @@ $("#vratiLozinkuForma").submit (function () {
 		if (e.which == 191 && !$(e.target).is("input, textarea, select, [contenteditable]")) { polje.focus(); return false; }
 	});
 })();
+// Bocna traka na mobitelu: hamburger otvara, sjena/Esc/odabir zatvaraju.
+$(document).on('click', '[data-bocna-otvori]', function () { $('body').toggleClass('bocna-otvorena'); });
+$(document).on('click', '[data-bocna-zatvori], .bocna a', function () { $('body').removeClass('bocna-otvorena'); });
+$(document).on('keydown', function (e) { if (e.which == 27) $('body').removeClass('bocna-otvorena'); });

@@ -1,34 +1,16 @@
-<?php 
-$podaci = array ('naslov' => "Statistike korisnika ". $korisnik['ime']. " " .$korisnik['prezime'], 'logiraniKorisnik' => $logiraniKorisnik, 'aktivan' => 'none', 'pocetna' => TRUE);
-$this->load->view('static/header', $podaci);
+<?php
+$this->load->view('static/header', array ('naslov' => "Statistike: " . $korisnik['ime'] . " " . $korisnik['prezime'], 'logiraniKorisnik' => $logiraniKorisnik));
 ?>
-
 <div class="container-fluid">
-  <div class="row-fluid">
-    <div class="span9">
-      <ul class="nav nav-tabs">
-        <li><a href="<?php echo site_url('profil/pogledaj/'.$korisnik['id']); ?>"><i class="icon icon-user"></i>&nbsp;<?php echo $korisnik['ime']. " " .$korisnik['prezime']; ?></a></li>
-        <li class="active"><a href="<?php echo site_url('profil/statistike/'.$korisnik['id']); ?>"><i class="icon icon-tasks"></i>&nbsp;Statistike</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="row-fluid">
-    <div class="span9" id="sadrzaj">
-      <div class="span3">
-        <div class="thumbnail"> <img src="<?php echo base_url('avatari/128x128/'.$korisnik['avatar']); ?>" />
-          <div class="caption">
-            <h5>Nešto o meni:</h5>
-            <p><?php echo $korisnik['opis']; ?></p>
-          </div>
-        </div>
+  <?php $this->load->view('static/profil_zaglavlje', array ('korisnik' => $korisnik, 'logiraniKorisnik' => $logiraniKorisnik, 'kartica' => 'statistike')); ?>
+  <section class="blok" id="sadrzaj">
+    <header class="blok-zaglavlje">
+      <h2>Lekcije</h2>
+      <div class="blok-akcije">
+        <span class="oznaka oznaka-info">Postova: <?php echo (int)$broj_postova; ?></span>
+        <a href="#" id="open_stats" name="<?php echo $korisnik['id'] ?>" class="btn btn-small"><?php echo ikona('grafikon', 'ik-mala'); ?> Postovi kroz vrijeme</a>
       </div>
-      <div class="span9">
-        <h3><?php echo $korisnik['ime'] . " " . $korisnik['prezime']; ?></h3>
-        <hr />
-        <div class="control-group">
-          <label class="control-label">
-          <div class="btn-group"> <a href="#" class="btn btn-small btn-primary"><b>Broj postova:</b> <?php echo $broj_postova; ?></span> <a href="#" id="open_stats" name="<?php echo $korisnik['id'] ?>" class="btn btn-small"><i class="icon icon-tasks"></i> Pogledaj statstike</a> </div>
-          </label>
+    </header>
           <div id="statistike_ui" class="modal hide fade">
             <div class="modal-header">
               <button type="button" class="close" data-dismiss="modal">&times;</button>
@@ -36,10 +18,8 @@ $this->load->view('static/header', $podaci);
             </div>
             <div class="modal-body" id="statistike" style="width:500px; height:300px;"></div>
           </div>
-        </div>
         <?php if (count ($statistike) > 0) { ?>
         <div class="control-group">
-          <label class="control-label"><b>Nastavni sadržaji:</b></label>
           <table class="table table-bordered table-striped table-condensed">
             <thead>
               <tr>
@@ -60,7 +40,7 @@ $this->load->view('static/header', $podaci);
                 <td><a href="<?php echo site_url('kolegiji/index/'.$statistika['kolegij']['id']); ?>"> <?php echo $statistika['kolegij']['ime']; ?></a></td>
                 <td><a href="#" class="otvori_pokusaje btn btn-small" data-id="<?php echo $korisnik['id']; ?>" name="<?php echo $statistika['lekcija']['id']; ?>"> <?php echo $statistika['broj_pokusaja'] ?></a></td>
                 <td><span class="badge badge-info"><?php echo isset($statistika['vrijeme']['vrijednost']) ? $statistika['vrijeme']['vrijednost'] : ''; ?></span></td>
-                <td><span class="badge badge-success"><?php echo daj_status(isset($statistika['status']['vrijednost']) ? $statistika['status']['vrijednost'] : ''); ?></span></td>
+                <td><?php $st = status_lekcije(isset($statistika['status']['vrijednost']) ? $statistika['status']['vrijednost'] : ''); ?><span class="oznaka oznaka-<?php echo $st[1]; ?>"><?php echo $st[0] !== '' ? $st[0] : '—'; ?></span></td>
                 <td><span class="badge badge-warning"><?php echo $statistika['rezultat']; ?></span></td>
               </tr>
               <?php } ?>
@@ -80,39 +60,12 @@ $this->load->view('static/header', $podaci);
         </div>
         <?php } else { ?>
         <div class="alert alert-info">
-          <h4 class="alert-header">Obavijest</h4>
-          <p>Nema podataka o lekcijama povezanih sa ovim korisnikom.</p>
+          <p>Još nema podataka o lekcijama za ovog korisnika.</p>
         </div>
         <?php } ?>
-      </div>
-    </div>
-      <div class="span3">
-    <div class="chat">
-      <div class="chat-header">
-        <div class="row-fluid">
-          <div class="span1" style="position:relative;">
-            <button class="dropdown-toggle btn btn-mini" data-toggle="dropdown" style="width:15px; height:15px; padding:0;"><span class="caret"></span></button>
-            <ul class="dropdown-menu">
-              <li><a href="#" class="postavi_status" id="online"><span class="icon-online"></span>&nbsp;Online</a></li>
-              <li><a href="#" class="postavi_status" id="zauzet"><span class="icon-zauzet"></span>&nbsp;Zauzet</a></li>
-              <li class="divider"></li>
-              <li><a href="#" class="postavi_status" id="offline"><span class="icon-offline"></span>&nbsp;Odjavi se sa chata</a></li>
-            </ul>
-          </div>
-          <div class="span9" style="margin-left:10px;"> <a href="#" class=""><?php echo $logiraniKorisnik['ime'] . " " . $logiraniKorisnik['prezime'] ?></a> </div>
-          <div class="span1" style="margin-top:2px;"> <span id="status_korisnika" class="icon-<?php echo $logiraniKorisnik['status']; ?>"></span> </div>
-        </div>
-      </div>
-      <div class="chat-body">
-        <div class="chat-disabled" <?php if ($logiraniKorisnik['status'] == 'offline') { ?>style="display:block;"<?php } ?>>
-          <div class="chat-loader" <?php if ($logiraniKorisnik['status'] == 'offline') { ?>style="display:none;"<?php } ?>></div>
-        </div>
-        <div id="chat-body"></div>
-      </div>
-    </div>
-  </div>
+  </section>
 </div>
-<div id="chatovi"></div>
+
 <script src="<?php echo base_url('stil/js/highcharts.js'); ?>"></script> 
 <script src="<?php echo base_url('stil/js/modules/exporting.js'); ?>"></script> 
 <script type="text/javascript">

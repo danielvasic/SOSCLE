@@ -90,7 +90,7 @@ $autoload['drivers'] = array();
 |	$autoload['helper'] = array('url', 'file');
 */
 // security: form_validation pravilo xss_clean; prikaz: hr_datum, naziv_uloge, provjeri_token_get...
-$autoload['helper'] = array('url', 'security', 'prikaz');
+$autoload['helper'] = array('url', 'security', 'prikaz', 'dopustenja');
 
 /*
 | -------------------------------------------------------------------

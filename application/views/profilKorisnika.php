@@ -1,221 +1,117 @@
-<?php 
-$podaci = array ('naslov' => "Profil korisnika ". $korisnik['ime']. " " .$korisnik['prezime'], 'logiraniKorisnik' => $logiraniKorisnik, 'aktivan' => 'none', 'pocetna' => TRUE);
-$this->load->view('static/header', $podaci);
+<?php
+$this->load->view('static/header', array ('naslov' => $korisnik['ime'] . " " . $korisnik['prezime'], 'logiraniKorisnik' => $logiraniKorisnik));
+$e = function ($t) { return htmlspecialchars((string)$t, ENT_QUOTES, 'UTF-8'); };
+$moj = ($korisnik['id'] == $logiraniKorisnik['id']);
 ?>
-
 <div class="container-fluid">
-  <div class="row-fluid">
-    <div class="span9">
-      <ul class="nav nav-tabs">
-        <li class="active"><a href="<?php echo site_url('profil/pogledaj/'.$korisnik['id']); ?>"><i class="icon icon-user"></i>&nbsp;<?php echo $korisnik['ime']. " " .$korisnik['prezime']; ?></a></li>
-        <li><a href="<?php echo site_url('profil/statistike/'.$korisnik['id']); ?>"><i class="icon icon-tasks"></i>&nbsp;Statistike</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="row-fluid">
-    <div class="span9" id="sadrzaj">
-      <div class="span3">
-        <div class="thumbnail"> <img src="<?php echo base_url('avatari/128x128/'.$korisnik['avatar']); ?>" />
-          <div class="caption">
-            <h5>Nešto o meni:</h5>
-            <p><?php echo $korisnik['opis']; ?></p>
-          </div>
-        </div>
-      </div>
-      <div class="span9">
-        <h3><?php echo $korisnik['ime']. " " .$korisnik['prezime']; ?></h3>
-        <hr />
-        <fieldset>
-          <div class="control-group">
-            <div class="control-label"> <b>Uloga</b> </div>
-            <div class="controls"><?php echo naziv_uloge($korisnik['uloga']); ?></div>
-          </div>
-          <div class="control-group">
-            <div class="control-label"> <b>E-mail</b> </div>
-            <div class="controls"><a href="mailto:<?php echo $korisnik['email']; ?>"><?php echo $korisnik['email']; ?></a></div>
-          </div>
-          <div class="control-group">
-            <div class="control-label"> <b>Grad</b> </div>
-            <div class="controls"><?php echo $korisnik['grad']; ?></div>
-          </div>
-          <?php if ($korisnik['uloga'] != "Administrator") { ?>
-          <div class="control-group">
-            <div class="control-label"> <b>Izdvojene grupe</b> </div>
-            <div class="controls">
-              <?php 
-						
-						if (isset($grupe)) { foreach ($grupe as $grupa) {
-					?>
-              <span class="badge badge-info"><?php echo $grupa['ime'] ?></span>
-              <?php 
-					}}
-					?>
-            </div>
-          </div>
-          <div class="control-group">
-            <div class="control-label"> <b>Kolegiji na koje je upisan</b> </div>
-            <div class="controls">
-              <?php 
-						if (isset ($kolegiji)) {foreach ($kolegiji as $kolegij) {
-					?>
-              <a class="kolegij-poveznica" href="<?php echo $kolegij['url'] ?>"><?php echo $kolegij['ime'] ?></a>
-              <?php 
-					}}
-					?>
-            </div>
-          </div>
-          <?php } ?>
-          <div class="control-group">
-            <div class="control-label"> <b>Zadnji pristup sustavu</b> </div>
-            <div class="controls">
-              <p><?php echo hr_datum($korisnik['zadnja_aktivnost']); ?></p>
-            </div>
-          </div>
-        </fieldset>
-        <h3>Nedavne aktivnosti</h3>
-        <hr />
-        <ul class="nav nav-tabs" id="navigacija">
-          <li class="active"><a href="#navigacija" id="daj_lekcije">Lekcije</a></li>
-          <li class="dropdown" id="nav-padajuca-lista"> <a href="#" class="dropdown-toggle" data-toggle="dropdown">Ostale aktivnosti <span class="caret"></span></a>
-            <ul class="dropdown-menu">
-              <li><a href="#navigacija" id="daj_forume"><span class="icon icon-comment"></span> Dodani forumi</a></li>
-              <li><a href="#navigacija" id="daj_teme"><span class="icon icon-list-alt"></span> Dodane teme</a></li>
-              <li><a href="#navigacija" id="daj_postove"><span class="icon icon-pencil"></span> Dodani postovi</a></li>
-            </ul>
-          </li>
-        </ul>
-        <div id="aktivnosti" class="tab-content">
-          <?php foreach ($lekcije as $aktivnost) { ?>
-          <p style="padding:5px;"> <a href="<?php site_url('profil/pogledaj/'.$aktivnost['korisnik']['id']); ?>"><?php echo $aktivnost['korisnik']['ime']; ?></a> u kolegiju <a href="<?php echo site_url('kolegiji/index/'.$aktivnost['kolegij']['id']); ?>"><?php echo $aktivnost['kolegij']['ime']; ?></a> <span class="label label-info"><?php echo $aktivnost['status']; ?></span>&nbsp; <a href="<?php echo site_url('rte/index/'.$aktivnost['lekcija']['id']); ?>"> <?php echo $aktivnost['lekcija']['ime'] ?></a> sa rezultatom <span class="label label-important"><?php echo $aktivnost['rezultat'] ?></span> <span class="ago" title="<?php echo $aktivnost['datum'] ?>"></span> </p>
-          <?php } ?>
-        </div>
-      </div>
-    </div>
-    <div class="span3">
-      <div class="chat">
-        <div class="chat-header">
-          <div class="row-fluid">
-            <div class="span1" style="position:relative;">
-              <button class="dropdown-toggle btn btn-mini" data-toggle="dropdown" style="width:15px; height:15px; padding:0;"><span class="caret"></span></button>
-              <ul class="dropdown-menu">
-                <li><a href="#" class="postavi_status" id="online"><span class="icon-online"></span>&nbsp;Online</a></li>
-                <li><a href="#" class="postavi_status" id="zauzet"><span class="icon-zauzet"></span>&nbsp;Zauzet</a></li>
-                <li class="divider"></li>
-                <li><a href="#" class="postavi_status" id="offline"><span class="icon-offline"></span>&nbsp;Odjavi se sa chata</a></li>
-              </ul>
-            </div>
-            <div class="span9" style="margin-left:10px;"> <a href="#" class=""><?php echo $logiraniKorisnik['ime'] . " " . $logiraniKorisnik['prezime'] ?></a> </div>
-            <div class="span1" style="margin-top:2px;"> <span id="status_korisnika" class="icon-<?php echo $logiraniKorisnik['status']; ?>"></span> </div>
-          </div>
-        </div>
-        <div class="chat-body">
-          <div class="chat-disabled" <?php if ($logiraniKorisnik['status'] == 'offline') { ?>style="display:block;"<?php } ?>>
-            <div class="chat-loader" <?php if ($logiraniKorisnik['status'] == 'offline') { ?>style="display:none;"<?php } ?>></div>
-          </div>
-          <div id="chat-body"></div>
-        </div>
-      </div>
-    </div>
-  </div>
+	<?php $this->load->view('static/profil_zaglavlje', array ('korisnik' => $korisnik, 'logiraniKorisnik' => $logiraniKorisnik, 'kartica' => 'pregled')); ?>
+
+	<div class="profil-mreza">
+		<section class="blok profil-aktivnosti">
+			<header class="blok-zaglavlje">
+				<h2>Nedavne aktivnosti</h2>
+				<div class="segmenti" role="tablist" aria-label="Vrsta aktivnosti">
+					<button type="button" class="aktivan" data-vrsta="lekcije">Lekcije</button>
+					<button type="button" data-vrsta="postovi">Postovi</button>
+					<button type="button" data-vrsta="teme">Teme</button>
+					<button type="button" data-vrsta="forumi">Forumi</button>
+				</div>
+			</header>
+			<div class="aktivnosti" id="aktivnosti">
+				<?php if (!count($lekcije)) { ?>
+				<p class="prazno-malo">Još nema lekcija.</p>
+				<?php } foreach ($lekcije as $a) { $st = status_lekcije($a['status_kod']); ?>
+				<div class="aktivnost">
+					<span class="aktivnost-ikona tip-lekcija"><?php echo ikona('knjiga'); ?></span>
+					<div class="aktivnost-tekst">
+						<a href="<?php echo site_url('rte/index/' . $a['lekcija']['id']); ?>"><?php echo $e($a['lekcija']['ime']); ?></a>
+						u kolegiju <a href="<?php echo site_url('kolegiji/index/' . $a['kolegij']['id']); ?>"><?php echo $e($a['kolegij']['ime']); ?></a>
+						<?php if ($st[0]) { ?><span class="oznaka oznaka-<?php echo $st[1]; ?>"><?php echo $st[0]; ?></span><?php } ?>
+						<span class="aktivnost-bodovi"><?php echo (int)$a['rezultat']; ?> bodova</span>
+					</div>
+					<span class="aktivnost-vrijeme ago" title="<?php echo $e($a['datum']); ?>"></span>
+				</div>
+				<?php } ?>
+			</div>
+		</section>
+
+		<aside class="profil-strana">
+			<section class="blok">
+				<h2>O meni</h2>
+				<?php if (trim(strip_tags((string)$korisnik['opis'])) !== '') { ?>
+				<div class="o-meni"><?php echo $korisnik['opis']; ?></div>
+				<?php } else { ?>
+				<p class="prazno-malo"><?php echo $moj ? 'Još niste ništa napisali o sebi. <a href="' . site_url('upravljanjeProfilom/index') . '">Dodajte opis</a>.' : 'Korisnik još nije ništa napisao o sebi.'; ?></p>
+				<?php } ?>
+			</section>
+			<?php if ($korisnik['uloga'] != "Administrator") { ?>
+			<section class="blok">
+				<h2>Grupe</h2>
+				<?php if (!empty($grupe)) { ?>
+				<div class="cipovi"><?php foreach ($grupe as $g) { ?><span class="cip"><?php echo ikona('grupa', 'ik-mala'); ?><?php echo $e($g['ime']); ?></span><?php } ?></div>
+				<?php } else { ?><p class="prazno-malo">Nije ni u jednoj grupi.</p><?php } ?>
+			</section>
+			<section class="blok">
+				<h2>Kolegiji</h2>
+				<?php if (!empty($kolegiji)) { ?>
+				<ul class="popis-kolegija">
+					<?php foreach ($kolegiji as $k) { ?><li><a href="<?php echo $k['url']; ?>"><span class="kolegij-znak" style="--h: <?php echo boja_kolegija($k['ime']); ?>"><?php echo $e(mb_strtoupper(mb_substr($k['ime'], 0, 1, 'UTF-8'), 'UTF-8')); ?></span><?php echo $e($k['ime']); ?></a></li><?php } ?>
+				</ul>
+				<?php } else { ?><p class="prazno-malo">Nije upisan ni na jedan kolegij.</p><?php } ?>
+			</section>
+			<?php } ?>
+		</aside>
+	</div>
 </div>
-<div id="chatovi"></div>
-<!-- chat.js se ucitava u static/footer.php --> 
 <script type="text/javascript">
-$("body").ajaxSuccess (function () {
-	$(".ago").timeago();	
-});
-$("body").prepend($("<div></div>").attr('id', 'big_loader'));
+(function ($) {
+	var adrese = {
+		lekcije: '<?php echo site_url('profil/lekcije/' . $korisnik['id']); ?>',
+		postovi: '<?php echo site_url('profil/postovi/' . $korisnik['id']); ?>',
+		teme: '<?php echo site_url('profil/teme/' . $korisnik['id']); ?>',
+		forumi: '<?php echo site_url('profil/forumi/' . $korisnik['id']); ?>'
+	};
+	var ikone = {
+		lekcije: <?php echo json_encode(ikona('knjiga')); ?>, postovi: <?php echo json_encode(ikona('olovka')); ?>,
+		teme: <?php echo json_encode(ikona('tema')); ?>, forumi: <?php echo json_encode(ikona('forum')); ?>
+	};
+	var statusi = { completed: ['Završeno', 'uspjeh'], passed: ['Položeno', 'uspjeh'], failed: ['Nije položeno', 'greska'],
+		incomplete: ['U tijeku', 'upozorenje'], browsed: ['Pregledano', 'info'], 'not attempted': ['Nije započeto', ''] };
+	var prazno = { lekcije: 'Još nema lekcija.', postovi: 'Još nema postova.', teme: 'Još nema tema.', forumi: 'Još nema foruma.' };
 
-function napravi_post_aktivnost  (ime_korisnika, url_korisnika, ime_posta, url_posta, id_posta, ime_teme, url_teme, id_teme, datum) {
-	var glavni_wrapper = $("<p></p>").css({'padding':'5px'});
-	var korisnik = $("<a></a>").attr('href', url_korisnika).html(ime_korisnika);
-	var post = $("<a></a>").attr('href', decodeURIComponent(url_posta)).html(ime_posta);
-	var tema = $("<a></a>").attr('href', decodeURIComponent(url_teme)).html(ime_teme);
-	glavni_wrapper.html(korisnik).append (" je u temi ").append (tema).append (" postavio novi odgovor ").append (post).append('&nbsp;').append($("<span></span>").addClass('ago').attr('title', datum));
-	return glavni_wrapper;
-}
+	function veza (href, tekst) { return $('<a></a>').attr('href', decodeURIComponent(href || '#')).text(tekst || ''); }
+	function red (vrsta, sadrzaj, datum) {
+		return $('<div class="aktivnost"></div>')
+			.append($('<span class="aktivnost-ikona"></span>').addClass('tip-' + vrsta).html(ikone[vrsta]))
+			.append($('<div class="aktivnost-tekst"></div>').append(sadrzaj))
+			.append($('<span class="aktivnost-vrijeme ago"></span>').attr('title', datum));
+	}
+	var graditelji = {
+		lekcije: function (d) {
+			var st = statusi[d.status_kod] || ['', ''];
+			var s = [veza(CI_ROOT + 'index.php/rte/index/' + d.lekcija.id, d.lekcija.ime), ' u kolegiju ',
+				veza(CI_ROOT + 'index.php/kolegiji/index/' + d.kolegij.id, d.kolegij.ime), ' '];
+			if (st[0]) s.push($('<span class="oznaka"></span>').addClass('oznaka-' + st[1]).text(st[0]), ' ');
+			s.push($('<span class="aktivnost-bodovi"></span>').text((parseInt(d.rezultat, 10) || 0) + ' bodova'));
+			return red('lekcije', s, d.datum);
+		},
+		postovi: function (d) { return red('postovi', ['Odgovor ', veza(d.url_posta, d.ime_posta), ' u temi ', veza(d.url_teme, d.ime_teme)], d.datum); },
+		teme: function (d) { return red('teme', ['Nova tema ', veza(d.url_teme, d.ime_teme)], d.datum); },
+		forumi: function (d) { return red('forumi', ['Novi forum ', veza(d.url_foruma, d.ime_foruma)], d.datum); }
+	};
 
-function napravi_lekciju_aktivnost (ime_korisnika, id_korisnika, id_kolegija, ime_kolegija, id_lekcije, ime_lekcije, status_lekcije, rezultat_lekcije, datum) {
-	var glavni_wrapper = $("<p></p>").css({'padding':'5px'});
-	var korisnik = $("<a></a>").attr('href', CI_ROOT + '/index.php/profil/pogledaj/'+id_korisnika).html(ime_korisnika);
-	var kolegij = $("<a></a>").attr('href', CI_ROOT + '/index.php/rte/index/' + decodeURIComponent(id_kolegija)).html(ime_kolegija+"&nbsp;");
-	var lekcija = $("<a></a>").attr('href', CI_ROOT + '/index.php/rte/index/' + decodeURIComponent(id_lekcije)).html("&nbsp;"+ime_lekcije);
-	var status = $("<span></span>").addClass('label').addClass('label-info').html(status_lekcije);
-	var rezultat = $("<span></span>").addClass('label').addClass('label-important').html(rezultat_lekcije);
-	glavni_wrapper.html(korisnik).append (" u kolegiju ").append (kolegij).append (status).append (lekcija).append(' sa rezultatom ').append (rezultat).append("&nbsp;").append($("<span></span>").addClass('ago').attr('title', datum));
-	return glavni_wrapper;	
-}
-
-function napravi_temu_aktivnost (ime_korisnika, url_korisnika, ime_teme, url_teme, id_teme, datum) {
-	var glavni_wrapper = $("<p></p>").css({'padding':'5px'});
-	var korisnik = $("<a></a>").attr('href', url_korisnika).html(ime_korisnika);
-	var tema = $("<a></a>").attr('href', decodeURIComponent(url_teme)).html(ime_teme);
-	glavni_wrapper.html(korisnik).append (" napravio novu temu pod nazivom ").append (tema).append('&nbsp;').append($("<span></span>").addClass('ago').attr('title', datum));
-	return glavni_wrapper;
-}
-
-function napravi_forum_aktivnost (ime_korisnika, url_korisnika, ime_foruma, url_foruma, id_foruma, datum) {
-	var glavni_wrapper = $("<p></p>").css({'padding':'5px'});
-	var korisnik = $("<a></a>").attr('href', url_korisnika).html(ime_korisnika);
-	var tema = $("<a></a>").attr('href', decodeURIComponent(url_foruma)).html(ime_foruma);
-	glavni_wrapper.html(korisnik).append (" napravio novi forum pod nazivom ").append (tema).append('&nbsp;').append($("<span></span>").addClass('ago').attr('title', datum));
-	return glavni_wrapper;	
-}
-
-$("#daj_postove").click(function(e) {
-	$("#big_loader").show();
-	$("#navigacija li").removeClass("active");
-	$("#nav-padajuca-lista").addClass('active');
-    $.getJSON('<?php echo site_url('profil/postovi/'.$korisnik['id'])?>', {}, function (data) {
-			var postovi = $("<div></div>");
-			for (i in data) {
-				postovi.append (napravi_post_aktivnost(data[i].ime_korisnika, data[i].url_korisnika, data[i].ime_posta, data[i].url_posta, data[i].id_posta, data[i].ime_teme, data[i].url_teme, data[i].id_teme, data[i].datum));
-			}
-			$("#aktivnosti").html(postovi);
-			$("#big_loader").hide();
+	$('.segmenti button').on('click', function () {
+		var vrsta = $(this).data('vrsta'), cilj = $('#aktivnosti');
+		$('.segmenti button').removeClass('aktivan'); $(this).addClass('aktivan');
+		cilj.addClass('ucitava');
+		$.getJSON(adrese[vrsta], function (podaci) {
+			cilj.empty();
+			if (!podaci || !podaci.length) cilj.append($('<p class="prazno-malo"></p>').text(prazno[vrsta]));
+			$.each(podaci || [], function (i, d) { cilj.append(graditelji[vrsta](d)); });
+			cilj.find('.ago').timeago();
+		}).complete(function () { cilj.removeClass('ucitava'); });
 	});
-});
-
-$("#daj_lekcije").click(function(e) {
-	$("#big_loader").show();
-	$("#navigacija li").removeClass("active");
-	$(this).parent().addClass('active');
-    $.getJSON('<?php echo site_url('profil/lekcije/'.$korisnik['id'])?>', {}, function (data) {
-			var lekcije = $("<div></div>");
-			for (i in data) {
-				lekcije.append (napravi_lekciju_aktivnost(data[i].korisnik.ime, data[i].korisnik.id, data[i].kolegij.id, data[i].kolegij.ime, data[i].lekcija.id, data[i].lekcija.ime, data[i].status, data[i].rezultat, data[i].datum));
-			}
-			$("#aktivnosti").html(lekcije);
-			$("#big_loader").hide();
-	});
-});
-
-$("#daj_teme").click(function(e) {
-	$("#big_loader").show();
-	$("#navigacija li").removeClass("active");
-	$("#nav-padajuca-lista").addClass('active');
-    $.getJSON('<?php echo site_url('profil/teme/'.$korisnik['id'])?>', {}, function (data) {
-			var postovi = $("<div></div>");
-			for (i in data) {
-				postovi.append (napravi_temu_aktivnost(data[i].ime_korisnika, data[i].url_korisnika, data[i].ime_teme, data[i].url_teme, data[i].id_teme, data[i].datum));
-			}
-			$("#aktivnosti").html(postovi);
-			$("#big_loader").hide();
-	});
-});
-
-$("#daj_forume").click(function(e) {
-	$("#big_loader").show();
-	$("#navigacija li").removeClass("active");
-	$("#nav-padajuca-lista").addClass('active');
-    $.getJSON('<?php echo site_url('profil/forumi/'.$korisnik['id'])?>', {}, function (data) {
-			var forumi = $("<div></div>");
-			for (i in data) {
-				forumi.append (napravi_forum_aktivnost(data[i].ime_korisnika, data[i].url_korisnika, data[i].ime_foruma, data[i].url_foruma, data[i].id_foruma, data[i].datum));
-			}
-			$("#aktivnosti").html(forumi);
-			$("#big_loader").hide();
-	});
-});
+	$('.ago').timeago();
+})(jQuery);
 </script>
-<?php $this->load->view ('static/footer'); ?>
+<?php $this->load->view('static/footer'); ?>

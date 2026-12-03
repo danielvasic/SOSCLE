@@ -1,78 +1,39 @@
-<?php 
-	$podaci = array ('naslov' => $kolegij['ime'], 'logiraniKorisnik' => $logiraniKorisnik, 'aktivan' => 'none', 'id_kolegija' => $kolegij['id']);
-	$this->load->view('static/header', $podaci); 
-?>
-
-<div class="container-fluid">
-<div class="row-fluid">
-  <div class="span9">
-    <div id="sadrzaj" style="border-top:1px solid #ddd;">
-      <ul class="breadcrumb">
-        <li>Kolegiji</li>
-        <li class="divider">/</li>
-        <li><?php echo $kolegij['ime']; ?></li>
-      </ul>
-      <?php if (count ($sadrzaji) > 0) { ?>
-      <table class="table table-condensed table-bordered table-striped">
-        <thead>
-          <tr>
-            <th width="10%"></th>
-            <th width="90%">Naziv lekcije i opis</th>
-          </tr>
-        </thead>
-        <tbody>
-          <?php foreach ($sadrzaji as $sadrzaj) { ?>
-          <tr>
-            <td><span class="ikona-st ikona-lekcija" rel="tooltip" title="Lekcija broj <?php echo $sadrzaj['id'] ?>"></span></td>
-            <td style="text-align:justify"><b><a href="<?php echo site_url("rte/index/".$sadrzaj['id']); ?>"><?php echo $sadrzaj['ime'] ?></a></b>
-              <p><?php echo $sadrzaj['opis'] ?></p>
-              <br />
-              <div class="btn-group pull-right"> <a href="<?php echo site_url("rte/index/".$sadrzaj['id']); ?>" class="btn btn-primary">Lekcija</a> <a href="<?php echo site_url("rte/index/".$sadrzaj['id']); ?>?novi_pokusaj=true" class="btn">Novi pokušaj</a> </div></td>
-          </tr>
-          <?php } ?>
-        </tbody>
-      </table>
-      <?php } else { ?>
-      <div class="alert alert-info">
-        <h4 class="alert-header">Upozorenje!</h4>
-        <p>Nema nastavnih sadržaja, pogledajte u drugim kolegijima iz vaše grupe.</p>
-      </div>
-      <?php } ?>
-    </div>
-  </div>
-  <div class="pagination pull-left">
-    <?php  echo generiraj_paginaciju("kolegij/index/".$kolegij['id'], $broj_sadrzaja, 4); ?>
-  </div>
-  <div class="span3">
-    <div class="chat">
-      <div class="chat-header">
-        <div class="row-fluid">
-          <div class="span1" style="position:relative;">
-            <button class="dropdown-toggle btn btn-mini" data-toggle="dropdown" style="width:15px; height:15px; padding:0;"><span class="caret"></span></button>
-            <ul class="dropdown-menu">
-              <li><a href="#" class="postavi_status" id="online"><span class="icon-online"></span>&nbsp;Online</a></li>
-              <li><a href="#" class="postavi_status" id="zauzet"><span class="icon-zauzet"></span>&nbsp;Zauzet</a></li>
-              <li class="divider"></li>
-              <li><a href="#" class="postavi_status" id="offline"><span class="icon-offline"></span>&nbsp;Odjavi se sa chata</a></li>
-            </ul>
-          </div>
-          <div class="span9" style="margin-left:10px;"> <a href="#" class=""><?php echo $logiraniKorisnik['ime'] . " " . $logiraniKorisnik['prezime'] ?></a> </div>
-          <div class="span1" style="margin-top:2px;"> <span id="status_korisnika" class="icon-<?php echo $logiraniKorisnik['status']; ?>"></span> </div>
-        </div>
-      </div>
-      <div class="chat-body">
-        <div class="chat-disabled" <?php if ($logiraniKorisnik['status'] == 'offline') { ?>style="display:block;"<?php } ?>>
-          <div class="chat-loader" <?php if ($logiraniKorisnik['status'] == 'offline') { ?>style="display:none;"<?php } ?>></div>
-        </div>
-        <div id="chat-body"></div>
-      </div>
-    </div>
-  </div>
-</div>
-<div id="chatovi"></div>
-<script type="text/javascript">
-var STATUS = <?php echo $logiraniKorisnik['status']; ?>;
-</script> 
 <?php
-$this->load->view('static/footer');
+$this->load->view('static/header', array ('naslov' => $kolegij['ime'], 'logiraniKorisnik' => $logiraniKorisnik, 'id_kolegija' => $kolegij['id']));
+$e = function ($t) { return htmlspecialchars((string)$t, ENT_QUOTES, 'UTF-8'); };
+$broj = (int)$broj_sadrzaja;
 ?>
+<div class="container-fluid">
+	<header class="kolegij-glava" style="--h: <?php echo boja_kolegija($kolegij['ime']); ?>">
+		<span class="kolegij-znak kolegij-znak-veliki"><?php echo $e(mb_strtoupper(mb_substr($kolegij['ime'], 0, 1, 'UTF-8'), 'UTF-8')); ?></span>
+		<div>
+			<p class="kolegij-glava-nadnaslov">Kolegij</p>
+			<h1><?php echo $e($kolegij['ime']); ?></h1>
+			<?php if (trim(strip_tags($kolegij['opis'])) !== '') { ?><p class="kolegij-glava-opis"><?php echo $e(strip_tags($kolegij['opis'])); ?></p><?php } ?>
+		</div>
+		<span class="kolegij-glava-broj"><?php echo ikona('knjiga', 'ik-mala'); ?><?php echo $broj . ' ' . mnozina($broj, 'lekcija', 'lekcije', 'lekcija'); ?></span>
+	</header>
+
+	<section class="blok blok-popis" id="sadrzaj">
+		<?php if (count ($sadrzaji) > 0) { foreach ($sadrzaji as $s) { ?>
+		<div class="lekcija-red">
+			<span class="aktivnost-ikona tip-lekcije"><?php echo ikona('slojevi'); ?></span>
+			<div class="lekcija-red-tekst">
+				<a class="lekcija-red-ime" href="<?php echo site_url('rte/index/' . $s['id']); ?>"><?php echo $e($s['ime']); ?></a>
+				<?php if (trim(strip_tags($s['opis'])) !== '') { ?><p><?php echo $e(strip_tags($s['opis'])); ?></p><?php } ?>
+			</div>
+			<div class="lekcija-red-akcije">
+				<a class="btn btn-small" href="<?php echo site_url('rte/index/' . $s['id']); ?>?novi_pokusaj=1" title="Počni ispočetka (novi pokušaj)"><?php echo ikona('ponovi', 'ik-mala'); ?> Ispočetka</a>
+				<a class="btn btn-primary btn-small" href="<?php echo site_url('rte/index/' . $s['id']); ?>"><?php echo ikona('igraj', 'ik-mala'); ?> Otvori</a>
+			</div>
+		</div>
+		<?php } } else { ?>
+		<div class="prazno-blok">
+			<span class="prazno-ikona"><?php echo ikona('slojevi'); ?></span>
+			<p>U ovom kolegiju još nema lekcija.</p>
+		</div>
+		<?php } ?>
+	</section>
+	<div class="pagination"><?php echo generiraj_paginaciju("kolegiji/index/" . $kolegij['id'], $broj_sadrzaja, 4); ?></div>
+</div>
+<?php $this->load->view('static/footer'); ?>

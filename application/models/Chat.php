@@ -1,34 +1,36 @@
 <?php
+// Poruke izmedju korisnika (tablica chat: od, za, poruka, vrijeme, vidjeno).
 class Chat extends CI_Model {
-	public function __construct() {
-		parent::__construct();	
-	}	
-	
-	public function spasi_chat ($za, $od, $poruka) {
-		$ubaci = array(
-				"za" => $za,
-				"od" => $od,
-				"poruka" => $poruka,
-				"vrijeme" => date("Y-m-d H:i:s", time()),
-				"vidjeno" => "0"
-		);
-			
-		$this->db->insert('chat', $ubaci);
-		return $this->db->affected_rows();
+	public function spasi ($za, $od, $poruka) {
+		$this->db->insert('chat', array (
+			'za' => (int)$za,
+			'od' => (int)$od,
+			'poruka' => $poruka,
+			'vrijeme' => date('Y-m-d H:i:s'),
+			'vidjeno' => 0
+		));
+		return $this->db->insert_id();
 	}
-	
-	public function daj_chatove_za ($za) {
-		$this->db->where('za', $za);
-		$this->db->where('vidjeno', '0');
-		$this->db->order_by('vrijeme', 'desc');
-		$query = $this->db->get('chat');
-		return $query->result_array();
+
+	// Zadnjih $koliko poruka izmedju dvoje (ili samo novije od $nakon), od najstarije.
+	public function razgovor ($a, $b, $nakon = 0, $koliko = 50) {
+		$a = (int)$a; $b = (int)$b;
+		$this->db->where("((od = $a AND za = $b) OR (od = $b AND za = $a))", NULL, FALSE);
+		if ($nakon > 0) $this->db->where('id >', (int)$nakon);
+		$this->db->order_by('id', 'DESC')->limit($koliko);
+		return array_reverse($this->db->get('chat')->result_array());
 	}
-	
-	public function azuriraj_status_chata ($id) {
-		$this->db->where ('za', $id);
-		$this->db->where ('vidjeno', '0');
-		$this->db->update ('chat', array ('vidjeno' => '1'));
+
+	public function oznaci_procitano ($za, $od) {
+		$this->db->where('za', (int)$za)->where('od', (int)$od)->where('vidjeno', 0);
+		$this->db->update('chat', array ('vidjeno' => 1));
+	}
+
+	// Neprocitane poruke za korisnika, po posiljatelju: array(id_posiljatelja => broj).
+	public function neprocitano ($za) {
+		$this->db->select('od, COUNT(*) AS broj', FALSE)->where('za', (int)$za)->where('vidjeno', 0)->group_by('od');
+		$broj = array ();
+		foreach ($this->db->get('chat')->result_array() as $red) $broj[(int)$red['od']] = (int)$red['broj'];
+		return $broj;
 	}
 }
-?>
