@@ -1,0 +1,9 @@
+{
+  "name": "soscle-ws",
+  "private": true,
+  "description": "SOSCLE: razgovor uzivo (WebSocket). Prosljedjuje dogadjaje koje javi PHP; poruke sprema PHP.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=22" },
+  "dependencies": { "ws": "8.22.2" }
+}

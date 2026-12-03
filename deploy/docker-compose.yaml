@@ -21,9 +21,19 @@ services:
       SOSCLE_SMTP_PASS: ${SOSCLE_SMTP_PASS:-}
       SOSCLE_SMTP_PORT: ${SOSCLE_SMTP_PORT:-}
       SOSCLE_MAIL_LOG: ${SOSCLE_MAIL_LOG:-}
+      # Razgovor uzivo: PHP javlja dogadjaje kontejneru soscle-ws (kljuc u .env, isti za oba)
+      SOSCLE_WS_KLJUC: ${SOSCLE_WS_KLJUC:-}
+      SOSCLE_WS_URL: http://soscle-ws:8080
     depends_on:
       - soscle-db
     mem_limit: 512m
+  soscle-ws:
+    build: ./ws
+    container_name: ${SOSCLE_NAME:-soscle}-ws
+    restart: unless-stopped
+    environment:
+      SOSCLE_WS_KLJUC: ${SOSCLE_WS_KLJUC:-}
+    mem_limit: 128m
   soscle-db:
     image: mariadb:10.11
     container_name: ${SOSCLE_NAME:-soscle}-db

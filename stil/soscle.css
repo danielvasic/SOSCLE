@@ -608,7 +608,7 @@ body.aplikacija { padding: 0 !important; margin: 0; background: var(--pozadina);
 .lekcija-red-akcije { display: flex; gap: 8px; flex: none; }
 .lekcija-red-akcije .btn { display: inline-flex; align-items: center; gap: 6px; }
 
-/* Razgovor (plutajuci) */
+/* Poruke (plutajuci prozor, js/razgovor.js) */
 .razgovor { position: fixed; right: 24px; bottom: 20px; z-index: 1050; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
 .razgovor-gumb {
 	display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border: 0; border-radius: 999px;
@@ -620,50 +620,97 @@ body.aplikacija { padding: 0 !important; margin: 0; background: var(--pozadina);
 .razgovor-broj::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #34d399; }
 .razgovor-broj.nula { color: #9ca3af; }
 .razgovor-broj.nula::before { background: #6b7280; }
-.razgovor-novo, .razgovor-novo-osoba { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #ef4444; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.razgovor-novo, .razgovor-novo-osoba { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #ef4444; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
 .razgovor-novo[hidden] { display: none; }
 .razgovor.otvoren .razgovor-gumb { display: none; }
 .razgovor-panel {
-	width: 360px; height: 520px; max-height: calc(100vh - 40px); display: flex; flex-direction: column;
-	background: #fff; border: 1px solid var(--rub); border-radius: 16px; box-shadow: 0 24px 48px rgba(16, 24, 40, .22); overflow: hidden;
+	width: 380px; height: 560px; max-height: calc(100vh - 40px); display: flex; flex-direction: column;
+	background: #fff; border: 1px solid var(--rub); border-radius: 18px; box-shadow: 0 24px 56px rgba(16, 24, 40, .24); overflow: hidden;
 }
 .razgovor-panel[hidden] { display: none; }
 .razgovor-pogled { display: flex; flex-direction: column; min-height: 0; flex: 1; }
 .razgovor-pogled[hidden] { display: none; }
-.razgovor-zaglavlje { display: flex; align-items: center; gap: 10px; padding: 12px 12px 12px 16px; border-bottom: 1px solid var(--rub); flex: none; }
-.razgovor-naslov { flex: 1; font-weight: 700; font-size: 16px; }
-.razgovor-status { display: flex; gap: 4px; padding: 10px 12px; border-bottom: 1px solid #f3f4f6; flex: none; }
+.razgovor-zaglavlje { display: flex; align-items: center; gap: 10px; padding: 12px 10px 12px 18px; border-bottom: 1px solid #eef0f3; flex: none; }
+#razgovorNitPogled .razgovor-zaglavlje { padding-left: 8px; }
+.razgovor-naslov { font-weight: 700; font-size: 17px; }
+.razgovor-uzivo-oznaka { display: none; align-items: center; gap: 5px; margin-right: auto; padding: 2px 8px; border-radius: 999px; background: #ecfdf5; color: #047857; font-size: 11px; font-weight: 600; }
+.razgovor-uzivo-oznaka::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #10b981; animation: razgovor-puls 2s infinite; }
+.razgovor.uzivo .razgovor-uzivo-oznaka { display: inline-flex; }
+.razgovor:not(.uzivo) .razgovor-naslov { margin-right: auto; }
+@keyframes razgovor-puls { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+.razgovor-trazi { position: relative; padding: 10px 14px 4px; flex: none; }
+.razgovor-trazi .ik { position: absolute; left: 26px; top: 50%; margin-top: 3px; transform: translateY(-50%); width: 16px; height: 16px; color: #9ca3af; pointer-events: none; }
+.razgovor-trazi input { width: 100%; height: 38px; margin: 0; padding: 6px 12px 6px 36px; border: 1px solid transparent; border-radius: 10px; background: #f3f4f6; box-sizing: border-box; font-size: 14px; }
+.razgovor-trazi input:focus { background: #fff; }
+
+.razgovor-popis { flex: 1; overflow-y: auto; padding: 4px 8px 8px; }
+.razgovor-odjeljak { padding: 12px 10px 6px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #9ca3af; }
+.razgovor-mreza { display: flex; gap: 6px; overflow-x: auto; padding: 2px 4px 6px; scrollbar-width: thin; }
+.razgovor-mreza-osoba { flex: none; width: 64px; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 6px 2px; border: 0; border-radius: 12px; background: transparent; cursor: pointer; }
+.razgovor-mreza-osoba:hover { background: #f3f4f6; }
+.razgovor-mreza-ime { max-width: 60px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; color: #374151; }
+.razgovor-red { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 10px; border: 0; border-radius: 12px; background: transparent; text-align: left; cursor: pointer; }
+.razgovor-red:hover, .razgovor-red:focus { background: #f3f4f6; outline: 0; }
+.razgovor-slika { position: relative; flex: none; display: inline-flex; }
+.razgovor-slika img { border-radius: 50%; object-fit: cover; display: block; }
+.razgovor-slika .tocka { position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; border: 2px solid #fff; box-sizing: border-box; }
+.razgovor-slika .tocka-offline { display: none; }
+.razgovor-red-tekst { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.razgovor-red-gore, .razgovor-red-dolje { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.razgovor-ime { flex: 1; min-width: 0; font-weight: 600; color: var(--tekst); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.razgovor-kada { flex: none; font-size: 12px; color: #9ca3af; }
+.razgovor-pregled { flex: 1; min-width: 0; font-size: 13px; color: var(--tekst-sivi); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.razgovor-red.neprocitano .razgovor-pregled { color: var(--tekst); font-weight: 600; }
+.razgovor-red.neprocitano .razgovor-kada { color: var(--plava); font-weight: 600; }
+.razgovor-pise-tekst { color: var(--plava) !important; font-style: italic; }
+.razgovor-prazno { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0; padding: 28px 20px; text-align: center; color: var(--tekst-sivi); font-size: 13px; }
+.razgovor-prazno strong { color: var(--tekst); font-size: 14px; }
+.razgovor-pocetak { margin: auto 0; gap: 6px; }
+.razgovor-pocetak .razgovor-slika { margin-bottom: 4px; }
+.razgovor-sitno { margin: 0; padding: 8px 10px; color: var(--tekst-sivi); font-size: 13px; }
+.razgovor-napomena { margin: 6px 4px 0; padding: 10px 12px; background: #fffbeb; color: #92400e; border-radius: 10px; font-size: 13px; }
+
+.razgovor-status { display: flex; gap: 4px; padding: 8px 10px; border-top: 1px solid #eef0f3; flex: none; background: #fcfcfd; }
 .razgovor-status button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 4px; border: 1px solid transparent; border-radius: 8px; background: transparent; font-size: 12px; font-weight: 500; color: #4b5563; cursor: pointer; }
-.razgovor-status button:hover { background: #f9fafb; }
-.razgovor-status button.aktivan { background: #f3f4f6; border-color: var(--rub); color: var(--tekst); }
+.razgovor-status button:hover { background: #f3f4f6; }
+.razgovor-status button.aktivan { background: #fff; border-color: var(--rub); color: var(--tekst); box-shadow: 0 1px 2px rgba(16, 24, 40, .06); }
 .tocka { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #9ca3af; flex: none; }
 .tocka-online { background: #22c55e; }
 .tocka-zauzet { background: #f59e0b; }
 .tocka-offline { background: #9ca3af; }
-.razgovor-popis { flex: 1; overflow-y: auto; padding: 6px; }
-.razgovor-osoba { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 10px; border: 0; border-radius: 10px; background: transparent; text-align: left; cursor: pointer; }
-.razgovor-osoba:hover { background: #f3f4f6; }
-.razgovor-slika { position: relative; flex: none; }
-.razgovor-slika .tocka { position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; border: 2px solid #fff; }
+
+.razgovor-zaglavlje .razgovor-slika img { width: 36px; height: 36px; }
 .razgovor-osoba-tekst { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.razgovor-ime { font-weight: 600; color: var(--tekst); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.razgovor-uloga { font-size: 12px; color: var(--tekst-sivi); }
-.razgovor-prazno, .razgovor-napomena { margin: 0; padding: 24px 16px; text-align: center; color: var(--tekst-sivi); font-size: 13px; }
-.razgovor-napomena { padding: 10px 12px; margin: 4px; background: #fffbeb; color: #92400e; border-radius: 8px; text-align: left; }
-.razgovor-osoba-tekst a.razgovor-osoba-ime { font-weight: 600; color: var(--tekst); }
+.razgovor-osoba-tekst a.razgovor-osoba-ime { font-weight: 600; color: var(--tekst); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .razgovor-osoba-status { font-size: 12px; color: var(--tekst-sivi); }
-.razgovor-zaglavlje .razgovor-osoba-tekst { flex: 1; }
-.razgovor-poruke { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 6px; background: #f9fafb; }
-.poruka { max-width: 78%; align-self: flex-start; }
-.poruka-tekst { padding: 8px 12px; border-radius: 16px 16px 16px 4px; background: #fff; border: 1px solid var(--rub); color: var(--tekst); white-space: pre-wrap; word-wrap: break-word; }
+.razgovor-osoba-status.pise { color: var(--plava); }
+
+.razgovor-poruke { flex: 1; overflow-y: auto; padding: 10px 14px 14px; display: flex; flex-direction: column; background: #f8fafc; }
+.poruke-dan { align-self: center; margin: 12px 0 8px; padding: 3px 10px; border-radius: 999px; background: #eef1f5; color: #6b7280; font-size: 11.5px; font-weight: 600; }
+.poruka { max-width: 80%; align-self: flex-start; margin-top: 8px; }
+.poruka.nastavak { margin-top: 2px; }
+.poruka-tekst { padding: 8px 12px; border-radius: 18px 18px 18px 6px; background: #fff; border: 1px solid #e6e9ee; color: var(--tekst); line-height: 1.45; white-space: pre-wrap; word-wrap: break-word; overflow-wrap: anywhere; }
+.poruka.nastavak .poruka-tekst { border-top-left-radius: 6px; }
 .poruka.moja { align-self: flex-end; }
-.poruka.moja .poruka-tekst { background: var(--plava); border-color: var(--plava); color: #fff; border-radius: 16px 16px 4px 16px; }
-.poruka-vrijeme { font-size: 11px; color: #9ca3af; margin: 2px 6px 0; }
+.poruka.moja .poruka-tekst { background: var(--plava); border-color: var(--plava); color: #fff; border-radius: 18px 18px 6px 18px; }
+.poruka.moja.nastavak .poruka-tekst { border-top-right-radius: 6px; border-top-left-radius: 18px; }
+.poruka-vrijeme { font-size: 11px; color: #9ca3af; margin: 3px 8px 0; }
 .poruka.moja .poruka-vrijeme { text-align: right; }
-.razgovor-unos { display: flex; align-items: flex-end; gap: 8px; padding: 10px; border-top: 1px solid var(--rub); margin: 0 !important; flex: none; }
-.razgovor-unos textarea { flex: 1; resize: none; min-height: 38px; max-height: 120px; margin: 0; padding: 8px 12px; border-radius: 12px; line-height: 20px; box-sizing: border-box; width: auto; }
-.gumb-posalji { background: var(--plava); color: #fff; width: 38px; height: 38px; border-radius: 12px; }
+.poruka.bez-vremena .poruka-vrijeme { display: none; }
+.poruka-vidjeno { align-self: flex-end; margin: 1px 8px 0; font-size: 11px; color: var(--tekst-sivi); }
+.poruka-pise { align-self: flex-start; display: inline-flex; gap: 4px; margin-top: 8px; padding: 12px 14px; border-radius: 18px 18px 18px 6px; background: #fff; border: 1px solid #e6e9ee; }
+.poruka-pise span { width: 6px; height: 6px; border-radius: 50%; background: #9ca3af; animation: razgovor-tocke 1.2s infinite ease-in-out; }
+.poruka-pise span:nth-child(2) { animation-delay: .15s; }
+.poruka-pise span:nth-child(3) { animation-delay: .3s; }
+@keyframes razgovor-tocke { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+.razgovor-unos { display: flex; align-items: flex-end; gap: 8px; padding: 10px 12px; border-top: 1px solid #eef0f3; margin: 0 !important; flex: none; background: #fff; }
+.razgovor-unos textarea { flex: 1; resize: none; min-height: 40px; max-height: 120px; margin: 0; padding: 9px 14px; border: 1px solid transparent; border-radius: 20px; background: #f3f4f6; line-height: 20px; box-sizing: border-box; width: auto; font-size: 14px; }
+.razgovor-unos textarea:focus { background: #fff; }
+.gumb-posalji { background: var(--plava); color: #fff; width: 40px; height: 40px; border-radius: 50%; flex: none; }
 .gumb-posalji:hover { background: var(--plava-tamna); color: #fff; }
+.gumb-posalji .ik { width: 18px; height: 18px; margin-left: -2px; }
 
 /* Mobitel i tablet: bocna traka se izvlaci */
 @media (max-width: 979px) {

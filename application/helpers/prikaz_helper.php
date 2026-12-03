@@ -88,6 +88,7 @@ if ( ! function_exists('ikona')) {
 			'zakljucano' => '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
 			'kanta' => '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
 			'minus' => '<path d="M5 12h14"/>',
+			'trazi' => '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
 		);
 		$putanje = isset($ikone[$ime]) ? $ikone[$ime] : '';
 		return '<svg class="ik' . ($klasa ? ' ' . $klasa : '') . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $putanje . '</svg>';

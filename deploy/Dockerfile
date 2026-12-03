@@ -7,4 +7,4 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 COPY php.ini /usr/local/etc/php/conf.d/soscle.ini
 COPY apache.conf /etc/apache2/conf-enabled/soscle.conf
-RUN a2enmod rewrite headers
+RUN a2enmod rewrite headers proxy proxy_http

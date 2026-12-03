@@ -20,6 +20,8 @@ if [ ! -f .env ]; then
     echo "MARIADB_PASSWORD=$(openssl rand -hex 24)"
   } > .env
 fi
+# Kljuc izmedju PHP-a i posluzitelja za razgovor uzivo (deploy/ws); dodaje se i u stare .env datoteke.
+grep -q '^SOSCLE_WS_KLJUC=' .env || echo "SOSCLE_WS_KLJUC=$(openssl rand -hex 32)" >> .env
 umask 022
 NAME=$(grep '^SOSCLE_NAME=' .env | cut -d= -f2); NAME=${NAME:-soscle}
 mkdir -p ../scorms/paketi ../application/cache/sessions
