@@ -31,6 +31,7 @@ class Postovi extends CI_Controller {
 			$podaci['forum'] = $this->forum->daj($podaci['tema']['id_foruma']);
 			if ($this->provjeri_grupe($podaci['tema']['id_foruma']) ) {
 				$podaci['logiraniKorisnik'] = $this->logiraniKorisnik;
+				$podaci['autor_teme'] = $this->korisnik->daj_korisnika($podaci['tema']['id_korisnika']);
 				$this->load->view ('postovi', $podaci);
 			} else {
 				prikazi_gresku (

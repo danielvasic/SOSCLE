@@ -18,6 +18,18 @@ if (!function_exists ('broj_tema')) {
 	}
 }
 
+// Stupac "Zadnja tema" / "Zadnji post": naslov u jednom retku, ispod autor i vrijeme.
+if (!function_exists ('zadnje_u_stupcu')) {
+	function zadnje_u_stupcu ($url, $naslov, $id_korisnika, $vrijeme) {
+		return sprintf ('<div class="zadnje"><a class="zadnje-naslov" href="%s" title="%s">%s</a><span class="zadnje-meta">%s · %s</span></div>',
+			$url,
+			htmlspecialchars(strip_tags($naslov), ENT_QUOTES, 'UTF-8'),
+			$naslov,
+			daj_korisnika($id_korisnika),
+			hr_datum($vrijeme));
+	}
+}
+
 if (!function_exists ('zadnja_tema')) {
 	
 	function zadnja_tema ($id) {
@@ -27,13 +39,9 @@ if (!function_exists ('zadnja_tema')) {
 	
 		if (count ($red) == 1) {
 			$url = site_url("teme/index/".$id."#tema".$red[0]['id']);
-			return sprintf ('<a href="%s">%s</a><br />Autor: %s<br />%s', 
-			$url,
-			$red[0]['ime'], 
-			daj_korisnika($red[0]['id_korisnika']), 
-			hr_datum($red[0]['datum']));
+			return zadnje_u_stupcu ($url, $red[0]['ime'], $red[0]['id_korisnika'], $red[0]['datum']);
 		} else {
-			return "<p class='alert alert-warning'>Nema tema.</p>";	
+			return '<span class="zadnje-prazno">Još nema tema</span>';
 		}
 	}
 }
@@ -84,16 +92,12 @@ if (!function_exists ('zadnji_post')) {
 			$red = $upit->row_array();
 			if (!empty ($red)) {
 				$url = site_url("postovi/index/".$red['id_teme']);
-				return sprintf ('<a href="%s">%s</a><br />Autor: %s<br />%s', 
-				$url,
-				$red['ime'], 
-				daj_korisnika($red['id_korisnika']), 
-				hr_datum($red['vrijeme']));
+				return zadnje_u_stupcu ($url, $red['ime'], $red['id_korisnika'], $red['vrijeme']);
 			} else {
-				return "<p class='alert alert-warning'>Nema postova.</p>";	
-		}
+				return '<span class="zadnje-prazno">Još nema postova</span>';
+			}
 		} else {
-			return "<p class='alert alert-error'>Tema ne postoji.</p>";		
+			return '<span class="zadnje-prazno">Tema ne postoji</span>';
 		}
 	}
 }

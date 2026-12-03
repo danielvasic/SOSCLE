@@ -5,10 +5,8 @@ $this->load->view('static/header', $podaci);
 <div class="container-fluid">
   <?php $this->load->view('static/profil_zaglavlje', array ('korisnik' => $korisnik, 'logiraniKorisnik' => $logiraniKorisnik, 'kartica' => 'postavke')); ?>
   <div class="row-fluid">
-    <div class="blok span12" id="sadrzaj">
-		<div class="well">
-        	<h3>Postavke profila</h3>
-        </div>
+    <div class="obrazac" id="sadrzaj">
+		<h2 class="obrazac-naslov">Postavke profila</h2>
 	<?php if (isset($greska)) { ?>
         <div class="alert alert-error">
         	<button type="button" class="close" data-dismiss="alert">×</button>

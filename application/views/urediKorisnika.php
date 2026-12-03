@@ -7,7 +7,7 @@ if (isset ($preusmjeri)) {
 <?php } ?>
 <div class="container-fluid">
 	<?php $this->load->view('static/stranica_zaglavlje', array ('naslov' => 'Uredi korisnika', 'opis' => NULL, 'natrag' => array ('upravljanjeKorisnicima/index', 'Korisnici'), 'akcija' => NULL)); ?>
-    <div class="blok" id="sadrzaj">
+    <div class="obrazac" id="sadrzaj">
 	<?php if ($greska) { ?>
         <div class="alert alert-error">
         	<button type="button" class="close" data-dismiss="alert">×</button>
@@ -57,10 +57,9 @@ if (isset ($preusmjeri)) {
                 <label class="control-label">Uloga <span class="red">*</span></label>
                 <div  class="control offset2">
                     <select name="uloga" class="input-xlarge">
-                    	<option selected="selected" value="<?php echo $korisnik['uloga']; ?>"><?php echo $korisnik['uloga']; ?></option>
-                    	<option value="Ucenik">Učenik</option>
-                    	<option value="Ucitelj">Učitelj</option>
-                    	<option value="Administrator">Administrator</option>
+                    	<option value="Ucenik"<?php echo $korisnik['uloga'] == 'Ucenik' ? ' selected="selected"' : ''; ?>>Učenik</option>
+                    	<option value="Ucitelj"<?php echo $korisnik['uloga'] == 'Ucitelj' ? ' selected="selected"' : ''; ?>>Učitelj</option>
+                    	<option value="Administrator"<?php echo $korisnik['uloga'] == 'Administrator' ? ' selected="selected"' : ''; ?>>Administrator</option>
                     </select>
                 </div>
             </div>

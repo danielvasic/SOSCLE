@@ -5,7 +5,7 @@ $this->load->view('static/header', $podaci);
 
 <div class="container-fluid">
 	<?php $this->load->view('static/stranica_zaglavlje', array ('naslov' => 'Uredi kolegij', 'opis' => NULL, 'natrag' => array ('upravljanjeKolegijima/index', 'Kolegiji'), 'akcija' => NULL)); ?>
-    <div class="blok" id="sadrzaj">
+    <div class="obrazac" id="sadrzaj">
 	    <?php if (isset ($greska)) { ?>
         <div class="alert alert-error">
         	<button type="button" class="close" data-dismiss="alert">×</button>

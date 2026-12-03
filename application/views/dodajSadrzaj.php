@@ -7,7 +7,7 @@ if (isset ($preusmjeri) ) {
 <?php } ?>
 <div class="container-fluid">
 	<?php $this->load->view('static/stranica_zaglavlje', array ('naslov' => 'Novi SCORM paket', 'opis' => NULL, 'natrag' => array ('upravljanjeSadrzajem/index', 'Nastavni sadržaj'), 'akcija' => NULL)); ?>
-    <div class="blok" id="sadrzaj">
+    <div class="obrazac" id="sadrzaj">
 		<?php 
 			if (isset ($greska)) {
 		?>

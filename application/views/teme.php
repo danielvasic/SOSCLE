@@ -13,7 +13,7 @@ $this->load->view('static/header', $podaci);
     	<?php if ($forum['status'] == 'otkljucan') { ?>
         <div id="myModal" class="modal hide fade">
         	<div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal">x</button>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Zatvori">×</button>
                 <h3>Dodaj temu</h3>
             </div>
             <form class="form-horizontal">
@@ -23,13 +23,13 @@ $this->load->view('static/header', $podaci);
                         <p id="greska"></p>
                     </div>
                 	<div class="control-group">
-                    	<label class="control-label">Ime teme </label>
+                    	<label class="control-label">Naslov</label>
                         <div class="controls">
                         	<input type="text" name="ime" class="input input-large" placeholder="Ovdje upišite vaš naziv" />
                         </div>
                     </div>
                     <div class="control-group">
-                    	<label class="control-label">Opis teme </label>
+                    	<label class="control-label">Opis</label>
                         <div class="controls">
                         	<textarea name="opis" id="opis_teme" rows="3" class="input input-large" placeholder="Ovdje upišite vaš opis"></textarea>
                         </div>
@@ -37,7 +37,7 @@ $this->load->view('static/header', $podaci);
                 </div>
             	<div class="modal-footer">
                     <div class="btn-group pull-right">
-                            <button type="submit" class="btn btn-primary dodaj_temu"><span class="icon-white icon-plus"></span> Dodaj temu</button>
+                            <button type="submit" class="btn btn-primary dodaj_temu">Dodaj temu</button>
                             <button type="reset" class="btn">Poništi</button>
                 	</div>
                 </div>
@@ -49,11 +49,11 @@ $this->load->view('static/header', $podaci);
 		<table id="tablica" class="table table-condensed table-striped">
         <thead>
         	<th width="5%"></th>
-            <th width="55%">Naziv i opis teme</th>
-            <th width="10%">Broj postova</th>
-            <th width="10%">Vrijeme stvaranja</th>
-            <th width="10%">Autor</th>
-            <th width="10%">Zadnji post</th>
+            <th width="40%">Naziv i opis teme</th>
+            <th width="9%">Broj postova</th>
+            <th width="12%">Vrijeme stvaranja</th>
+            <th width="14%">Autor</th>
+            <th width="20%">Zadnji post</th>
         </thead>
         <tbody>
         <?php foreach ($teme as $tema) { ?> 
@@ -71,7 +71,7 @@ $this->load->view('static/header', $podaci);
                 </td>
                 
                 <td><span class="label label-danger"><?php echo broj_postova ($tema['id']); ?></span></td>
-                <td><?php echo hr_datum($tema['datum']) ?></td>
+                <td class="bez-prijeloma"><?php echo hr_datum($tema['datum']) ?></td>
                 <td><?php echo daj_korisnika($tema['id_korisnika']); ?></td>
                 <td>
                 	 <?php echo (zadnji_post($tema['id'])); ?>            
@@ -110,22 +110,17 @@ $(".dodaj_temu").click(function (e) {
 					var slika = $('<td></td>').html($('<span class="ikona-st ikona-tema" title="Otvorena tema"></span>'));
 					var ime_opis = $("<td></td>").html (
 												$('<b></b>').html(
-														$('<a></a>').attr('href', decodeURIComponent(data.url_teme)).html(ime)
+														$('<a></a>').attr('href', decodeURIComponent(data.url_teme)).text(ime)
 													)
 												).append($('<p></p>').html(opis));
 					var broj_postova = $("<td></td>").html($('<span class="label"></span>').text('0'));
 					// 2026-12-03 09:34:01 -> 03.12.2026. 09:34, kao u retcima sa servera
 					var d = String(data.datum || '').match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/);
-					var datum = $("<td></td>").text(d ? d[3] + '.' + d[2] + '.' + d[1] + '. ' + d[4] + ':' + d[5] : data.datum);
+					var datum = $("<td class=\"bez-prijeloma\"></td>").text(d ? d[3] + '.' + d[2] + '.' + d[1] + '. ' + d[4] + ':' + d[5] : data.datum);
 					var autor = $("<td></td>").html(
 						$("<a></a>").attr('href', decodeURIComponent(data.url_korisnika)).html(data.ime_korisnika)
 					);
-					var alert_p_tag = $("<p></p>");
-					alert_p_tag.addClass('alert');
-					alert_p_tag.addClass('alert-warning');
-					alert_p_tag.html('Nema postova');
-					alert_p_tag.fadeIn();
-					var zadnji_post = $("<td></td>").html(alert_p_tag);
+					var zadnji_post = $("<td></td>").html($('<span class="zadnje-prazno"></span>').text('Još nema postova'));
 				
 					row.append(slika);
 					row.append(ime_opis);
@@ -140,11 +135,11 @@ $(".dodaj_temu").click(function (e) {
 						var row_head = $("<tr></tr>");
 						
 						var slika_head = $("<th></th>").html("#").width('5%');
-						var ime_opis_head = $("<th></th>").html("Ime i opis teme").width('55%');
-						var broj_postova_head = $("<th></th>").html("Broj postova").width('10%');	
-						var datum = $("<th></th>").html("Vrijeme stvaranja").width('10%');
-						var autor_head = $("<th></th>").html("Autor").width('10%');
-						var zadnji_post_head = $("<th></th>").html("Zadnji post").width('10%');
+						var ime_opis_head = $("<th></th>").html("Ime i opis teme").width('40%');
+						var broj_postova_head = $("<th></th>").html("Broj postova").width('9%');	
+						var datum = $("<th></th>").html("Vrijeme stvaranja").width('12%');
+						var autor_head = $("<th></th>").html("Autor").width('14%');
+						var zadnji_post_head = $("<th></th>").html("Zadnji post").width('20%');
 						
 						row_head.append (slika_head);
 						row_head.append (ime_opis_head);

@@ -11,6 +11,11 @@
 		return q.getSemanticHTML ? q.getSemanticHTML().replace(/&nbsp;/g, ' ') : q.root.innerHTML;
 	}
 
+	// dangerouslyPasteHTML bez indeksa postavlja kursor, pa uredjivac uzme fokus i stranica skoci do njega.
+	function postavi (q, sadrzaj) {
+		q.setContents(sadrzaj ? q.clipboard.convert({ html: sadrzaj }) : [], 'silent');
+	}
+
 	function napravi (polje) {
 		if (polje._uredjivac || /\bbez-uredivaca\b/.test(polje.className) || typeof Quill === 'undefined') return;
 		var omot = document.createElement('div');
@@ -20,17 +25,21 @@
 		polje.parentNode.insertBefore(omot, polje);
 		polje.style.display = 'none';
 		var q = new Quill(mjesto, { theme: 'snow', placeholder: polje.getAttribute('placeholder') || 'Napišite tekst…', modules: { toolbar: alati } });
-		if (polje.value) q.clipboard.dangerouslyPasteHTML(polje.value);
+		if (polje.value) postavi(q, polje.value);
 		var spremi = function () { polje.value = html(q); };
 		q.on('text-change', spremi);
 		spremi();
 		polje._uredjivac = {
 			quill: q,
 			getContent: function () { return html(q); },
-			setContent: function (sadrzaj) { q.setContents([]); if (sadrzaj) q.clipboard.dangerouslyPasteHTML(sadrzaj); spremi(); },
+			setContent: function (sadrzaj) { postavi(q, sadrzaj); spremi(); },
 			saveContent: spremi
 		};
 		if (polje.id) uredjivaci[polje.id] = polje._uredjivac;
+		// "Poništi" (reset forme) vraca textarea na pocetni tekst; uredjivac mora za njim.
+		if (polje.form) polje.form.addEventListener('reset', function () {
+			setTimeout(function () { polje._uredjivac.setContent(polje.defaultValue); }, 0);
+		});
 	}
 
 	function sve () {

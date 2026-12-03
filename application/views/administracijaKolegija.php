@@ -24,7 +24,7 @@ $this->load->view('static/header', $podaci);
         	<tr>
             	<td><?php echo $kolegij['id']; ?></td>
                 <td><a href="<?php echo site_url('kolegiji/index/'.$kolegij['id']); ?>" target="_blank"><?php echo $kolegij['ime']; ?></a></td>
-                <td width="250px">	
+                <td class="opis-stupac">	
 					<?php echo $kolegij['opis']; ?>
                 </td>
                 <td><?php echo broj_sadrzaja($kolegij['id']); ?></td>

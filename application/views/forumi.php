@@ -9,11 +9,11 @@ $this->load->view('static/header', $podaci);
 		<table class="table table-condensed table-striped">
         <thead>
         	<th width="5%"></th>
-            <th width="55%">Naziv i opis foruma</th>
-            <th width="10%">Broj tema</th>
-            <th width="10%">Broj postova</th>
-            <th width="10%">Autor</th>
-            <th width="10%">Zadnja tema</th>
+            <th width="44%">Naziv i opis foruma</th>
+            <th width="9%">Broj tema</th>
+            <th width="9%">Broj postova</th>
+            <th width="13%">Autor</th>
+            <th width="20%">Zadnja tema</th>
         </thead>
         <tbody>
        <?php foreach ($forumi as $forum) { ?>

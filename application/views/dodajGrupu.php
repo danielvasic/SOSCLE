@@ -7,7 +7,7 @@ if (isset ($preusmjeri) ) {
 <?php } ?>
 <div class="container-fluid">
 	<?php $this->load->view('static/stranica_zaglavlje', array ('naslov' => 'Nova grupa', 'opis' => NULL, 'natrag' => array ('upravljanjeGrupama/index', 'Grupe'), 'akcija' => NULL)); ?>
-    <div class="blok" id="sadrzaj">
+    <div class="obrazac" id="sadrzaj">
         <?php if (isset($greska)) { ?>
          <div class="alert alert-error">
         	<button type="button" class="close" data-dismiss="alert">×</button>

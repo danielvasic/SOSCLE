@@ -14,7 +14,8 @@ var tema = function (TEMA_ID) {
 		if (ime_teme != "" && opis_teme != "") {
 			$.post(CI_ROOT + 'index.php/teme/uredi/'+id_teme, {'ime' : ime_teme, 'opis' : opis_teme}, function (data) {
 				if(data.greska == 0) {
-					$("#ime_teme").html(ime_teme);
+					$("#ime_teme").text(ime_teme);
+					$("#tema_opis").html(opis_teme);
 					$("#uredi_ui").modal('hide');	
 				} else {
 					$("#uredi_temu_greske").html("<b>Dogodila se greška</b><p>" + data.tekst + "</p>").show();
