@@ -89,6 +89,13 @@ if ( ! function_exists('ikona')) {
 			'kanta' => '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
 			'minus' => '<path d="M5 12h14"/>',
 			'trazi' => '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+			'lijevo' => '<path d="m15 18-6-6 6-6"/>',
+			'kvacica' => '<path d="M20 6 9 17l-5-5"/>',
+			'vise' => '<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',
+			'prosiri' => '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
+			'smanji' => '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>',
+			'preuzmi' => '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/>',
+			'kod' => '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
 		);
 		$putanje = isset($ikone[$ime]) ? $ikone[$ime] : '';
 		return '<svg class="ik' . ($klasa ? ' ' . $klasa : '') . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $putanje . '</svg>';

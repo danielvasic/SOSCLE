@@ -90,4 +90,4 @@ defined('EXIT__AUTO_MAX')      OR define('EXIT__AUTO_MAX', 125); // highest auto
 define('BROJ_STAVKI', 10);
 define('PREFIX', "soscle_");
 // Dodaje se na CSS i JS (?v=...), da preglednik i Cloudflare nakon nove verzije ne vrte stare datoteke.
-define('SOSCLE_VERZIJA', '2026120325');
+define('SOSCLE_VERZIJA', '2026120329');

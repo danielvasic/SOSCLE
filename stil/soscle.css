@@ -970,3 +970,86 @@ input[type="file"]::-webkit-file-upload-button { margin-right: 12px; padding: 6p
 .odabir-potvrdi[disabled] { opacity: .45; cursor: not-allowed; }
 .odabir-potvrdi.ucitava { opacity: .7; cursor: progress; }
 @media (max-width: 767px) { .odabir { width: auto; margin-left: 0; } }
+
+/* =====================================================================
+   Lekcija (SCORM): sadrzaj lijevo, dio lekcije u okviru do dna ekrana (views/rte.php, js/lekcija.js).
+   Okvir zavrsava iznad gumba "Poruke", jer paketi cesto imaju svoj "Dalje" dolje desno.
+   ===================================================================== */
+.aplikacija .container-fluid.lekcija { max-width: 1440px; --pozornica-visina: calc(100vh - 240px); }
+.lekcija-zaglavlje { margin-bottom: 16px; }
+.lekcija-zaglavlje .stranica-naslov { min-width: 0; }
+.lekcija-raspored { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+.lekcija-sa-sadrzajem .lekcija-raspored { grid-template-columns: 250px minmax(0, 1fr); }
+
+.lekcija-sadrzaj { position: sticky; top: calc(var(--traka-visina) + 20px); max-height: var(--pozornica-visina); overflow-y: auto; padding: 2px 2px 8px; }
+.lekcija-sadrzaj-glava { display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; padding: 4px 10px; border: 0; background: transparent; color: var(--tekst-sivi); font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; text-align: left; cursor: default; }
+.lekcija-sadrzaj-naslov { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lekcija-napredak-tekst { letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.lekcija-sadrzaj-strelica { display: none; transition: transform .15s ease; }
+.lekcija-napredak { height: 4px; margin: 8px 10px 10px; border-radius: 2px; background: #e3e7ee; overflow: hidden; }
+.lekcija-napredak span { display: block; height: 100%; border-radius: 2px; background: var(--zelena); transition: width .3s ease; }
+.lekcija-dijelovi { list-style: none; margin: 0; padding: 0; }
+.lekcija-dijelovi > li { --razina: 0; margin: 0 0 2px; }
+.lekcija-poglavlje { padding: 12px 10px 4px calc(10px + var(--razina) * 16px); font-size: 12px; font-weight: 600; color: var(--tekst-sivi); }
+.lekcija-dio { display: flex; align-items: flex-start; gap: 10px; width: 100%; margin: 0; padding: 8px 10px 8px calc(10px + var(--razina) * 16px); border: 0; border-radius: 8px; background: transparent; color: #374151; font-weight: 500; line-height: 20px; text-align: left; cursor: pointer; }
+.lekcija-dio:hover { background: #e9edf3; color: var(--tekst); }
+.lekcija-dio:focus { outline: 0; box-shadow: 0 0 0 3px rgba(37, 99, 235, .18); }
+.lekcija-dio.aktivan { background: #fff; color: var(--plava-tamna); box-shadow: var(--sjena); }
+.dio-naslov { flex: 1; min-width: 0; padding-top: 1px; }
+.dio-znak { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 22px; height: 22px; box-sizing: border-box; border: 1.5px solid #cbd2dc; border-radius: 50%; background: #fff; color: #6b7280; font-size: 11px; font-weight: 600; line-height: 1; }
+.dio-kvacica { display: none; width: 13px; height: 13px; stroke-width: 3; }
+.lekcija-dio.aktivan .dio-znak { border-color: var(--plava); color: var(--plava); }
+.lekcija-dio[data-stanje="u-tijeku"] .dio-znak { border-color: #f59e0b; color: var(--zuta); background: #fffbeb; }
+.lekcija-dio[data-stanje="palo"] .dio-znak { border-color: #f87171; color: var(--crvena); background: #fef2f2; }
+.lekcija-dio[data-stanje="gotovo"] .dio-znak { border-color: var(--zelena); background: var(--zelena); color: #fff; }
+.lekcija-dio[data-stanje="gotovo"] .dio-broj { display: none; }
+.lekcija-dio[data-stanje="gotovo"] .dio-kvacica { display: block; }
+
+.lekcija-pozornica { display: flex; flex-direction: column; height: var(--pozornica-visina); min-height: 460px; background: #fff; border: 1px solid var(--rub); border-radius: 12px; overflow: hidden; box-shadow: var(--sjena); }
+.pozornica-traka { display: flex; align-items: center; gap: 10px; flex: none; min-height: 54px; padding: 7px 10px 7px 18px; border-bottom: 1px solid var(--rub); box-sizing: border-box; }
+.pozornica-dio { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 18px; }
+.pozornica-redni { font-size: 12px; color: var(--tekst-sivi); }
+.pozornica-naslov { font-weight: 600; font-size: 14.5px; color: var(--tekst); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pozornica-traka .oznaka[hidden], .pozornica-bodovi[hidden], .pozornica-poruka[hidden], #punZaslon[hidden] { display: none; }
+.pozornica-bodovi { font-size: 13px; font-weight: 600; color: #374151; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pozornica-poruka { padding: 3px 9px; border-radius: 6px; background: #fef2f2; color: var(--crvena); font-size: 12.5px; font-weight: 500; }
+.pozornica-gumbi { display: flex; align-items: center; gap: 4px; flex: none; }
+.pozornica-gumbi .btn { display: inline-flex; align-items: center; gap: 4px; margin: 0 4px 0 2px; }
+.pozornica-gumbi .gumb-ikona[disabled], .pozornica-gumbi .btn[disabled] { opacity: .4; cursor: default; background: transparent; }
+.pozornica-gumbi .btn[disabled] { background: #fff; }
+#punZaslon .ik-izlaz, #punZaslon.aktivan .ik:first-child { display: none; }
+#punZaslon.aktivan .ik-izlaz { display: inline-block; }
+.pozornica-okvir { display: block; flex: 1; width: 100%; min-height: 0; border: 0; background: #fff; }
+.lekcija-pozornica .prazno-stanje { margin: auto; }
+.lekcija-pozornica:fullscreen { height: 100vh; border: 0; border-radius: 0; }
+.lekcija-pozornica:-webkit-full-screen { height: 100vh; width: 100%; border: 0; border-radius: 0; }
+.lekcija-pozornica.pozornica-puna { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 2000; height: auto; min-height: 0; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+body.lekcija-puna { overflow: hidden; }
+body.lekcija-puna .razgovor { display: none; }
+@supports (height: 100dvh) {
+	.aplikacija .container-fluid.lekcija { --pozornica-visina: calc(100dvh - 240px); }
+}
+
+@media (max-width: 979px) {
+	.lekcija-sa-sadrzajem .lekcija-raspored { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+	.lekcija-sadrzaj { position: static; max-height: none; overflow: visible; padding: 0; background: #fff; border: 1px solid var(--rub); border-radius: 12px; }
+	.lekcija-sadrzaj-glava { padding: 12px 14px; cursor: pointer; }
+	.lekcija-sadrzaj-strelica { display: inline-block; }
+	.lekcija-sadrzaj.otvoren .lekcija-sadrzaj-strelica { transform: rotate(180deg); }
+	.lekcija-napredak { margin: 0 14px 12px; }
+	.lekcija-dijelovi { display: none; padding: 0 6px 8px; }
+	.lekcija-sadrzaj.otvoren .lekcija-dijelovi { display: block; }
+	.lekcija-dio.aktivan { background: var(--plava-svijetla); box-shadow: none; }
+}
+@media (max-width: 767px) {
+	/* Mobitel: zaglavlje odlazi pomicanjem, okvir tada ispuni ekran izmedju gornje trake i gumba "Poruke". */
+	.aplikacija .container-fluid.lekcija { --pozornica-visina: calc(100vh - 136px); }
+	.lekcija-zaglavlje .stranica-naslov h1 { font-size: 20px; line-height: 28px; }
+	.lekcija-pozornica { min-height: 420px; margin: 0 -16px 46px; border-left: 0; border-right: 0; border-radius: 0; }
+	.pozornica-traka { flex-wrap: wrap; padding: 8px 8px 8px 16px; row-gap: 6px; }
+	.pozornica-dio { flex-basis: 100%; order: -1; }
+	.pozornica-gumbi { margin-left: auto; }
+}
+@supports (height: 100dvh) {
+	@media (max-width: 767px) { .aplikacija .container-fluid.lekcija { --pozornica-visina: calc(100dvh - 136px); } }
+}
