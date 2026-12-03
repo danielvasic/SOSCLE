@@ -6,14 +6,8 @@ if (isset ($preusmjeri) ) {
 <meta http-equiv="refresh" content="5;url=<?php echo site_url ('upravljanjeGrupama/index') ?>">
 <?php } ?>
 <div class="container-fluid">
-	<ul class="nav nav-tabs">
-    	<li><a href="<?php echo site_url('upravljanjeGrupama/index') ?>"><i class="icon icon-list"></i>&nbsp;Lista grupa</a></li>
-    	<li class="active"><a href="<?php echo site_url('upravljanjeGrupama/dodaj') ?>"><i class="icon icon-plus-sign"></i>&nbsp;Nova grupa</a></li>
-    </ul>
-    <div class="tab-content" id="sadrzaj">
-    	<div class="well">
-        	<h3>Forma za dodavanje grupa</h3>
-        </div>
+	<?php $this->load->view('static/stranica_zaglavlje', array ('naslov' => 'Nova grupa', 'opis' => NULL, 'natrag' => array ('upravljanjeGrupama/index', 'Grupe'), 'akcija' => NULL)); ?>
+    <div class="blok" id="sadrzaj">
         <?php if (isset($greska)) { ?>
          <div class="alert alert-error">
         	<button type="button" class="close" data-dismiss="alert">×</button>

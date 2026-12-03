@@ -15,19 +15,15 @@
 
 <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.js"></script>
 <script type="text/javascript" src="<?php echo base_url("js/csrf.js") . "?v=" . SOSCLE_VERZIJA; ?>"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/quill/2.0.3/quill.snow.css" />
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/quill/2.0.3/quill.js"></script>
+<script type="text/javascript" src="<?php echo base_url("js/uredjivac.js") . "?v=" . SOSCLE_VERZIJA; ?>"></script>
 
 
 <script type="text/javascript" src="<?php echo base_url("js/timeago.jquery.js"); ?>"></script>
-<script type="text/javascript" src="<?php echo base_url("stil/nicedit/nicEdit.js"); ?>"></script>
 <script type="text/javascript">
         var CI_ROOT = "<?php echo base_url() ?>";
 		var STATUS = "<?php echo $logiraniKorisnik['status']; ?>";
-		// nicEdit na svako polje osim onih s klasom bez-uredivaca (npr. poruka u razgovoru).
-		bkLib.onDomLoaded(function() {
-			var polja = document.getElementsByTagName('textarea'), popis = [];
-			for (var i = 0; i < polja.length; i++) if (!/\bbez-uredivaca\b/.test(polja[i].className)) popis.push(polja[i]);
-			for (var j = 0; j < popis.length; j++) nicEditors.editors.push(new nicEditor({maxHeight: 250, iconsPath: '<?php echo base_url('stil/nicedit/nicEditorIcons.gif'); ?>'}).panelInstance(popis[j]));
-		});
 </script>
 
 </head>

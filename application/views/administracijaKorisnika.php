@@ -4,11 +4,8 @@ $this->load->view('static/header', $podaci);
 ?>
 
 <div class="container-fluid">
-	<ul class="nav nav-tabs">
-    	<li class="active"><a href="<?php echo site_url('upravljanjeKorisnicima/index') ?>"><i class="icon icon-list"></i>&nbsp;Lista korisnika</a></li>
-    	<li><a href="<?php echo site_url('upravljanjeKorisnicima/dodaj') ?>"><i class="icon icon-plus-sign"></i>&nbsp;Novi korisnik</a></li>
-    </ul>
-    <div class="tab-content" id="sadrzaj">
+	<?php $this->load->view('static/stranica_zaglavlje', array ('naslov' => 'Korisnici', 'opis' => 'Svi korisnici sustava; uloga određuje što tko smije.', 'natrag' => NULL, 'akcija' => array ('upravljanjeKorisnicima/dodaj', 'Novi korisnik'))); ?>
+    <div class="blok blok-tablica" id="sadrzaj">
     	<?php if (isset($error)) { ?>
         <div class="alert alert-error">
         	<button type="button" class="close" data-dismiss="alert">×</button>

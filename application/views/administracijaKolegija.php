@@ -3,11 +3,8 @@ $podaci = array ('naslov' => "Upravljanje kolegijima", 'logiraniKorisnik' => $lo
 $this->load->view('static/header', $podaci);
 ?>
 <div class="container-fluid">
-	<ul class="nav nav-tabs">
-    	<li class="active"><a href="<?php echo site_url ('upravljanjeKolegijima/index') ?>"><i class="icon icon-list"></i>&nbsp;Lista kolegija</a></li>
-    	<li><a href="<?php echo site_url ('upravljanjeKolegijima/dodaj') ?>"><i class="icon icon-plus-sign"></i>&nbsp;Dodaj kolegij</a></li>
-    </ul>
-    <div class="tab-content" id="sadrzaj">
+	<?php $this->load->view('static/stranica_zaglavlje', array ('naslov' => 'Kolegiji', 'opis' => 'Grupe kolegiju dodajete u izborniku uz svaki kolegij.', 'natrag' => NULL, 'akcija' => array ('upravljanjeKolegijima/dodaj', 'Novi kolegij'))); ?>
+    <div class="blok blok-tablica" id="sadrzaj">
         <?php if (count ($kolegiji) > 0) { ?> 
 		<table class="table table-bordered table-striped">
         <thead>

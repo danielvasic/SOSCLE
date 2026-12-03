@@ -695,3 +695,103 @@ body.aplikacija { padding: 0 !important; margin: 0; background: var(--pozadina);
 	.razgovor-panel { width: calc(100vw - 24px); height: calc(100vh - 24px); }
 	#rezultati { left: -40px; width: calc(100vw - 24px); }
 }
+
+/* =====================================================================
+   Stranice za upravljanje i forum (3.12.2026.)
+   ===================================================================== */
+.stranica-zaglavlje { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.stranica-naslov h1 { font-size: 24px; line-height: 32px; margin: 0; }
+.stranica-naslov p { margin: 4px 0 0; color: var(--tekst-sivi); }
+.natrag-veza { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 6px; font-size: 13px; font-weight: 500; color: var(--tekst-sivi); }
+.natrag-veza:hover { color: var(--plava); text-decoration: none; }
+.stranica-akcije { display: flex; align-items: center; gap: 8px; }
+.stranica-akcije .btn, .blok .btn { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Kartica s tablicom od ruba do ruba */
+#sadrzaj.blok { border-top: 1px solid var(--rub); border-radius: 14px; padding: 20px 22px; }
+#sadrzaj.blok-tablica { padding: 0; overflow: hidden; }
+.blok-tablica .tablica-omot { margin: 0; border-radius: 0; }
+.blok-tablica .table { margin: 0; border: 0; border-radius: 0; }
+.blok-tablica .table-bordered th, .blok-tablica .table-bordered td { border-left: 0; }
+.blok-tablica .table thead th, .blok-tablica .table tr:first-child th { border-top: 0; }
+.blok-tablica .table th:first-child, .blok-tablica .table td:first-child { padding-left: 20px; }
+.blok-tablica .table th:last-child, .blok-tablica .table td:last-child { padding-right: 20px; }
+.blok-tablica > .alert, .blok-tablica > p.alert { margin: 16px 20px; }
+.blok-tablica .table-striped tbody tr:nth-child(odd) td { background: #fff; }
+.blok-tablica .table tbody tr:hover td { background: #f9fafb; }
+.table .label, .table .badge { background: #f3f4f6; color: #374151; font-weight: 600; }
+.table .btn-group .btn { padding: 4px 9px; }
+.blok-tablica .pagination { margin: 12px 20px; }
+
+/* Obrasci: oznake iznad polja, sirina polja do 560 px */
+.blok .form-horizontal .control-group { margin-bottom: 18px; }
+.blok .form-horizontal .control-label { float: none; width: auto; text-align: left; padding-top: 0; margin-bottom: 6px; font-weight: 600; font-size: 13px; color: #374151; }
+.blok .form-horizontal .controls { margin-left: 0; max-width: 640px; }
+.blok .form-horizontal input[type="text"], .blok .form-horizontal input[type="password"], .blok .form-horizontal input[type="email"],
+.blok .form-horizontal select, .blok .form-horizontal textarea { width: 100%; max-width: 560px; box-sizing: border-box; -moz-box-sizing: border-box; }
+.blok .form-horizontal select[multiple] { height: auto; min-height: 120px; padding: 6px; }
+.blok .form-horizontal .form-actions { padding: 16px 22px; margin: 8px -22px -20px; display: flex; gap: 8px; border-radius: 0 0 14px 14px; }
+.blok .form-horizontal .form-actions:before, .blok .form-horizontal .form-actions:after { display: none; }
+.blok .form-horizontal .help-block { max-width: 560px; }
+.blok fieldset { margin: 0; padding: 0; border: 0; }
+.blok legend { display: none; }
+.blok > .alert { margin-bottom: 18px; }
+.modal .form-horizontal .control-label { float: none; width: auto; text-align: left; padding-top: 0; margin-bottom: 6px; font-weight: 600; font-size: 13px; }
+.modal .form-horizontal .controls { margin-left: 0; }
+.modal .form-horizontal input[type="text"], .modal .form-horizontal textarea { width: 100%; box-sizing: border-box; }
+.modal-body { max-height: calc(100vh - 220px); }
+.modal { width: 640px; margin-left: -320px; }
+
+/* Uredjivac teksta (Quill) */
+.uredjivac { max-width: 640px; border-radius: 10px; background: #fff; }
+.modal .uredjivac { max-width: none; }
+.uredjivac .ql-toolbar.ql-snow { border: 1px solid #d1d5db; border-radius: 10px 10px 0 0; background: #f9fafb; padding: 6px 8px; font-family: inherit; }
+.uredjivac .ql-container.ql-snow { border: 1px solid #d1d5db; border-top: 0; border-radius: 0 0 10px 10px; font: inherit; font-size: 14px; }
+.uredjivac .ql-editor { min-height: 140px; max-height: 420px; overflow-y: auto; line-height: 1.6; color: var(--tekst); }
+.uredjivac .ql-editor.ql-blank::before { color: #9ca3af; font-style: normal; }
+.uredjivac:focus-within { box-shadow: 0 0 0 3px rgba(37, 99, 235, .15); }
+.uredjivac:focus-within .ql-toolbar.ql-snow, .uredjivac:focus-within .ql-container.ql-snow { border-color: var(--plava); }
+.uredjivac .ql-snow .ql-stroke { stroke: #4b5563; }
+.uredjivac .ql-snow .ql-fill { fill: #4b5563; }
+.uredjivac .ql-snow button:hover .ql-stroke, .uredjivac .ql-snow .ql-active .ql-stroke { stroke: var(--plava); }
+.uredjivac .ql-snow button:hover .ql-fill, .uredjivac .ql-snow .ql-active .ql-fill { fill: var(--plava); }
+.uredjivac .ql-snow .ql-picker-label { color: #4b5563; }
+.uredjivac .ql-snow .ql-picker.ql-header { width: 110px; }
+.uredjivac .ql-snow .ql-picker.ql-header .ql-picker-label::before, .uredjivac .ql-snow .ql-picker.ql-header .ql-picker-item::before { content: 'Tekst'; }
+.uredjivac .ql-snow .ql-picker.ql-header .ql-picker-label[data-value="2"]::before, .uredjivac .ql-snow .ql-picker.ql-header .ql-picker-item[data-value="2"]::before { content: 'Naslov'; }
+.uredjivac .ql-snow .ql-picker.ql-header .ql-picker-label[data-value="3"]::before, .uredjivac .ql-snow .ql-picker.ql-header .ql-picker-item[data-value="3"]::before { content: 'Podnaslov'; }
+.ql-snow .ql-tooltip { border-radius: 10px; border-color: var(--rub); box-shadow: 0 10px 24px rgba(16, 24, 40, .14); color: var(--tekst); }
+.ql-snow .ql-tooltip::before { content: 'Poveznica:'; }
+.ql-snow .ql-tooltip[data-mode="link"]::before { content: 'Adresa:'; }
+.ql-snow .ql-tooltip a.ql-action::after { content: 'Uredi'; }
+.ql-snow .ql-tooltip a.ql-remove::before { content: 'Ukloni'; }
+.ql-snow .ql-tooltip.ql-editing a.ql-action::after { content: 'Spremi'; }
+.ql-snow .ql-tooltip input[type="text"] { height: 30px; border-radius: 6px; }
+
+/* Forum: postovi */
+.post_wrapper { margin-bottom: 14px; }
+.post-header { background: #fff; border: 1px solid var(--rub); border-bottom: 0; border-radius: 12px 12px 0 0; padding: 12px 16px; color: var(--tekst-sivi); font-size: 13px; }
+.post-header a { font-weight: 600; }
+.post-body { border: 1px solid var(--rub); border-top: 1px solid #f3f4f6; border-bottom: 0; padding: 14px 16px; color: var(--tekst); line-height: 1.6; }
+.post-footer { border: 1px solid var(--rub); border-top: 1px solid #f3f4f6; border-radius: 0 0 12px 12px; padding: 8px 12px; background: #fcfcfd; }
+.post_wrapper .thumbnail { border: 0; padding: 0; background: transparent; box-shadow: none; }
+.post_wrapper .thumbnail img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.post-odgovori { padding-left: 12px; border-left: 2px solid #eef2ff; margin-left: 6px; }
+#postovi .btn-group .btn { padding: 4px 10px; }
+#sadrzaj .row-fluid > .span12 > .btn-group { margin-bottom: 16px; }
+@media (max-width: 767px) {
+	.modal { width: auto; margin-left: 0; }
+	.stranica-zaglavlje { align-items: flex-start; }
+	.stranica-naslov h1 { font-size: 20px; }
+}
+/* Obrasci u SOSCLE-u koriste .control.offset2 umjesto .controls (Bootstrap ih uvlaci 180 px). */
+.blok .form-horizontal .control, .blok .form-horizontal .offset2, .modal .form-horizontal .control, .modal .form-horizontal .offset2 { margin-left: 0 !important; max-width: 640px; }
+.blok .form-horizontal .control img { margin-top: 8px; border-radius: 50%; }
+.blok .form-actions .btn-group, .blok .form-actions div.btn-group { margin: 0; text-align: left; width: auto; }
+/* Stari pogledi poravnavaju opise obostrano (text-align: justify); u uskim stupcima to ostavlja rupe. */
+.table td[style*="justify"] { text-align: left !important; }
+/* Radnje teme na stranici postova */
+.tema-alati { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.tema-alati .btn { display: inline-flex; align-items: center; gap: 6px; }
+.tema-alati .btn.disabled { display: none; }
+.tema-alati .alert { flex-basis: 100%; margin: 0 0 4px; }

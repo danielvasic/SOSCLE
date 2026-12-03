@@ -3,13 +3,14 @@ $podaci = array ('naslov' => "Forum " . $forum['ime'], 'logiraniKorisnik' => $lo
 $this->load->view('static/header', $podaci);
 ?>
 <div class="container-fluid" >
-	<ul class="nav nav-tabs">
-    	<li class="active"><a href="#"><i class="icon icon-list"></i>&nbsp; <?php echo $forum['ime']; ?></a></li>
-    </ul>
-    <div class="tab-content" id="sadrzaj">
+	<?php
+	$akcije = ($forum['status'] == 'otkljucan')
+		? '<a class="btn btn-primary" id="otvoriProzor" href="javascript:void(0)">' . ikona('plus', 'ik-mala') . ' Nova tema</a>'
+		: '<span class="oznaka oznaka-upozorenje">Forum je zaključan</span>';
+	$this->load->view('static/stranica_zaglavlje', array ('naslov' => $forum['ime'], 'opis' => trim(strip_tags($forum['opis'])), 'natrag' => array ('forumi', 'Forumi'), 'akcije_html' => $akcije));
+	?>
+    <div class="blok blok-tablica" id="sadrzaj">
     	<?php if ($forum['status'] == 'otkljucan') { ?>
-        <a class="btn btn-primary btn-large pull-right" id="otvoriProzor" href="javascript:void(0)" style="margin-bottom:10px;">
-        <span class="icon icon-plus"></span> Dodaj temu</a>
         <div id="myModal" class="modal hide fade">
         	<div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal">x</button>
@@ -42,19 +43,8 @@ $this->load->view('static/header', $podaci);
                 </div>
             </form>
         </div>
-        <br clear="all" />
         <?php } else { ?>
-        <div class="alert alert-info">
-        	<a class="btn btn-primary btn-large pull-right disabled" id="otvoriProzor" href="javascript:void(0)" style="margin-bottom:10px;">
-        <span class="icon icon-plus"></span> Dodaj temu</a>
-        	<h4 class="alert-heading">Upozorenje!</h4>
-            <p>Forum je zaključan nemožete dodavati više tema.</p>
-        </div>
         <?php } ?>
-        <ul class="breadcrumb">
-            <li><a href="<?php echo site_url ('forumi'); ?>">Forumi</a></li><span class="divider">/</span>
-            <li><?php echo $forum['ime']; ?></li>
-        </ul>
         <?php if (count ($teme) > 0) { ?>
 		<table id="tablica" class="table table-condensed table-striped">
         <thead>
@@ -117,14 +107,16 @@ $(".dodaj_temu").click(function (e) {
 			if (stranica == 0) {
 					var table = $('#tablica');
 					var row = $('<tr></tr>').css({'display' : 'none'});
-					var slika = $('<td></td>').html($("<img />").attr('src', decodeURIComponent(data.url_slike)));
-					var ime_opis = $("<td></td>").css({'text-align':'justify'}).html (
+					var slika = $('<td></td>').html($('<span class="ikona-st ikona-tema" title="Otvorena tema"></span>'));
+					var ime_opis = $("<td></td>").html (
 												$('<b></b>').html(
 														$('<a></a>').attr('href', decodeURIComponent(data.url_teme)).html(ime)
 													)
-												).append($('<p></p>').html(opis)).width('825px');
-					var broj_postova = $("<td></td>").html('0');
-					var datum = $("<td></td>").html(data.datum);
+												).append($('<p></p>').html(opis));
+					var broj_postova = $("<td></td>").html($('<span class="label"></span>').text('0'));
+					// 2026-12-03 09:34:01 -> 03.12.2026. 09:34, kao u retcima sa servera
+					var d = String(data.datum || '').match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/);
+					var datum = $("<td></td>").text(d ? d[3] + '.' + d[2] + '.' + d[1] + '. ' + d[4] + ':' + d[5] : data.datum);
 					var autor = $("<td></td>").html(
 						$("<a></a>").attr('href', decodeURIComponent(data.url_korisnika)).html(data.ime_korisnika)
 					);
@@ -171,6 +163,7 @@ $(".dodaj_temu").click(function (e) {
 					}
 					$('input[name=ime]').val("");
 					$('textarea[name=opis]').val("");
+					if (nice && nice.setContent) nice.setContent('');
 					$('#myModal').modal('hide');
 					$("#myModal").bind('hidden', function () {
 						row.fadeIn();	

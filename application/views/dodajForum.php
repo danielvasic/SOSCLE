@@ -6,14 +6,8 @@ if (isset ($preusmjeri) ) {
 <meta http-equiv="refresh" content="5;url=<?php echo site_url ('upravljanjeForumima/index') ?>">
 <?php } ?>
 <div class="container-fluid">
-	<ul class="nav nav-tabs">
-    	<li><a href="<?php echo site_url('upravljanjeForumima/index') ?>"><i class="icon icon-list"></i>&nbsp;Lista foruma</a></li>
-        <li class="active"><a href="<?php echo site_url('upravljanjeForumima/dodaj') ?>"><i class="icon icon-plus-sign"></i>&nbsp;Novi forum</a></li>
-    </ul>
-    <div class="tab-content" id="sadrzaj">
-    	<div class="well">
-        	<h3>Forma za dodavanje foruma</h3>
-        </div>
+	<?php $this->load->view('static/stranica_zaglavlje', array ('naslov' => 'Novi forum', 'opis' => NULL, 'natrag' => array ('upravljanjeForumima/index', 'Forumi'), 'akcija' => NULL)); ?>
+    <div class="blok" id="sadrzaj">
         <?php if (isset ($greska)) { ?>
         <div class="alert alert-error">
         	<button type="button" class="close" data-dismiss="alert">×</button>

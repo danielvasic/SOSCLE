@@ -6,14 +6,8 @@ if (isset ($preusmjeri)) {
 <meta http-equiv="refresh" content="5;url=<?php echo site_url ('upravljanjeKorisnicima/index') ?>">
 <?php } ?>
 <div class="container-fluid">
-	<ul class="nav nav-tabs">
-    	<li><a href="<?php echo site_url('upravljanjeKorisnicima/index') ?>"><i class="icon icon-list"></i>&nbsp;Lista korisnika</a></li>
-    	<li class="active"><a href="<?php echo site_url('upravljanjeKorisnicima/dodaj') ?>"><i class="icon icon-plus-sign"></i>&nbsp;Novi korisnik</a></li>
-    </ul>
-    <div class="tab-content" id="sadrzaj">
-		<div class="well">
-        	<h3>Forma za dodavanje korisnika</h3>
-        </div>
+	<?php $this->load->view('static/stranica_zaglavlje', array ('naslov' => 'Novi korisnik', 'opis' => NULL, 'natrag' => array ('upravljanjeKorisnicima/index', 'Korisnici'), 'akcija' => NULL)); ?>
+    <div class="blok" id="sadrzaj">
 	<?php if ($greska) { ?>
         <div class="alert alert-error">
         	<button type="button" class="close" data-dismiss="alert">×</button>

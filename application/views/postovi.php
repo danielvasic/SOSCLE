@@ -7,51 +7,46 @@ $this->load->view('static/header', $podaci);
 <p><img src="<?php echo base_url('/stil/moj_stil/loader.gif'); ?>" />&nbsp;Tražim nove objave...</p>
 </div>
 <div class="container-fluid" >
-<ul class="nav nav-tabs">
-    	<li class="active"><a href="<?php echo site_url ('upravljanjeForumima/index') ?>"><i class="icon icon-list"></i>&nbsp;<?php echo $tema['ime']; ?></a></li>
-    </ul>
-    <div class="tab-content" id="sadrzaj">
-    <ul class="breadcrumb">
-        <li><a href="<?php echo site_url('forumi/index'); ?>">Forumi</a><span class="divider">/</span></li>
-        <li><a href="<?php echo(site_url('teme/index/'.$tema['id_foruma'])); ?>"><?php echo daj_ime_foruma($tema['id_foruma']);?></a><span class="divider">/</span></li>
-        <li><span id="ime_teme"><?php echo $tema['ime']; ?></span></li>
-    </ul>
+	<?php $this->load->view('static/stranica_zaglavlje', array (
+		'naslov_html' => '<span id="ime_teme">' . htmlspecialchars($tema['ime'], ENT_QUOTES, 'UTF-8') . '</span>',
+		'natrag' => array ('teme/index/' . $tema['id_foruma'], daj_ime_foruma($tema['id_foruma'])))); ?>
+    <div class="blok" id="sadrzaj">
     
     <div id="fade"></div>
     <div class="row-fluid">
         <div class="span12 pull-left">
-            <div class="btn-group">
+            <div class="tema-alati">
 <?php if ($tema['status'] == 'otkljucan' && $forum['status'] == 'otkljucan') { ?>
-            	<a class="btn btn-primary" id="komentiraj" rel="tooltip" title="Novi post"><span class="icon-white icon-plus-sign"></span>&nbsp;</a>
+            	<a class="btn btn-primary" id="komentiraj" rel="tooltip" title="Novi post"><span class="icon-white icon-plus-sign"></span> Novi post</a>
 <?php } else { 
 	if ($forum['status'] == 'zakljucan') {
 ?>
 		<div id="upozorenje_zakljucana" class="alert alert-warning">
                 <h4 class="alert-header">Upozorenje!</h4>
                 <p>Forum je zakljucan, nemožete dodavati postove.</p></div>
-            	<a class="btn btn-primary disabled" href="javascript:void(0)" id="komentiraj" rel="tooltip" title="Novi post"><span class="icon-white icon-plus-sign"></span>&nbsp;</a>
+            	<a class="btn btn-primary disabled" href="javascript:void(0)" id="komentiraj" rel="tooltip" title="Novi post"><span class="icon-white icon-plus-sign"></span> Novi post</a>
 <?php } else {?>
 	
 				<div id="upozorenje_zakljucana" class="alert alert-warning">
                 <h4 class="alert-header">Upozorenje!</h4>
                 <p>Tema je zatvorena, nemožete dodavati postove.</p></div>
-            	<a class="btn btn-primary disabled" href="javascript:void(0)" id="komentiraj" rel="tooltip" title="Novi post"><span class="icon-white icon-plus-sign"></span>&nbsp;</a>
+            	<a class="btn btn-primary disabled" href="javascript:void(0)" id="komentiraj" rel="tooltip" title="Novi post"><span class="icon-white icon-plus-sign"></span> Novi post</a>
 <?php }
 }  ?>
 <?php if ($tema['id_korisnika'] == $logiraniKorisnik['id']) { ?>
 <?php if ($tema['status'] == 'otkljucan' && $forum['status'] == 'otkljucan') { ?>
-                <a class="btn" href="javascript:void(0)" rel="tooltip" id="zatvori" title="Zatvori temu"><span class="icon icon-lock"></span>&nbsp;</a>
+                <a class="btn" href="javascript:void(0)" rel="tooltip" id="zatvori" title="Zatvori temu"><span class="icon icon-lock"></span> Zatvori temu</a>
 <?php } else { ?>
-				<a class="btn active" href="javascript:void(0)" rel="tooltip" id="zatvori" title="Otvori temu"><span class="icon icon-lock"></span>&nbsp;</a>
+				<a class="btn active" href="javascript:void(0)" rel="tooltip" id="zatvori" title="Otvori temu"><span class="icon icon-lock"></span> Otvori temu</a>
 <?php } ?>
                 <a class="btn" rel="tooltip" href="javascript:void(0)" id="uredi" name="<?php echo $tema['id_foruma']; ?>" title="Uredi temu"><span class="icon icon-edit"></span>&nbsp;</a>
                 <a class="btn brisi" rel="tooltip" href="<?php echo site_url('teme/brisi/'.$tema['id']); ?>" title="Briši temu"><span class="icon icon-trash"></span>&nbsp;</a>
 <?php } else {?>
-				<a class="btn disabled" href="javascript:void(0)" rel="tooltip" title="Zatvori temu"><span class="icon icon-lock"></span>&nbsp;</a>
-                <a class="btn disabled" href="javascript:void(0)" id="uredi" rel="tooltip" title="Uredi temu"><span class="icon icon-edit"></span>&nbsp;</a>
-                <a class="btn disabled" href="javascript:void(0)" id="brisi" rel="tooltip" title="Briši temu"><span class="icon icon-trash"></span>&nbsp;</a>
+				<a class="btn disabled" href="javascript:void(0)" rel="tooltip" title="Zatvori temu"><span class="icon icon-lock"></span> Zatvori temu</a>
+                <a class="btn disabled" href="javascript:void(0)" id="uredi" rel="tooltip" title="Uredi temu"><span class="icon icon-edit"></span> Uredi temu</a>
+                <a class="btn disabled" href="javascript:void(0)" id="brisi" rel="tooltip" title="Briši temu"><span class="icon icon-trash"></span> Obriši temu</a>
 <?php }?>
-				<a class="btn" rel="tooltip" id="prikazi" data-toggle="button" title="Prikaži/skrij odgovore"><span class="icon icon-indent-left"></span>&nbsp;</a>    
+				<a class="btn" rel="tooltip" id="prikazi" data-toggle="button" title="Prikaži/skrij odgovore"><span class="icon icon-indent-left"></span> Odgovori</a>    
             </div> 
         </div>
     </div>
@@ -158,7 +153,7 @@ $this->load->view('static/header', $podaci);
 	<div id="uredi_post_ui" class="modal hide fade">
        <div class="modal-header">
             <button type="button" class="close" data-dismiss="modal">x</button>
-            <h3>Uredi temu</h3>
+            <h3>Uredi post</h3>
        </div>
        <form class="form-horizontal" id="forma_za_dodavanje">
            	<div class="modal-body">

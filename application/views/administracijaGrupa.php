@@ -3,11 +3,8 @@ $podaci = array ('naslov' => "Upravljanje grupama", 'logiraniKorisnik' => $logir
 $this->load->view('static/header', $podaci);
 ?>
 <div class="container-fluid">
-	<ul class="nav nav-tabs">
-    	<li class="active"><a href="<?php echo site_url('upravljanjeGrupama/index') ?>"><i class="icon icon-list"></i>&nbsp;Lista grupa</a></li>
-    	<li><a href="<?php echo site_url('upravljanjeGrupama/dodaj') ?>"><i class="icon icon-plus-sign"></i>&nbsp;Nova grupa</a></li>
-    </ul>
-    <div class="tab-content" id="sadrzaj">
+	<?php $this->load->view('static/stranica_zaglavlje', array ('naslov' => 'Grupe', 'opis' => 'Grupe povezuju korisnike s kolegijima i forumima.', 'natrag' => NULL, 'akcija' => array ('upravljanjeGrupama/dodaj', 'Nova grupa'))); ?>
+    <div class="blok blok-tablica" id="sadrzaj">
     <?php if(count($grupe) > 0) { ?>
 		<table class="table table-bordered table-striped">
         <thead>

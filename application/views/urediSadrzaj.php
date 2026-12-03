@@ -6,15 +6,8 @@ if (isset ($preusmjeri) ) {
 <meta http-equiv="refresh" content="5;url=<?php echo site_url ('upravljanjeSadrzajem/index') ?>">
 <?php } ?>
 <div class="container-fluid">
-	<ul class="nav nav-tabs">
-    	<li><a href="<?php echo site_url ('upravljanjeSadrzajem/index') ?>"><i class="icon icon-list"></i>&nbsp;Lista paketa</a></li>
-    	<li><a href="<?php echo site_url ('upravljanjeSadrzajem/dodaj') ?>"><i class="icon icon-plus-sign"></i>&nbsp;Dodaj paket</a></li>
-        <li class="active"><a href="#"><i class="icon icon-plus-sign"></i>&nbsp;Uredi sadrzaj - <?php echo $sadrzaj['ime']; ?></a></li>
-    </ul>
-    <div class="tab-content" id="sadrzaj">
-		<div class="well">
-        	<h3>Forma za dodavanje nastavnog sadržaja</h3>
-        </div>
+	<?php $this->load->view('static/stranica_zaglavlje', array ('naslov' => 'Uredi SCORM paket', 'opis' => NULL, 'natrag' => array ('upravljanjeSadrzajem/index', 'Nastavni sadržaj'), 'akcija' => NULL)); ?>
+    <div class="blok" id="sadrzaj">
 		<?php 
 			if (isset ($greska)) {
 		?>

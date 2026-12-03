@@ -3,11 +3,8 @@ $podaci = array ('naslov' => "Upravljanje forumima", 'logiraniKorisnik' => $logi
 $this->load->view('static/header', $podaci);
 ?>
 <div class="container-fluid">
-	<ul class="nav nav-tabs">
-    	<li class="active"><a href="<?php echo site_url ('upravljanjeForumima/index') ?>"><i class="icon icon-list"></i>&nbsp;Lista foruma</a></li>
-        <li><a href="<?php echo site_url ('upravljanjeForumima/dodaj') ?>"><i class="icon icon-plus-sign"></i>&nbsp;Novi forum</a></li>
-    </ul>
-    <div class="tab-content" id="sadrzaj">
+	<?php $this->load->view('static/stranica_zaglavlje', array ('naslov' => 'Forumi', 'opis' => 'Forumi i grupe koje ih vide.', 'natrag' => NULL, 'akcija' => array ('upravljanjeForumima/dodaj', 'Novi forum'))); ?>
+    <div class="blok blok-tablica" id="sadrzaj">
     <?php if (count($forumi) > 0) { ?>
 		<table class="table table-condensed table-bordered table-striped">
         <thead>

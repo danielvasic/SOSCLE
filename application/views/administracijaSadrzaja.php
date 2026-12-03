@@ -3,11 +3,8 @@ $podaci = array ('naslov' => "Upravljanje nastavnim sadržajem", 'logiraniKorisn
 $this->load->view('static/header', $podaci);
 ?>
 <div class="container-fluid">
-	<ul class="nav nav-tabs">
-    	<li class="active"><a href="<?php echo site_url('upravljanjeSadrzajem/index'); ?>"><i class="icon icon-list"></i>&nbsp;Lista paketa</a></li>
-        <li><a href="<?php echo site_url('upravljanjeSadrzajem/dodaj'); ?>"><i class="icon icon-plus-sign"></i>&nbsp;Dodaj paket</a></li>
-    </ul>
-    <div class="tab-content" id="sadrzaj">
+	<?php $this->load->view('static/stranica_zaglavlje', array ('naslov' => 'Nastavni sadržaj', 'opis' => 'SCORM paketi (lekcije) po kolegijima.', 'natrag' => NULL, 'akcija' => array ('upravljanjeSadrzajem/dodaj', 'Novi paket'))); ?>
+    <div class="blok blok-tablica" id="sadrzaj">
     <?php if (count($sadrzaji) > 0 ) { ?>
 		<table class="table table-condensed table-striped table-bordered">
         <thead>
